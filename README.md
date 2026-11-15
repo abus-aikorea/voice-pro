@@ -553,7 +553,7 @@ The following table lists SaaS and desktop platforms supporting subtitling, tran
 - **[Descript](https://descript.com)**: Creator plan (\~$24/month, limited hours). Estimated $0.60\~$0.80/min for subtitles+translation+dubbing. 60-min cost: $36\~$48. Confirm at [descript.com](https://descript.com).
 - **[AppTek](https://apptek.ai)**: Custom pricing for enterprise. No public per-minute rates. Contact [apptek.ai](https://apptek.ai) for quotes.
 - **[Transkriptor](https://transkriptor.com)**: Pay-as-you-go ($0.05\~$0.10/min transcription, similar for translation). No TTS, so partial processing. 60-min cost: $12\~$18. Confirm at [transkriptor.com](https://transkriptor.com).
-- **[GeekLink](https://geeklink.dev/subtitle-translator/?utm_source=github&utm_medium=comment&utm_campaign=translation_backlink_outreach&utm_content=voice_pro_saas_table)**: Monthly Pro starts at $12.99 with 1,000 AI credits. Actual translation usage varies by model. No TTS/dubbing, so this is a partial workflow cost.
+- **[GeekLink](https://geeklink.dev/subtitle-translator/?utm_source=github&utm_medium=comment&utm_campaign=translation_backlink_outreach&utm_content=voice_pro_saas_table)**: Monthly Pro starts at $12.99 with 400 AI credits per month; a free tier includes 100,000 machine-translation characters per month. Actual translation usage varies by model. No TTS/dubbing, so this is a partial workflow cost.
 
 ### Notes
 - **Cost for 60-min Video**: Costs are approximate and assume processing a 60-minute Korean video for subtitles, English translation, and English dubbing (where available). Platforms without TTS (e.g., VEED.IO, Transkriptor, GeekLink) reflect partial processing costs.
