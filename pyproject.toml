@@ -27,7 +27,13 @@ dependencies = [
     "whisper-timestamped==1.15.9",
     # media
     "ffmpeg-python==0.2.0",
-    "yt-dlp>=2025.9.26",
+    # YouTube now needs a JavaScript runtime plus the yt-dlp-ejs solver scripts.
+    # [default] pulls yt-dlp-ejs (pinned per yt-dlp release); `deno` is Deno's
+    # official PyPI redistribution, so no separate runtime install is needed.
+    # YouTube changes often: bump this floor and re-lock regularly, because the
+    # launchers sync with --frozen and never pick up a newer yt-dlp on their own.
+    "yt-dlp[default]>=2026.12.6",
+    "deno>=2.9.8",
     "demucs==4.0.1",
     "pydub==0.25.1",
     "pyworld>=0.3.5",

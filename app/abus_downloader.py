@@ -1,10 +1,16 @@
 import os
-import platform
 import gradio as gr
 from yt_dlp import YoutubeDL
 from yt_dlp.postprocessor import PostProcessor
 
 from app.abus_path import cmd_rename_file, path_shorten
+
+try:
+    # Deno's official PyPI redistribution (see pyproject.toml). Its binary lands in the
+    # venv's Scripts/ (bin/) folder, which is not necessarily on PATH, so resolve it here.
+    from deno import find_deno_bin
+except ImportError:
+    find_deno_bin = None
 
 import structlog
 logger = structlog.get_logger()
@@ -42,6 +48,21 @@ class YoutubeDownloader:
         return shortened_path
         
         
+    @staticmethod
+    def _js_runtimes():
+        # Prefer the deno bundled in the app environment; otherwise leave yt-dlp's
+        # default ({'deno': {}}), which looks deno up on PATH.
+        if find_deno_bin is None:
+            logger.warning("[abus_downloader.py] _js_runtimes - deno package not installed; YouTube downloads may fail. Run update to re-sync the environment.")
+            return None
+        try:
+            deno_path = find_deno_bin()
+        except Exception as e:
+            logger.warning(f"[abus_downloader.py] _js_runtimes - bundled deno not found ({e}); falling back to deno on PATH.")
+            return None
+        return {'deno': {'path': deno_path}}
+
+
     def dl_progress_hook(self, d):
         if ('status' not in d):
             return
@@ -64,17 +85,21 @@ class YoutubeDownloader:
         ydl_opts['progress_hooks'] = [self.dl_progress_hook]
         ydl_opts['playlist_items'] = '1'
         
-        # User Agent 설정 추가
-        ydl_opts['http_headers'] = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36',
-            'Accept-Language': 'en-US,en;q=0.9'
-        }        
-        
-        system = platform.system()
-        if system == "Linux":
-            cookiefile_path = os.path.join(os.getcwd(), 'cookies.txt')
+        # User-Agent는 yt-dlp가 YouTube 클라이언트별로 직접 맞추므로 덮어쓰지 않는다.
+        # (고정된 구형 Chrome UA는 오히려 포맷 추출 실패의 원인이 된다.)
+
+        # YouTube는 JS 런타임(deno) + yt-dlp-ejs가 있어야 서명/n 파라미터를 풀 수 있다.
+        js_runtimes = self._js_runtimes()
+        if js_runtimes:
+            ydl_opts['js_runtimes'] = js_runtimes
+
+        # 작업 폴더(repo 루트)에 cookies.txt(Netscape 형식)가 있으면 모든 OS에서 사용
+        # (로그인/연령 제한/봇 확인이 필요한 영상용).
+        cookiefile_path = os.path.join(os.getcwd(), 'cookies.txt')
+        if os.path.isfile(cookiefile_path):
             ydl_opts['cookiefile'] = cookiefile_path
-                
+            logger.info(f"[abus_downloader.py] yt_download - using cookie file: {cookiefile_path}")
+
         
         if quality == "best":
             ydl_opts['format'] = 'bestvideo[ext=mp4][vcodec^=avc1]+bestaudio[ext=m4a]/bestvideo[ext=webm][vcodec^=vp9]+bestaudio[ext=webm]/best'
