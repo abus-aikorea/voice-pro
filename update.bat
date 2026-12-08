@@ -79,6 +79,7 @@ if not defined GPU_CHOICE (
 )
 if not defined GPU_CHOICE (
 	set GPU_CHOICE=C
+	where nvidia-smi >nul 2>&1 && set GPU_CHOICE=G
 	set "registry_path=HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000"
 	for /f "tokens=2*" %%a in ('reg query "!registry_path!" /v "DriverDesc" 2^>nul ^| findstr /i /c:"DriverDesc"') do (
 		set "value=%%b"
