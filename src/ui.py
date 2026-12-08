@@ -1,5 +1,6 @@
 import copy
 from pathlib import Path
+from urllib.parse import quote
 
 import gradio as gr
 import torch
@@ -9,9 +10,15 @@ import yaml
 # import extensions
 import src.shared as shared
 
-    
-with open(Path(__file__).resolve().parent / 'css/NotoSans/stylesheet.css', 'r', encoding='utf-8') as f:
-    css = f.read()
+
+# Noto Sans 웹폰트: stylesheet.css의 url('file/css/NotoSans/...')는 Gradio 3 시절 경로라
+# Gradio 6에서는 404가 난다. 폰트 폴더를 정적 경로로 등록하고 Gradio 6 파일 라우트로 바꿔 쓴다.
+_font_dir = Path(__file__).resolve().parent / 'css' / 'NotoSans'
+gr.set_static_paths(paths=[_font_dir])
+_font_url = '/gradio_api/file=' + quote(_font_dir.as_posix(), safe='/:')
+
+with open(_font_dir / 'stylesheet.css', 'r', encoding='utf-8') as f:
+    css = f.read().replace("url('file/css/NotoSans", f"url('{_font_url}")
 with open(Path(__file__).resolve().parent / 'css/main.css', 'r', encoding='utf-8') as f:
     css += f.read()
 with open(Path(__file__).resolve().parent / 'js/main.js', 'r', encoding='utf-8') as f:
