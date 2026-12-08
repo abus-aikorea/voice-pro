@@ -3,8 +3,8 @@
     description: Poderoso aplicativo da web com tecnologia AI para processamento de vídeo do YouTube, reconhecimento de fala, tradução e texto para fala com suporte multilíngue
     keywords: Conversão de voz AI, tradução do YouTube, geração de legendas, fala para texto, texto para fala, clonagem de voz, tradução multilíngue, Alternativa ElevenLabs
     author: ABUS
-    version: 4.0.0
-    last-updated: 2026-07-13
+    version: 4.1.0
+    last-updated: 2026-12-08
     product-type: Software de processamento multimídia AI
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -96,6 +96,21 @@ Como uma alternativa robusta ao **ElevenLabs**, o Voice-Pro capacita podcasters,
 ## 📰 Notícias e Histórico
 
 <details open>
+<summary>version 4.1</summary>
+
+- 📥 **Downloads do YouTube corrigidos**: yt-dlp atualizado para **2026.12.6**, e o runtime JavaScript que o YouTube agora exige (**Deno** + yt-dlp-ejs) é instalado automaticamente junto com os demais pacotes — nada extra para configurar. Para baixar vídeos com restrição de login ou idade, coloque um `cookies.txt` (formato Netscape) na pasta do Voice-Pro (agora funciona em todos os sistemas).
+- 🎬 Os vídeos dublados não cortam mais o final da fala traduzida quando ela é mais longa que o vídeo original.
+- ⏱️ O TTS baseado em legendas mantém a duração original de cada linha quando as linhas são empurradas para frente (Edge, Azure, F5, CosyVoice, kokoro, RVC).
+- 🚨 Quando a separação de voz do Demucs falha, a causa real é exibida em vez de um confuso erro "No such file" do ffmpeg.
+- 📝 As legendas VTT agora usam o cabeçalho padrão `WEBVTT` (melhor compatibilidade com players e outras ferramentas); arquivos com BOM ou texto no cabeçalho são lidos corretamente.
+- 🖥️ A detecção automática de GPU também usa o `nvidia-smi`, então notebooks com GPU integrada + NVIDIA não são mais instalados em modo CPU; a GPU detectada e a versão do driver são exibidas na inicialização.
+- 🛠️ Instalador: verifica se a pasta de instalação é gravável antes de instalar (com orientações caso uma instalação anterior tenha sido feita como Administrador/sudo), e o `configure.sh` instala as ferramentas de compilação necessárias no Linux (cmake, pkg-config, headers do Python).
+- 🖥️ Atualizado para Gradio **6.33** e edge-tts **7.4**; a fonte Noto Sans da interface agora carrega corretamente.
+- ⬆️ Instalações existentes: obtenha o novo código (`git pull` ou baixe a release) e execute **update.bat** (`update.sh`).
+
+</details>
+
+<details>
 <summary>version 4.0</summary>
 
 - ⚡ **Instalador migrado de Miniconda/pip para [uv](https://docs.astral.sh/uv/)** — instalações drasticamente mais rápidas e totalmente reproduzíveis a partir de um `uv.lock` versionado. Tudo permanece dentro de `installer_files/` (uv, Python, pacotes).
@@ -497,6 +512,9 @@ Por padrão, o Voice-Pro usa serviços **gratuitos**: Deep-Translator (endpoint 
 - Entre os tipos de cálculo, "float" oferece bom desempenho; "int" reduz o uso da GPU e aumenta a velocidade por meio de quantização do modelo, mas com perda de desempenho
 - Aumentar o nível de remoção de ruído elimina mais sons de fundo e usa apenas a voz restante para reconhecimento, mas não garante sempre bons resultados
 
+#### Se os downloads do YouTube falharem
+- O YouTube muda com frequência. Obtenha o código mais recente (`git pull`) e execute **update.bat** (`update.sh`) para instalar o yt-dlp mais novo.
+- Para vídeos que exigem login ou verificação de idade, exporte os cookies do YouTube do navegador como `cookies.txt` (formato Netscape) e coloque-o na pasta do Voice-Pro (onde está o `start.bat`).
 
 
 ## 🚨 Aviso

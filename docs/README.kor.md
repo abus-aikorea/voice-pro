@@ -3,8 +3,8 @@
     description: 유튜브 비디오 처리, 음성 인식, 번역, 다국어 지원 텍스트 음성 변환을 위한 강력한 AI 기반 웹 애플리케이션
     keywords: AI 음성 변환, 유튜브 번역, 자막 생성, 음성 텍스트 변환, 텍스트 음성 변환, 음성 복제, 다국어 번역, ElevenLabs 대체
     author: ABUS
-    version: 4.0.0
-    last-updated: 2026-07-13
+    version: 4.1.0
+    last-updated: 2026-12-08
     product-type: AI 멀티미디어 처리 소프트웨어
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -98,6 +98,21 @@ Voice-Pro는 멀티미디어 콘텐츠 제작을 혁신하는 최첨단 웹 앱�
 ## 📰 뉴스 및 히스토리
 
 <details open>
+<summary>version 4.1</summary>
+
+- 📥 **YouTube 다운로드 정상화**: yt-dlp를 **2026.12.6**으로 업데이트했고, 이제 YouTube가 요구하는 JavaScript 런타임(**Deno** + yt-dlp-ejs)이 다른 패키지와 함께 자동으로 설치됩니다. 따로 설치할 것은 없습니다. 로그인이나 연령 확인이 필요한 영상은 Voice-Pro 폴더에 `cookies.txt`(Netscape 형식)를 넣으면 받을 수 있습니다(이제 모든 OS에서 동작).
+- 🎬 번역 음성이 원본 영상보다 길어도 더빙 영상에서 끝부분이 잘리지 않습니다.
+- ⏱️ 자막 기반 TTS에서 줄을 뒤로 밀 때 각 줄의 원래 길이를 유지합니다 (Edge, Azure, F5, CosyVoice, kokoro, RVC).
+- 🚨 Demucs 음성 분리가 실패하면 ffmpeg의 알기 어려운 "No such file" 오류 대신 실제 원인을 보여줍니다.
+- 📝 VTT 자막이 표준 `WEBVTT` 헤더를 사용합니다 (플레이어·외부 도구 호환성 향상). BOM이나 헤더 문구가 있는 파일도 올바르게 읽습니다.
+- 🖥️ GPU 자동 감지에 `nvidia-smi`도 사용해, 내장 GPU와 NVIDIA GPU가 함께 있는 노트북이 CPU 모드로 설치되던 문제를 고쳤습니다. 시작할 때 감지된 GPU와 드라이버 버전을 보여줍니다.
+- 🛠️ 설치: 설치 전에 설치 폴더의 쓰기 권한을 확인하고(이전에 관리자/sudo 권한으로 설치한 경우 해결 방법 안내), `configure.sh`가 Linux에 필요한 빌드 도구(cmake, pkg-config, Python 헤더)를 설치합니다.
+- 🖥️ Gradio **6.33**, edge-tts **7.4**로 업데이트했습니다. UI의 Noto Sans 폰트가 정상적으로 표시됩니다.
+- ⬆️ 기존 사용자: 새 코드를 받은 뒤(`git pull` 또는 릴리스 다운로드) **update.bat**(`update.sh`)을 실행하세요.
+
+</details>
+
+<details>
 <summary>version 4.0</summary>
 
 - ⚡ **설치 프로그램을 Miniconda/pip에서 [uv](https://docs.astral.sh/uv/)로 마이그레이션** — 커밋된 `uv.lock`을 기반으로 훨씬 빠르고 완전히 재현 가능한 설치. 모든 것이 `installer_files/` 안에 유지됩니다 (uv, Python, 패키지).
@@ -504,6 +519,9 @@ git clone https://github.com/abus-aikorea/voice-pro.git
 - Compute Type 중에서는 float 타입의 성능이 좋습니다. int 타입은 모델 양자화를 통해 GPU사용량을 낮추고 속도를 높인 모델입니다. 반면, 성능은 떨어집니다. 
 - Denoise 레벨을 높이면 배경음을 더 많이 제거하고, 남아있는 보이스만 음성인식에 사용하게 됩니다. 항상 좋은 결과를 보장하지는 않습니다.
 
+#### YouTube 다운로드가 실패하는 경우
+- YouTube는 자주 바뀝니다. 최신 코드를 받은 뒤(`git pull`) **update.bat**(`update.sh`)을 실행해 최신 yt-dlp를 설치하세요.
+- 로그인이나 연령 확인이 필요한 영상은 브라우저에서 YouTube 쿠키를 `cookies.txt`(Netscape 형식)로 내보내 Voice-Pro 폴더(`start.bat`이 있는 폴더)에 넣으세요.
 
 
 ## 🚨 공지

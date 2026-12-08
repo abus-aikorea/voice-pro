@@ -3,8 +3,8 @@
     description: 强大的AI驱动Web应用程序，用于YouTube视频处理、语音识别、翻译和多语言支持的文本到语音转换
     keywords: AI语音转换, YouTube翻译, 字幕生成, 语音转文本, 文本转语音, 语音克隆, 多语言翻译, ElevenLabs替代品
     author: ABUS
-    version: 4.0.0
-    last-updated: 2026-07-13
+    version: 4.1.0
+    last-updated: 2026-12-08
     product-type: AI多媒体处理软件
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -95,6 +95,21 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 ## 📰 新闻与历史
 
 <details open>
+<summary>version 4.1</summary>
+
+- 📥 **修复 YouTube 下载**：yt-dlp 更新至 **2026.12.6**，YouTube 现在需要的 JavaScript 运行环境（**Deno** + yt-dlp-ejs）会与其他软件包一起自动安装，无需额外设置。需要登录或年龄验证的视频，将 `cookies.txt`（Netscape 格式）放到 Voice-Pro 文件夹即可下载（现已支持所有操作系统）。
+- 🎬 翻译语音比原视频长时，配音视频不再截掉结尾。
+- ⏱️ 基于字幕的 TTS 在将字幕行往后移时，会保留每一行原本的时长（Edge、Azure、F5、CosyVoice、kokoro、RVC）。
+- 🚨 Demucs 人声分离失败时，会直接显示真正的原因，而不是 ffmpeg 令人困惑的“No such file”错误。
+- 📝 VTT 字幕改用标准的 `WEBVTT` 头部（提升与播放器及其他工具的兼容性）；含 BOM 或头部文字的文件也能正确读取。
+- 🖥️ GPU 自动检测也会使用 `nvidia-smi`，修复同时具备集成 GPU 与 NVIDIA GPU 的笔记本被安装为 CPU 模式的问题；启动时会显示检测到的 GPU 与驱动版本。
+- 🛠️ 安装程序：安装前先检查安装文件夹是否可写（若之前以管理员/sudo 安装，会提示解决方法），`configure.sh` 会安装 Linux 所需的构建工具（cmake、pkg-config、Python 头文件）。
+- 🖥️ 更新至 Gradio **6.33** 与 edge-tts **7.4**；界面的 Noto Sans 字体现在能正确显示。
+- ⬆️ 现有安装：获取新代码（`git pull` 或下载 Release）后，运行 **update.bat**（`update.sh`）。
+
+</details>
+
+<details>
 <summary>version 4.0</summary>
 
 - ⚡ **安装器从Miniconda/pip迁移到[uv](https://docs.astral.sh/uv/)** — 安装速度大幅提升，并可通过提交到仓库的`uv.lock`实现完全可复现的安装。所有内容都保存在`installer_files/`内（uv、Python、软件包）。
@@ -500,6 +515,9 @@ git clone https://github.com/abus-aikorea/voice-pro.git
 - 在计算类型中，float类型性能更好。int类型通过模型量化降低GPU使用量并提高速度，但性能较差
 - 提高降噪级别可以更多地去除背景音，只将剩余的语音用于语音识别。但不总是能保证更好的结果
 
+#### YouTube 下载失败时
+- YouTube 经常变动。请获取最新代码（`git pull`）后运行 **update.bat**（`update.sh`），安装最新的 yt-dlp。
+- 需要登录或年龄验证的视频，请从浏览器将 YouTube Cookie 导出为 `cookies.txt`（Netscape 格式），放到 Voice-Pro 文件夹（`start.bat` 所在的文件夹）。
 
 
 ## 🚨 通知

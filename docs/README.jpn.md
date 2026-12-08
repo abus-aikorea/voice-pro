@@ -3,8 +3,8 @@
     description: YouTubeビデオ処理、音声認識、翻訳、多言語サポートテキスト音声変換のための強力なAIベースWebアプリケーション
     keywords: AI音声変換, YouTube翻訳, 字幕生成, 音声テキスト変換, テキスト音声変換, 音声クローン, 多言語翻訳, ElevenLabs代替
     author: ABUS
-    version: 4.0.0
-    last-updated: 2026-07-13
+    version: 4.1.0
+    last-updated: 2026-12-08
     product-type: AIマルチメディア処理ソフトウェア
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -96,6 +96,21 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 ## 📰 ニュースと履歴
 
 <details open>
+<summary>version 4.1</summary>
+
+- 📥 **YouTubeダウンロードを修正**：yt-dlpを **2026.12.6** に更新し、YouTubeが新たに必要とするJavaScriptランタイム（**Deno** + yt-dlp-ejs）を他のパッケージと一緒に自動インストールするようにしました。追加の設定は不要です。ログインや年齢確認が必要な動画は、Voice-Proフォルダに `cookies.txt`（Netscape形式）を置くとダウンロードできます（すべてのOSで動作）。
+- 🎬 翻訳音声が元の動画より長くても、吹き替え動画で末尾が切れなくなりました。
+- ⏱️ 字幕ベースのTTSで行を後ろにずらす際、各行の元の長さを保持します（Edge、Azure、F5、CosyVoice、kokoro、RVC）。
+- 🚨 Demucsによるボーカル分離が失敗した場合、ffmpegのわかりにくい「No such file」エラーではなく実際の原因を表示します。
+- 📝 VTT字幕が標準の `WEBVTT` ヘッダーを使うようになりました（プレーヤーや他ツールとの互換性向上）。BOMやヘッダーテキストを含むファイルも正しく読み込みます。
+- 🖥️ GPU自動検出で `nvidia-smi` も使うようになり、内蔵GPUとNVIDIA GPUを併載したノートPCがCPUモードでインストールされる問題を修正しました。起動時に検出したGPUとドライバーのバージョンを表示します。
+- 🛠️ インストーラー：インストール前にインストールフォルダへの書き込み権限を確認し（以前に管理者/sudoでインストールした場合は対処方法を案内）、`configure.sh` がLinuxに必要なビルドツール（cmake、pkg-config、Pythonヘッダー）をインストールします。
+- 🖥️ Gradio **6.33**、edge-tts **7.4** に更新。UIのNoto Sansフォントが正しく表示されるようになりました。
+- ⬆️ 既存のインストール：新しいコードを取得（`git pull` またはリリースをダウンロード）してから **update.bat**（`update.sh`）を実行してください。
+
+</details>
+
+<details>
 <summary>version 4.0</summary>
 
 - ⚡ **インストーラーをMiniconda/pipから[uv](https://docs.astral.sh/uv/)に移行** — コミット済みの`uv.lock`から、劇的に高速で完全に再現可能なインストールを実現。すべて（uv、Python、パッケージ）は`installer_files/`内に収まります。
@@ -500,6 +515,10 @@ git clone https://github.com/abus-aikorea/voice-pro.git
 - 大きなWhisperモデルほど字幕品質が向上する傾向あり（large > medium > small > base > tiny）、ただし必ずしもそうではない
 - 計算タイプではfloatが優れた性能を発揮。intはモデル量子化でGPU使用量を減らし速度を向上させるが、性能は低下
 - ノイズ除去レベルを上げると背景音が除去され、残った音声のみが認識に使用されるが、常に良い結果を保証するわけではない
+
+#### YouTubeのダウンロードに失敗する場合
+- YouTubeは頻繁に変更されます。最新のコードを取得（`git pull`）してから **update.bat**（`update.sh`）を実行し、最新のyt-dlpをインストールしてください。
+- ログインや年齢確認が必要な動画は、ブラウザからYouTubeのCookieを `cookies.txt`（Netscape形式）としてエクスポートし、Voice-Proフォルダ（`start.bat` があるフォルダ）に置いてください。
 
 
 ## 🚨 お知らせ

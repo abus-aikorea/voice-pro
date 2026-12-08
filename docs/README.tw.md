@@ -3,8 +3,8 @@
     description: 強大的AI驅動Web應用程式，用於YouTube影片處理、語音識別、翻譯和多語言支援的文字到語音轉換
     keywords: AI語音轉換, YouTube翻譯, 字幕生成, 語音轉文字, 文字轉語音, 語音克隆, 多語言翻譯, ElevenLabs替代品
     author: ABUS
-    version: 4.0.0
-    last-updated: 2026-07-13
+    version: 4.1.0
+    last-updated: 2026-12-08
     product-type: AI多媒體處理軟體
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -96,6 +96,21 @@ Voice-Pro是一款革新多媒體內容製作的先進網頁應用程式。它�
 ## 📰 新聞與歷史
 
 <details open>
+<summary>version 4.1</summary>
+
+- 📥 **修復 YouTube 下載**：yt-dlp 更新至 **2026.12.6**，YouTube 現在需要的 JavaScript 執行環境（**Deno** + yt-dlp-ejs）會與其他套件一起自動安裝，無需額外設定。需要登入或年齡驗證的影片，將 `cookies.txt`（Netscape 格式）放到 Voice-Pro 資料夾即可下載（現已支援所有作業系統）。
+- 🎬 翻譯語音比原影片長時，配音影片不再截掉結尾。
+- ⏱️ 基於字幕的 TTS 在將字幕行往後移時，會保留每一行原本的長度（Edge、Azure、F5、CosyVoice、kokoro、RVC）。
+- 🚨 Demucs 人聲分離失敗時，會直接顯示真正的原因，而不是 ffmpeg 令人困惑的「No such file」錯誤。
+- 📝 VTT 字幕改用標準的 `WEBVTT` 標頭（提升與播放器及其他工具的相容性）；含 BOM 或標頭文字的檔案也能正確讀取。
+- 🖥️ GPU 自動偵測也會使用 `nvidia-smi`，修正同時具備內建 GPU 與 NVIDIA GPU 的筆電被安裝成 CPU 模式的問題；啟動時會顯示偵測到的 GPU 與驅動程式版本。
+- 🛠️ 安裝程式：安裝前先確認安裝資料夾是否可寫入（若先前以系統管理員/sudo 安裝，會提示解決方法），`configure.sh` 會安裝 Linux 所需的建置工具（cmake、pkg-config、Python 標頭檔）。
+- 🖥️ 更新至 Gradio **6.33** 與 edge-tts **7.4**；介面的 Noto Sans 字型現在能正確顯示。
+- ⬆️ 既有安裝：取得新程式碼（`git pull` 或下載 Release）後，執行 **update.bat**（`update.sh`）。
+
+</details>
+
+<details>
 <summary>version 4.0</summary>
 
 - ⚡ **安裝程式從Miniconda/pip遷移至[uv](https://docs.astral.sh/uv/)** — 安裝速度大幅提升，並可從已提交的`uv.lock`完全重現安裝。所有內容都保留在`installer_files/`內（uv、Python、套件）。
@@ -500,6 +515,9 @@ Voice-Pro預設使用**免費**服務：翻譯使用Deep-Translator（Google的�
 - 在計算類型中，float類型效能更好。int類型透過模型量化降低GPU使用量並提高速度，但效能較差
 - 提高降噪等級可以更多地去除背景音，只將剩餘的語音用於語音辨識。但不總是能保證更好的結果
 
+#### YouTube 下載失敗時
+- YouTube 經常變動。請取得最新程式碼（`git pull`）後執行 **update.bat**（`update.sh`），安裝最新的 yt-dlp。
+- 需要登入或年齡驗證的影片，請從瀏覽器將 YouTube Cookie 匯出為 `cookies.txt`（Netscape 格式），放到 Voice-Pro 資料夾（`start.bat` 所在的資料夾）。
 
 
 ## 🚨 通知
