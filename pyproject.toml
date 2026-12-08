@@ -42,13 +42,13 @@ dependencies = [
     "librosa>=0.10.2",
     "matplotlib",
     # UI
-    "gradio==6.20.0",
+    "gradio==6.33.0",
     "numpy>=2.1,<2.5",  # numba (openai-whisper/librosa) caps numpy at <2.5
     "numba>=0.60",  # floor prevents the resolver from falling back to ancient sdist-only releases
     "huggingface-hub>=1.2,<2",  # required by gradio 6
     "cached_path",
     # translation / subtitles
-    "edge-tts>=7.2.8",
+    "edge-tts>=7.4.2",
     "python-iso639",
     "deep-translator",
     "pysubs2",
