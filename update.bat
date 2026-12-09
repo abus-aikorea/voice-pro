@@ -51,6 +51,12 @@ set UV_PYTHON_INSTALL_DIR=%INSTALL_DIR%\python
 set UV_CACHE_DIR=%INSTALL_DIR%\uv-cache
 set UV_PROJECT_ENVIRONMENT=%INSTALL_ENV_DIR%
 
+:: network resilience for restricted/corporate networks, where large wheels often fail with
+:: "connection reset": fewer parallel downloads, longer timeout, more retries (user-set values win)
+if not defined UV_CONCURRENT_DOWNLOADS set UV_CONCURRENT_DOWNLOADS=4
+if not defined UV_HTTP_TIMEOUT set UV_HTTP_TIMEOUT=300
+if not defined UV_HTTP_RETRIES set UV_HTTP_RETRIES=10
+
 :: environment isolation
 set PYTHONNOUSERSITE=1
 set PYTHONPATH=
@@ -100,7 +106,22 @@ echo Updating environment (extra: !SYNC_EXTRA!) from uv.lock ...
 
 
 :: update the environment to exactly match the committed lockfile
-call "%UV_EXE%" sync --frozen --extra !SYNC_EXTRA! || ( echo. && echo Environment update failed. && goto end )
+set SYNC_TRY=0
+:sync_retry
+set /a SYNC_TRY+=1
+call "%UV_EXE%" sync --frozen --extra !SYNC_EXTRA! && goto sync_done
+if !SYNC_TRY! lss 3 (
+	echo.
+	echo Download interrupted ^(attempt !SYNC_TRY!/3^). Retrying in 10 seconds; finished downloads are kept in the cache...
+	timeout /t 10 /nobreak >nul
+	goto sync_retry
+)
+echo.
+echo Environment update failed after 3 attempts.
+echo This is usually a network problem ^(firewall, proxy or unstable connection^).
+echo Run update.bat again to resume: packages already downloaded are not downloaded again.
+goto end
+:sync_done
 
 echo.
 echo Update finished successfully.

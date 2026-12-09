@@ -116,6 +116,10 @@ override-dependencies = [
     # pyopenjtalk (via misaki[ja]) is sdist-only and needs MSVC+CMake to build;
     # we ship pyopenjtalk-plus instead, which provides the same `pyopenjtalk` module
     "pyopenjtalk; sys_platform == 'never'",
+    # bitsandbytes (via f5-tts) is only imported for F5-TTS *training* with the 8-bit
+    # optimizer (f5_tts/model/trainer.py, lazy import); the app only runs inference.
+    # Dropping it saves a 55MB+ wheel that kept failing on restricted/corporate networks.
+    "bitsandbytes; sys_platform == 'never'",
 ]
 
 [tool.uv.sources]

@@ -56,6 +56,12 @@ export UV_PYTHON_INSTALL_DIR="$INSTALL_DIR/python"
 export UV_CACHE_DIR="$INSTALL_DIR/uv-cache"
 export UV_PROJECT_ENVIRONMENT="$INSTALL_ENV_DIR"
 
+# network resilience for restricted/corporate networks, where large wheels often fail with
+# "connection reset": fewer parallel downloads, longer timeout, more retries (user-set values win)
+export UV_CONCURRENT_DOWNLOADS="${UV_CONCURRENT_DOWNLOADS:-4}"
+export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-300}"
+export UV_HTTP_RETRIES="${UV_HTTP_RETRIES:-10}"
+
 # environment isolation
 export PYTHONNOUSERSITE=1
 unset PYTHONPATH
@@ -124,7 +130,25 @@ fi
 echo "To change this, delete \"$SAVED_CHOICE_FILE\" or set the GPU_CHOICE environment variable (G=NVIDIA, C=CPU)."
 
 # install/update the environment from the committed lockfile (installs Python automatically)
-"$UV_EXE" sync --frozen --extra "$SYNC_EXTRA"
+SYNC_OK=0
+for SYNC_TRY in 1 2 3; do
+    if "$UV_EXE" sync --frozen --extra "$SYNC_EXTRA"; then
+        SYNC_OK=1
+        break
+    fi
+    if [ "$SYNC_TRY" -lt 3 ]; then
+        echo ""
+        echo "Download interrupted (attempt $SYNC_TRY/3). Retrying in 10 seconds; finished downloads are kept in the cache..."
+        sleep 10
+    fi
+done
+if [ "$SYNC_OK" != "1" ]; then
+    echo ""
+    echo "Environment installation failed after 3 attempts."
+    echo "This is usually a network problem (firewall, proxy or unstable connection)."
+    echo "Run start.sh again to resume: packages already downloaded are not downloaded again."
+    exit 1
+fi
 
 # check if the environment was actually created
 if [ ! -f "$INSTALL_ENV_DIR/bin/python" ]; then
