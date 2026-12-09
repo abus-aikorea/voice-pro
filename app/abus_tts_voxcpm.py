@@ -4,7 +4,6 @@ import random
 
 import numpy as np
 import pysubs2
-import soundfile as sf
 import torch
 from pydub import AudioSegment
 import gradio as gr
@@ -15,6 +14,7 @@ from app.abus_ffmpeg import *
 from app.abus_text import *
 from app.abus_nlp_spacy import *
 from app.abus_audio import *
+from app.abus_tts_segment import *
 
 import structlog
 logger = structlog.get_logger()
@@ -92,8 +92,8 @@ class VoxCPMInference:
         return f"({style}){text}" if style else text
 
 
-    def generate_audio(self, dubbing_text: str, output_file: str, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps):
-        logger.debug(f"[abus_tts_voxcpm.py] generate_audio - mode = {inference_mode}, ref_audio = {ref_audio}, style = {style}, dubbing_text = {dubbing_text}")
+    def generate_wave(self, dubbing_text: str, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps):
+        logger.debug(f"[abus_tts_voxcpm.py] generate_wave - mode = {inference_mode}, ref_audio = {ref_audio}, style = {style}, dubbing_text = {dubbing_text}")
 
         kwargs = dict(text=self._styled_text(dubbing_text, style), cfg_value=float(cfg_value), inference_timesteps=int(inference_timesteps))
         if inference_mode != VOXCPM_MODE_DESIGN:
@@ -102,32 +102,25 @@ class VoxCPMInference:
                 # the official recipe for maximum similarity: same clip as reference and as prompt
                 kwargs["prompt_wav_path"] = ref_audio
                 kwargs["prompt_text"] = ref_text
+        return self.model.generate(**kwargs)
 
-        wav = self.model.generate(**kwargs)
-        sf.write(output_file, wav, self.model.tts_model.sample_rate)
+
+    def synthesize_line(self, line: str, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps):
+        """One line -> trimmed 48kHz stereo AudioSegment (in memory), or None to leave it silent."""
+        line = AbusText.normalize_text(line)
+        if len(line) < 1:
+            logger.warning(f"[abus_tts_voxcpm.py] synthesize_line - error: no line")
+            return None
+        logger.debug(f'[abus_tts_voxcpm.py] synthesize_line - line = {line}')
+        wav = self.generate_wave(line, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps)
+        return finish_segment(audio_from_array(wav, self.model.tts_model.sample_rate))
 
 
     def request_tts(self, line: str, output_file: str, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps, audio_format):
-        line = AbusText.normalize_text(line)
-        if len(line) < 1:
-            logger.warning(f"[abus_tts_voxcpm.py] request_tts - error: no line")
+        seg = self.synthesize_line(line, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps)
+        if seg is None:
             return False
-
-        logger.debug(f'[abus_tts_voxcpm.py] request_tts - line = {line}')
-
-        output_voice_file = os.path.join(path_dubbing_folder(), path_new_filename(ext=".wav"))
-        self.generate_audio(line, output_voice_file, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps)
-
-        trimed_voice_file = path_add_postfix(output_voice_file, "_trimed")
-        AbusAudio.trim_silence_file(output_voice_file, trimed_voice_file)
-        ffmpeg_to_stereo(trimed_voice_file, output_file)
-
-        try:
-            os.remove(output_voice_file)
-            os.remove(trimed_voice_file)
-        except Exception as e:
-            logger.error(f"[abus_tts_voxcpm.py] request_tts - error: {e}")
-            return False
+        save_segment(seg, output_file)
         return True
 
 
@@ -137,49 +130,19 @@ class VoxCPMInference:
 
         segments_folder = path_tts_segments_folder(subtitle_file)
         subs = pysubs2.load(tts_subtitle_file, encoding="utf-8")
-
-        combined_audio = AudioSegment.empty()
-        for i in progress.tqdm(range(len(subs)), desc='Generating...'):
-            line = subs[i]
-            next_line = subs[i+1] if i < len(subs)-1 else None
-
-            if i == 0:
-                combined_audio += AudioSegment.silent(duration=line.start)
-
-            tts_segment_file = os.path.join(segments_folder, f'tts_{i+1}.{audio_format}')
-            tts_result = self.request_tts(line.text, tts_segment_file, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps, audio_format)
-
-            if tts_result == False:
-                if next_line:
-                    combined_audio += AudioSegment.silent(duration=next_line.start-line.start)
-                continue
-
-            combined_audio += AudioSegment.from_file(tts_segment_file)
-
-            if next_line and len(combined_audio) < next_line.start:
-                combined_audio += AudioSegment.silent(duration=next_line.start - len(combined_audio))
-            elif next_line:
-                AbusAudio.move_subtitle_start_preserve_duration(next_line, len(combined_audio))
-
-        combined_audio.export(output_file, format=audio_format)
+        timeline = subtitle_to_audio(subs, lambda text: self.synthesize_line(text, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps),
+                                     segments_folder, progress)
+        timeline.export(output_file, audio_format)
         cmd_delete_file(tts_subtitle_file)
 
 
     def text_to_voice(self, dubbing_text: str, output_file: str, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps, audio_format, progress=gr.Progress()):
         segments_folder = path_tts_segments_folder(output_file)
-
         use_punctuation = AbusText.has_punctuation_marks(dubbing_text)
         lines = AbusText.split_into_sentences(dubbing_text, use_punctuation)
-
-        combined_audio = AudioSegment.empty()
-        for i in progress.tqdm(range(len(lines)), desc='Generating...'):
-            tts_segment_file = os.path.join(segments_folder, f'tts_{i+1:06}.{audio_format}')
-            tts_result = self.request_tts(lines[i], tts_segment_file, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps, audio_format)
-            if tts_result == False:
-                continue
-            combined_audio += AudioSegment.from_file(tts_segment_file)
-
-        combined_audio.export(output_file, format=audio_format)
+        timeline = lines_to_audio(lines, lambda i, t: self.synthesize_line(t, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps),
+                                  segments_folder, progress)
+        timeline.export(output_file, audio_format)
 
 
     def _prepare_reference(self, ref_audio):

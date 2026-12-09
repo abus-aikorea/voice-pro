@@ -13,6 +13,7 @@ from app.abus_hf_file import *
 from app.abus_text import *
 from app.abus_nlp_spacy import *
 from app.abus_audio import *
+from app.abus_tts_segment import *
 
 import structlog
 logger = structlog.get_logger()
@@ -129,33 +130,43 @@ class CosyVoiceInference:
     CV3_SYSTEM_PROMPT = "You are a helpful assistant.<|endofprompt|>"
 
 
-    def generate_audio_zero_shot(self, dubbing_text:str, output_file, ref_audio, ref_text, speed_factor):
-        logger.debug(f"[abus_tts_cosyvoice.py] generate_audio_zero_shot - ref_audio = {ref_audio}, ref_text = {ref_text}, dubbing_text = {dubbing_text}")
+    @staticmethod
+    def _collect(chunks):
+        # 긴 문장은 CosyVoice가 내부에서 나눠 여러 번 yield 한다 — 모두 이어 붙인다
+        # (이전에는 매번 같은 파일에 덮어써서 마지막 조각만 남았다).
+        parts = [j['tts_speech'] for j in chunks]
+        return torch.cat(parts, dim=1) if parts else None
 
-        # zero_shot usage
+
+    def generate_wave_zero_shot(self, dubbing_text:str, ref_audio, ref_text, speed_factor):
+        logger.debug(f"[abus_tts_cosyvoice.py] generate_wave_zero_shot - ref_audio = {ref_audio}, ref_text = {ref_text}, dubbing_text = {dubbing_text}")
         prompt_wav = self._prepare_prompt_wav(ref_audio)
         prompt_text = self.CV3_SYSTEM_PROMPT + ref_text if self._is_cv3() else ref_text
-        for i, j in enumerate(self.cosyvoice.inference_zero_shot(dubbing_text, prompt_text, prompt_wav, stream=False, speed=speed_factor, text_frontend=False)):
-            torchaudio.save(output_file, j['tts_speech'], self.cosyvoice.sample_rate)
+        try:
+            return self._collect(self.cosyvoice.inference_zero_shot(dubbing_text, prompt_text, prompt_wav, stream=False, speed=speed_factor, text_frontend=False))
+        finally:
+            cmd_delete_file(prompt_wav)
 
 
-    def generate_audio_cross_lingual(self, dubbing_text:str, output_file, ref_audio, ref_text, speed_factor):
-        logger.debug(f"[abus_tts_cosyvoice.py] generate_audio_cross_lingual - ref_audio = {ref_audio}, ref_text = {ref_text}, dubbing_text = {dubbing_text}")
-
+    def generate_wave_cross_lingual(self, dubbing_text:str, ref_audio, ref_text, speed_factor):
+        logger.debug(f"[abus_tts_cosyvoice.py] generate_wave_cross_lingual - ref_audio = {ref_audio}, ref_text = {ref_text}, dubbing_text = {dubbing_text}")
         # fine grained control, for supported control, check cosyvoice/tokenizer/tokenizer.py#L248
         prompt_wav = self._prepare_prompt_wav(ref_audio)
         tts_text = self.CV3_SYSTEM_PROMPT + dubbing_text if self._is_cv3() else dubbing_text
-        for i, j in enumerate(self.cosyvoice.inference_cross_lingual(tts_text, prompt_wav, speed=speed_factor, stream=False)):
-            torchaudio.save(output_file, j['tts_speech'], self.cosyvoice.sample_rate)
+        try:
+            return self._collect(self.cosyvoice.inference_cross_lingual(tts_text, prompt_wav, speed=speed_factor, stream=False))
+        finally:
+            cmd_delete_file(prompt_wav)
 
-    def generate_audio_instruct(self, dubbing_text:str, output_file, ref_audio, ref_text, speed_factor):
-        logger.debug(f"[abus_tts_cosyvoice.py] generate_audio_instruct - ref_audio = {ref_audio}, ref_text = {ref_text}, dubbing_text = {dubbing_text}")
 
-        # instruct usage
+    def generate_wave_instruct(self, dubbing_text:str, ref_audio, ref_text, speed_factor):
+        logger.debug(f"[abus_tts_cosyvoice.py] generate_wave_instruct - ref_audio = {ref_audio}, ref_text = {ref_text}, dubbing_text = {dubbing_text}")
         prompt_wav = self._prepare_prompt_wav(ref_audio)
         instruct_text = self.CV3_SYSTEM_PROMPT if self._is_cv3() else ''
-        for i, j in enumerate(self.cosyvoice.inference_instruct2(dubbing_text, instruct_text, prompt_wav, stream=False)):
-            torchaudio.save(output_file, j['tts_speech'], self.cosyvoice.sample_rate)
+        try:
+            return self._collect(self.cosyvoice.inference_instruct2(dubbing_text, instruct_text, prompt_wav, stream=False))
+        finally:
+            cmd_delete_file(prompt_wav)
 
 
     def postprocess(self, speech, top_db=60, hop_length=220, win_length=440):
@@ -171,96 +182,54 @@ class CosyVoiceInference:
     
     
     
-    def request_tts(self, line: str, output_file: str, ref_audio, ref_text, inference_mode, speed_factor, audio_format):
-        output_voice_file = os.path.join(path_dubbing_folder(), path_new_filename(ext = f".{audio_format}"))
+    def synthesize_line(self, line: str, ref_audio, ref_text, inference_mode, speed_factor):
+        """One line -> trimmed 48kHz stereo AudioSegment (in memory), or None to leave it silent."""
         line = AbusText.normalize_text(line)
         if len(line) < 1:
-            logger.warning(f"[abus_tts_cosyvoice.py] request_tts - error: no line")
-            return False
-        
-        logger.debug(f'[abus_tts_cosyvoice.py] request_tts - line = {line}')
+            logger.warning(f"[abus_tts_cosyvoice.py] synthesize_line - error: no line")
+            return None
+        logger.debug(f'[abus_tts_cosyvoice.py] synthesize_line - line = {line}')
 
         if inference_mode == "Cross-Lingual":
-            self.generate_audio_cross_lingual(line, output_voice_file, ref_audio, ref_text, speed_factor)
+            speech = self.generate_wave_cross_lingual(line, ref_audio, ref_text, speed_factor)
         elif inference_mode == "Instruct":
-            self.generate_audio_instruct(line, output_voice_file, ref_audio, ref_text, speed_factor)            
+            speech = self.generate_wave_instruct(line, ref_audio, ref_text, speed_factor)
         else:
-            self.generate_audio_zero_shot(line, output_voice_file, ref_audio, ref_text, speed_factor)
-            
-        
-        trimed_voice_file = path_add_postfix(output_voice_file, "_trimed")
-        AbusAudio.trim_silence_file(output_voice_file, trimed_voice_file)        
-        ffmpeg_to_stereo(trimed_voice_file, output_file)
-        
-        try:
-            os.remove(output_voice_file)
-            os.remove(trimed_voice_file)
-        except Exception as e:
-            logger.error(f"[abus_tts_cosyvoice.py] request_tts - error: {e}")
-            return False        
+            speech = self.generate_wave_zero_shot(line, ref_audio, ref_text, speed_factor)
+        if speech is None:
+            return None
+        return finish_segment(audio_from_array(speech, self.cosyvoice.sample_rate))
+
+
+    def request_tts(self, line: str, output_file: str, ref_audio, ref_text, inference_mode, speed_factor, audio_format):
+        seg = self.synthesize_line(line, ref_audio, ref_text, inference_mode, speed_factor)
+        if seg is None:
+            return False
+        save_segment(seg, output_file)
         return True
-    
+
 
     def srt_to_voice(self, subtitle_file: str, output_file: str, ref_audio, ref_text, inference_mode, speed_factor, audio_format, progress=gr.Progress()):
         tts_subtitle_file = path_add_postfix(subtitle_file, f"-cosyvoice", ".srt")
-        
-        # AbusText.process_subtitle_for_tts(subtitle_file, tts_subtitle_file)
-        AbusSpacy.process_subtitle_for_tts(subtitle_file, tts_subtitle_file)   
+        AbusSpacy.process_subtitle_for_tts(subtitle_file, tts_subtitle_file)
 
         segments_folder = path_tts_segments_folder(subtitle_file)
-        full_subs = pysubs2.load(tts_subtitle_file, encoding="utf-8")
-        subs = full_subs
-        
-        combined_audio = AudioSegment.empty()
-        for i in progress.tqdm(range(len(subs)), desc='Generating...'):
-            line = subs[i]
-            next_line = subs[i+1] if i < len(subs)-1 else None
-            
-            if i == 0:
-                silence = AudioSegment.silent(duration=line.start)
-                combined_audio += silence   
+        subs = pysubs2.load(tts_subtitle_file, encoding="utf-8")
+        timeline = subtitle_to_audio(subs, lambda text: self.synthesize_line(text, ref_audio, ref_text, inference_mode, speed_factor),
+                                     segments_folder, progress)
+        timeline.export(output_file, audio_format)
+        cmd_delete_file(tts_subtitle_file)
 
-            tts_segment_file = os.path.join(segments_folder, f'tts_{i+1}.{audio_format}')
-            tts_result = self.request_tts(line.text, tts_segment_file, ref_audio, ref_text, inference_mode, speed_factor, audio_format)
 
-            if tts_result == False:
-                if next_line:
-                    silence = AudioSegment.silent(duration=next_line.start-line.start)
-                    combined_audio += silence
-                continue        
-            
-            combined_audio += AudioSegment.from_file(tts_segment_file)
-
-            if next_line and len(combined_audio) < next_line.start:
-                silence_length = next_line.start - len(combined_audio)
-                silence = AudioSegment.silent(duration=silence_length)
-                combined_audio += silence
-            elif next_line:
-                AbusAudio.move_subtitle_start_preserve_duration(next_line, len(combined_audio))
-                
-        combined_audio.export(output_file, format=audio_format)   
-        cmd_delete_file(tts_subtitle_file)        
-     
-    
     def text_to_voice(self, dubbing_text: str, output_file: str, ref_audio, ref_text, inference_mode, speed_factor, audio_format, progress=gr.Progress()):
         segments_folder = path_tts_segments_folder(output_file)
-                  
         use_punctuation = AbusText.has_punctuation_marks(dubbing_text)
         lines = AbusText.split_into_sentences(dubbing_text, use_punctuation)
-        lines = lines
-        
-        combined_audio = AudioSegment.empty() 
-        for i in progress.tqdm(range(len(lines)), desc='Generating...'):
-            tts_segment_file = os.path.join(segments_folder, f'tts_{i+1:06}.{audio_format}')    
-            tts_result = self.request_tts(lines[i], tts_segment_file, ref_audio, ref_text, inference_mode, speed_factor, audio_format)
-            if tts_result == False:
-                continue
-            combined_audio += AudioSegment.from_file(tts_segment_file)
-            
-        combined_audio.export(output_file, format=audio_format)
+        timeline = lines_to_audio(lines, lambda i, t: self.synthesize_line(t, ref_audio, ref_text, inference_mode, speed_factor),
+                                  segments_folder, progress)
+        timeline.export(output_file, audio_format)
 
-    
-    
+
     def infer_single(self, dubbing_text:str, output_file, celeb_audio, celeb_transcript, inference_mode, speed_factor, audio_format: str, progress=gr.Progress()):
         self.set_random_seed()
                 

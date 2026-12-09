@@ -9,6 +9,7 @@ from app.abus_ffmpeg import *
 from app.abus_text import *
 from app.abus_nlp_spacy import *
 from app.abus_audio import *
+from app.abus_tts_segment import *
 from app.abus_config import get_azure_speech_key, get_azure_speech_region
 
 import azure.cognitiveservices.speech as speechsdk
@@ -92,93 +93,52 @@ class AzureTTS:
 
     
     
-    def request_tts(self, line: str, output_file: str, voice_name: str, semitones, speed_factor, volume_factor, audio_format):
-        # Audio48Khz192KBitRateMonoMp3
-        output_voice_file = os.path.join(path_dubbing_folder(), path_new_filename(ext = ".mp3"))
+    def synthesize_line(self, line: str, voice_name: str, semitones, speed_factor, volume_factor):
+        """One line -> trimmed 48kHz stereo AudioSegment (in memory), or None to leave it silent."""
         line = AbusText.normalize_text(line)
         if len(line) < 1:
-            logger.warning(f"[abus_tts_azure.py] request_tts - error: no line")
-            return False
-        
-        logger.debug(f'[abus_tts_azure.py] request_tts - line = {line}')
-        
-        if False == self.generate_audio(line, voice_name, output_voice_file, rate=speed_factor, volume=volume_factor, pitch=semitones):
-            logger.warning(f"[abus_tts_azure.py] request_tts - error: API returns False")
-            return False
-                
-        trimed_voice_file = path_add_postfix(output_voice_file, "_trimed")
-        AbusAudio.trim_silence_file(output_voice_file, trimed_voice_file)
-        
-        ffmpeg_to_stereo(trimed_voice_file, output_file)
-        
+            logger.warning(f"[abus_tts_azure.py] synthesize_line - error: no line")
+            return None
+        logger.debug(f'[abus_tts_azure.py] synthesize_line - line = {line}')
+
+        # Audio48Khz192KBitRateMonoMp3: the SDK writes the file itself
+        output_voice_file = os.path.join(path_dubbing_folder(), path_new_filename(ext = ".mp3"))
         try:
-            os.remove(output_voice_file)
-            os.remove(trimed_voice_file)
-        except Exception as e:
-            logger.error(f"[abus_tts_azure.py] request_tts - error: {e}")
+            if False == self.generate_audio(line, voice_name, output_voice_file, rate=speed_factor, volume=volume_factor, pitch=semitones):
+                logger.warning(f"[abus_tts_azure.py] synthesize_line - error: API returns False")
+                return None
+            return finish_segment(audio_from_file(output_voice_file))
+        finally:
+            cmd_delete_file(output_voice_file)
+
+
+    def request_tts(self, line: str, output_file: str, voice_name: str, semitones, speed_factor, volume_factor, audio_format):
+        seg = self.synthesize_line(line, voice_name, semitones, speed_factor, volume_factor)
+        if seg is None:
             return False
-        
+        save_segment(seg, output_file)
         return True
-    
-    
+
+
     def srt_to_voice(self, subtitle_file: str, output_file: str, voice_name: str, semitones, speed_factor, volume_factor, audio_format, progress=gr.Progress()):
         tts_subtitle_file = path_add_postfix(subtitle_file, f"-{voice_name}", ".srt")
-        
-        # AbusText.process_subtitle_for_tts(subtitle_file, tts_subtitle_file)
         AbusSpacy.process_subtitle_for_tts(subtitle_file, tts_subtitle_file)
-  
 
         segments_folder = path_tts_segments_folder(subtitle_file)
-        full_subs = pysubs2.load(tts_subtitle_file, encoding="utf-8")
-        subs = full_subs
-        
-        combined_audio = AudioSegment.empty()
-        for i in progress.tqdm(range(len(subs)), desc='Generating...'):
-            line = subs[i]
-            next_line = subs[i+1] if i < len(subs)-1 else None
-            
-            if i == 0:
-                silence = AudioSegment.silent(duration=line.start)
-                combined_audio += silence   
+        subs = pysubs2.load(tts_subtitle_file, encoding="utf-8")
+        timeline = subtitle_to_audio(subs, lambda text: self.synthesize_line(text, voice_name, semitones, speed_factor, volume_factor),
+                                     segments_folder, progress)
+        timeline.export(output_file, audio_format)
+        cmd_delete_file(tts_subtitle_file)
 
-            tts_segment_file = os.path.join(segments_folder, f'tts_{i+1}.{audio_format}')
-            tts_result = self.request_tts(line.text, tts_segment_file, voice_name, semitones, speed_factor, volume_factor, audio_format)
-
-            if tts_result == False:
-                if next_line:
-                    silence = AudioSegment.silent(duration=next_line.start-line.start)
-                    combined_audio += silence
-                continue        
-            
-            combined_audio += AudioSegment.from_file(tts_segment_file)
-
-            if next_line and len(combined_audio) < next_line.start:
-                silence_length = next_line.start - len(combined_audio)
-                silence = AudioSegment.silent(duration=silence_length)
-                combined_audio += silence
-            elif next_line:
-                AbusAudio.move_subtitle_start_preserve_duration(next_line, len(combined_audio))
-                
-        combined_audio.export(output_file, format=audio_format)
-        cmd_delete_file(tts_subtitle_file)                        
-          
 
     def text_to_voice(self, text: str, output_file: str, voice_name: str, semitones, speed_factor, volume_factor, audio_format, progress=gr.Progress()):
-        segments_folder = path_tts_segments_folder(output_file)  
-        
+        segments_folder = path_tts_segments_folder(output_file)
         use_punctuation = AbusText.has_punctuation_marks(text)
         lines = AbusText.split_into_sentences(text, use_punctuation)
-        lines = lines
-        
-        combined_audio = AudioSegment.empty() 
-        for i in progress.tqdm(range(len(lines)), desc='Generating...'):
-            tts_segment_file = os.path.join(segments_folder, f'tts_{i+1:06}.{audio_format}')    
-            tts_result = self.request_tts(lines[i], tts_segment_file, voice_name, semitones, speed_factor, volume_factor, audio_format)
-            if tts_result == False:
-                continue
-            combined_audio += AudioSegment.from_file(tts_segment_file)
-            
-        combined_audio.export(output_file, format=audio_format)
+        timeline = lines_to_audio(lines, lambda i, t: self.synthesize_line(t, voice_name, semitones, speed_factor, volume_factor),
+                                  segments_folder, progress)
+        timeline.export(output_file, audio_format)
 
 
     def infer(self, text: str, output_file: str, voice_name: str, semitones, speed_factor, volume_factor, audio_format, progress=gr.Progress()):

@@ -38,6 +38,10 @@ The `app/` directory is organized in three cooperating layers — when adding a 
 - **ASR:** `GradioGulliver.switch_case()` selects one of `faster-whisper` / `whisper` / `whisper-timestamped` by name, returning the matching `*Inference` class from `abus_asr_*.py`. Unknown names (e.g. `whisperX` persisted in an old `config-user.json5`) fall back to faster-whisper.
 - **Azure vs. free:** `abus_genuine.azure_text_api_working()` (backed by `abus_config` + `.env`) decides at runtime whether translation/TTS use Azure (`AzureTranslator`/`AzureTTS`) or the free path (`DeepTranslator`/`EdgeTTS`). Copy `.env.example` → `.env` to enable Azure.
 
+### TTS line pipeline
+
+Every TTS engine (`abus_tts_edge/azure/f5/cosyvoice/voxcpm/kokoro`) exposes `synthesize_line(...) -> AudioSegment | None` and builds subtitle/text output through `app/abus_tts_segment.py` (`subtitle_to_audio`, `lines_to_audio`, `AudioTimeline`). Lines are decoded (soundfile), trimmed, resampled to 48kHz stereo (soxr) and appended in memory; ffmpeg runs once for the final file. Do not reintroduce per-line ffmpeg/ffprobe calls (`ffmpeg_to_stereo`, `trim_silence_file`, `AudioSegment.from_file` on mp3): process start-up can cost seconds per launch on machines with endpoint security, which made dubbing ~10x slower. `request_tts(line, output_file, ...)` remains for callers that need a file per line (RVC, batch TTS).
+
 ### Configuration
 
 `src/config.py` `UserConfig` loads `app/config-user.json5` (JSON5), overlaying a large `default_user_config` dict of defaults. UI widgets read initial values via `user_config.get(key, default)` and persist changes via `user_config.set(key, value)` (which writes the file immediately). Add new persisted settings to both the JSON5 file and the defaults dict.
