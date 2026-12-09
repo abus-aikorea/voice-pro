@@ -89,8 +89,12 @@ dependencies = [
     "pyopenjtalk-plus",
     # NLP
     "spacy>=3.8,<3.9",
-    # en_core_web_sm is needed at import time by misaki/kokoro G2P; other languages
-    # are downloaded at runtime by spacy.cli.download, which needs pip in the env
+    # needed by the zh_core_web_* models (downloaded at runtime into model/spacy, see abus_nlp_spacy);
+    # ja_core_news_* needs sudachipy/sudachidict-core, which misaki[ja] already pulls in
+    "spacy-pkuseg>=1.0.2,<2",
+    # en_core_web_sm is needed at import time by misaki/kokoro G2P. The other spaCy models
+    # (*_lg for subtitle sentence splitting) are downloaded once into model/spacy by
+    # app/abus_nlp_spacy.py - not pip-installed, because `uv sync` removes unlocked packages
     "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
     "pip",
     # faster HF downloads from xet-enabled repos

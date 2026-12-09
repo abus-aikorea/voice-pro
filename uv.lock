@@ -3799,6 +3799,26 @@ wheels = [
 ]
 
 [[package]]
+name = "spacy-pkuseg"
+version = "1.0.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "srsly" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/da/55/9e9cd1063425bb9237196093b0586e221d307247a8dc25d2121882d65d73/spacy_pkuseg-1.0.2.tar.gz", hash = "sha256:20aea9aaece9fcba8e8f295b55b463bf80cd930039a8b600a51346fa73a58697", size = 2206160, upload-time = "2026-10-26T19:37:07.143Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/15/25/37f5bf50eb5b81bfd7284feeea5fb739c4f3966d7c2f7e789f9252447d67/spacy_pkuseg-1.0.2-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:ba11c23625f9e77d81f1956fbca651af20693dfcdb013b8b3384c59de1b46cfd", size = 2517042, upload-time = "2026-10-26T19:36:02.09Z" },
+    { url = "https://files.pythonhosted.org/packages/91/3a/b100b60a13afda6dc745ce4d58b56a1c05a50b02dd12359b0a8e5b3d3265/spacy_pkuseg-1.0.2-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:38c61cd113729eff6cb96609e154dca13bf43c49e6f5f15dae7de2a86541b61f", size = 2506610, upload-time = "2026-10-26T19:36:03.999Z" },
+    { url = "https://files.pythonhosted.org/packages/86/2b/6e4c5914fe4494aca0e393b2ba7df0f2c22f6429b9781d5cce124e6ade1e/spacy_pkuseg-1.0.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2ecb1d65e17a4d97866e19a296efe3b26c087513fbd598c933c5e78d15b4672e", size = 4244193, upload-time = "2026-10-26T19:36:06.369Z" },
+    { url = "https://files.pythonhosted.org/packages/43/1a/d227b40182bf1b3e6ebe72ea4e5d1ac7ca94d8d5b670cd6633bcd78d2d9c/spacy_pkuseg-1.0.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8bb338346b1ae92423f447f2fba4ab2dd3d7fc241ac99e0e993fbd7920db3a85", size = 4306932, upload-time = "2026-10-26T19:36:08.294Z" },
+    { url = "https://files.pythonhosted.org/packages/53/f6/cfac530328c488f3256e3c82d372b97e20bc322679404e18797659774d09/spacy_pkuseg-1.0.2-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:3b8a3acc41e580167fd138670d32d03cee34b4b625525bd9e9fcf5f48b60de56", size = 5194935, upload-time = "2026-10-26T19:36:10.438Z" },
+    { url = "https://files.pythonhosted.org/packages/a8/5e/ad4490079368f6054f84b23eb0cb1e6c1cbdfdf57058ce638b1d311a2ee3/spacy_pkuseg-1.0.2-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:a59a438cdb8179b5169630cca2e129860454a0f8e6d1b6e6f5e2efbf63aa916d", size = 5334241, upload-time = "2026-10-26T19:36:12.865Z" },
+    { url = "https://files.pythonhosted.org/packages/82/be/4fc018cbc706f36e7e2cefe2199e56c572aafd25c702550732da9da5ad89/spacy_pkuseg-1.0.2-cp312-cp312-win_amd64.whl", hash = "sha256:e1d68c61b820ce9f6a96fc5165bda77ed0686d26f78594d63c29a86c19f1e0cd", size = 2468005, upload-time = "2026-10-26T19:36:14.934Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/b2/b0009d764e597f1b8b596abe270b102eb82bb4077452a7d0eb075f9af8e9/spacy_pkuseg-1.0.2-cp312-cp312-win_arm64.whl", hash = "sha256:9d144d090f6b581af6b62c6610c39e2418a0bed2b6d08f3efa190d2071395a8b", size = 2441502, upload-time = "2026-10-26T19:36:16.772Z" },
+]
+
+[[package]]
 name = "srsly"
 version = "2.5.3"
 source = { registry = "https://pypi.org/simple" }
@@ -4644,6 +4664,7 @@ dependencies = [
     { name = "soundcard" },
     { name = "soundfile" },
     { name = "spacy" },
+    { name = "spacy-pkuseg" },
     { name = "structlog" },
     { name = "torchcodec" },
     { name = "tqdm" },
@@ -4731,6 +4752,7 @@ requires-dist = [
     { name = "soundcard" },
     { name = "soundfile" },
     { name = "spacy", specifier = ">=3.8,<3.9" },
+    { name = "spacy-pkuseg", specifier = ">=1.0.2,<2" },
     { name = "structlog" },
     { name = "torch", marker = "(sys_platform == 'linux' and extra == 'gpu') or (sys_platform == 'win32' and extra == 'gpu')", specifier = "==2.8.0", index = "https://download.pytorch.org/whl/cu128", conflict = { package = "voice-pro", extra = "gpu" } },
     { name = "torch", marker = "sys_platform != 'linux' and sys_platform != 'win32' and extra == 'gpu'", specifier = "==2.8.0" },

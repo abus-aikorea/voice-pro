@@ -1,9 +1,81 @@
+import glob
+import os
 import re
+import shutil
+import zipfile
 import pysubs2
+import requests
 import spacy
-from spacy.cli.download import download
 from typing import List, Optional
 from lingua import LanguageDetectorBuilder
+
+from app.abus_path import path_model_folder
+
+import structlog
+logger = structlog.get_logger()
+
+
+# spaCy 언어 모델(예: en_core_web_lg 400MB)은 lock 파일에 없는 패키지라, 예전처럼 pip로 가상환경에
+# 설치하면 start.bat / update.bat 의 `uv sync`가 실행할 때마다 지워 버려 매번 다시 받아야 했다.
+# 대신 wheel을 model/spacy/ 에 한 번 풀어 두고 경로로 로드한다 (uv sync와 무관하게 유지됨).
+def _spacy_model_root():
+    return os.path.join(path_model_folder(), "spacy")
+
+
+def _cached_spacy_model(model_name: str) -> Optional[str]:
+    configs = sorted(glob.glob(os.path.join(_spacy_model_root(), f"{model_name}-*", model_name, f"{model_name}-*", "config.cfg")))
+    return os.path.dirname(configs[-1]) if configs else None
+
+
+def _download_spacy_model(model_name: str) -> str:
+    from spacy import about
+    from spacy.cli.download import get_compatibility, get_version, get_model_filename
+    try:
+        version = get_version(model_name, get_compatibility())
+    except SystemExit:      # spaCy's msg.fail() exits instead of raising
+        raise RuntimeError(f"No spaCy {about.__version__} compatible package for {model_name} (or the compatibility table could not be fetched).")
+
+    url = about.__download_url__ + "/" + get_model_filename(model_name, version)
+    root = _spacy_model_root()
+    os.makedirs(root, exist_ok=True)
+    wheel_path = os.path.join(root, f"{model_name}-{version}.whl.part")
+    target_dir = os.path.join(root, f"{model_name}-{version}")
+    temp_dir = target_dir + ".part"
+
+    logger.info(f"[abus_nlp_spacy.py] downloading spaCy model {model_name}-{version} to {target_dir} (one time)")
+    with requests.get(url, stream=True, timeout=60) as r:
+        r.raise_for_status()
+        total = int(r.headers.get("content-length", 0))
+        done, next_report = 0, 0.1
+        with open(wheel_path, "wb") as f:
+            for chunk in r.iter_content(chunk_size=1 << 20):
+                f.write(chunk)
+                done += len(chunk)
+                if total and done / total >= next_report:
+                    print(f"  {model_name}: {done / 1e6:.0f}/{total / 1e6:.0f} MB", flush=True)
+                    next_report += 0.1
+
+    shutil.rmtree(temp_dir, ignore_errors=True)
+    with zipfile.ZipFile(wheel_path) as zf:
+        members = [m for m in zf.namelist() if m.startswith(f"{model_name}/")]
+        zf.extractall(temp_dir, members)
+    shutil.rmtree(target_dir, ignore_errors=True)
+    os.replace(temp_dir, target_dir)
+    os.remove(wheel_path)
+
+    path = _cached_spacy_model(model_name)
+    if path is None:
+        raise RuntimeError(f"spaCy model {model_name} was downloaded but no config.cfg was found in {target_dir}")
+    return path
+
+
+def load_spacy_model(model_name: str, **kwargs):
+    """Installed package (e.g. en_core_web_sm from the lock file) -> cached copy in model/spacy -> download once."""
+    if spacy.util.is_package(model_name):
+        return spacy.load(model_name, **kwargs)
+    path = _cached_spacy_model(model_name) or _download_spacy_model(model_name)
+    return spacy.load(path, **kwargs)
+
 
 class AbusSpacy:
     MAX_MERGE_GAP_MS = 1000
@@ -71,11 +143,7 @@ class AbusSpacy:
         if key not in cls._nlp_models:
             model_dict = cls.SUPPORTED_LANGUAGES.get(lang, cls.SUPPORTED_LANGUAGES['en'])
             model_name = model_dict.get(model_size, model_dict['sm'])
-            try:
-                cls._nlp_models[key] = spacy.load(model_name, disable=["tagger", "ner"])
-            except OSError:
-                download(model_name)
-                cls._nlp_models[key] = spacy.load(model_name, disable=["tagger", "ner"])
+            cls._nlp_models[key] = load_spacy_model(model_name, disable=["tagger", "ner"])
             cls._nlp_models[key].add_pipe('sentencizer', first=True)
         return cls._nlp_models[key]
 
