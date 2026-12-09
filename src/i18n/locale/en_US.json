@@ -110,6 +110,7 @@
     "Speech Generation": "Speech Generation",
     "Voice": "Voice",
     "Some lines could not be translated and were kept in the original language. The translation service may be rate-limited by your network - please try again later.": "Some lines could not be translated and were kept in the original language. The translation service may be rate-limited by your network - please try again later.",
+    "Google Translate is refusing all requests from your network (blocked as unusual traffic), so translation was stopped and the remaining lines were kept in the original language. Try again later or from another network, or set up Azure Translator in .env (free tier: 2 million characters per month).": "Google Translate is refusing all requests from your network (blocked as unusual traffic), so translation was stopped and the remaining lines were kept in the original language. Try again later or from another network, or set up Azure Translator in .env (free tier: 2 million characters per month).",
     "No media source registered. Please upload media and click Submit first.": "No media source registered. Please upload media and click Submit first.",
     "ffmpeg is not installed. Run configure.bat (or configure.sh) as administrator to install it.": "ffmpeg is not installed. Run configure.bat (or configure.sh) as administrator to install it.",
     "Please provide a media file, a microphone recording, or a YouTube URL.": "Please provide a media file, a microphone recording, or a YouTube URL.",

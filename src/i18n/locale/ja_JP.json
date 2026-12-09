@@ -110,6 +110,7 @@
     "Speech Generation": "音声合成",
     "Voice": "音声",
     "Some lines could not be translated and were kept in the original language. The translation service may be rate-limited by your network - please try again later.": "一部の行を翻訳できず、原文のまま残しました。ネットワークが翻訳サービスを制限している可能性があります。しばらくしてから再試行してください。",
+    "Google Translate is refusing all requests from your network (blocked as unusual traffic), so translation was stopped and the remaining lines were kept in the original language. Try again later or from another network, or set up Azure Translator in .env (free tier: 2 million characters per month).": "Google翻訳がこのネットワークからのリクエストをすべて拒否しているため（不審なトラフィックとしてブロック）、翻訳を中止し、残りの行は原文のままにしました。時間をおいて、または別のネットワークから再試行するか、.envでAzure Translatorを設定してください（無料枠：月200万文字）。",
     "No media source registered. Please upload media and click Submit first.": "登録されたメディアがありません。先にメディアをアップロード/入力して登録ボタンを押してください。",
     "ffmpeg is not installed. Run configure.bat (or configure.sh) as administrator to install it.": "ffmpegがインストールされていません。configure.bat（またはconfigure.sh）を管理者権限で実行してインストールしてください。",
     "Please provide a media file, a microphone recording, or a YouTube URL.": "メディアファイル、マイク録音、またはYouTubeのURLを入力してください。",

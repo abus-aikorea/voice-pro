@@ -110,6 +110,7 @@
     "Speech Generation": "음성합성",
     "Voice": "보이스",
     "Some lines could not be translated and were kept in the original language. The translation service may be rate-limited by your network - please try again later.": "일부 라인을 번역하지 못해 원문으로 유지했습니다. 네트워크(사내 보안장비)가 번역 서비스를 제한했을 수 있습니다 - 잠시 후 다시 시도해 주세요.",
+    "Google Translate is refusing all requests from your network (blocked as unusual traffic), so translation was stopped and the remaining lines were kept in the original language. Try again later or from another network, or set up Azure Translator in .env (free tier: 2 million characters per month).": "Google 번역이 이 네트워크의 요청을 모두 거부하고 있어(비정상 트래픽으로 차단) 번역을 중단했고, 나머지 라인은 원문으로 유지했습니다. 잠시 후 또는 다른 네트워크에서 다시 시도하거나, .env에 Azure Translator를 설정하세요(무료 등급: 월 200만 자).",
     "No media source registered. Please upload media and click Submit first.": "등록된 미디어가 없습니다. 먼저 미디어를 업로드/입력하고 등록 버튼을 눌러 주세요.",
     "ffmpeg is not installed. Run configure.bat (or configure.sh) as administrator to install it.": "ffmpeg가 설치되어 있지 않습니다. configure.bat(또는 configure.sh)을 관리자 권한으로 실행하여 설치해 주세요.",
     "Please provide a media file, a microphone recording, or a YouTube URL.": "미디어 파일, 마이크 녹음 또는 YouTube URL을 입력해 주세요.",

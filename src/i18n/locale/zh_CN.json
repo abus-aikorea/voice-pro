@@ -110,6 +110,7 @@
     "Speech Generation": "语音生成",
     "Voice": "语音",
     "Some lines could not be translated and were kept in the original language. The translation service may be rate-limited by your network - please try again later.": "部分行未能翻译，已保留原文。您的网络可能限制了翻译服务，请稍后重试。",
+    "Google Translate is refusing all requests from your network (blocked as unusual traffic), so translation was stopped and the remaining lines were kept in the original language. Try again later or from another network, or set up Azure Translator in .env (free tier: 2 million characters per month).": "Google 翻译正在拒绝来自您网络的所有请求（被判定为异常流量而封锁），因此已停止翻译，其余行保留原文。请稍后或换一个网络再试，或在 .env 中设置 Azure Translator（免费层：每月 200 万字符）。",
     "No media source registered. Please upload media and click Submit first.": "没有已注册的媒体。请先上传/输入媒体并点击提交按钮。",
     "ffmpeg is not installed. Run configure.bat (or configure.sh) as administrator to install it.": "未安装ffmpeg。请以管理员身份运行configure.bat（或configure.sh）进行安装。",
     "Please provide a media file, a microphone recording, or a YouTube URL.": "请提供媒体文件、麦克风录音或YouTube网址。",
