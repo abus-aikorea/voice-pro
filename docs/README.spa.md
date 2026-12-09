@@ -101,6 +101,7 @@ Como una alternativa sólida a **ElevenLabs**, Voice-Pro empodera a podcasters, 
 - 🛠️ Corregido: `start.bat` ya no se detiene con el error falso "installer_files is not writable by the current user" (un error introducido en la v4.1.0).
 - 🌐 Instalación más fiable en redes restringidas/corporativas: menos descargas en paralelo, tiempos de espera más largos y más reintentos, y la instalación se reintenta automáticamente hasta 3 veces si falla. Los paquetes ya descargados se conservan, así que al ejecutar `start.bat` de nuevo continúa donde se quedó en lugar de empezar de cero.
 - 📦 `bitsandbytes` ya no se instala. Solo se necesita para entrenar F5-TTS, no para usar Voice-Pro, y su descarga de más de 55 MB fallaba a menudo en redes corporativas.
+- 🌍 La traducción gratuita (Google) ahora se detiene en segundos cuando Google bloquea su red, en lugar de reintentar cada línea durante hasta ~30 minutos, e indica cómo continuar: inténtelo más tarde o desde otra red, o configure Azure Translator en `.env` (nivel gratuito: 2 millones de caracteres al mes).
 - ⬆️ Actualización: `git pull` y luego ejecute **start.bat** o **update.bat** (`.sh` en Mac/Linux). Si la v4.1.0 se detuvo con el error "not writable", no hace falta borrar `installer_files`.
 
 </details>

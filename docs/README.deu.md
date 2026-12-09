@@ -101,6 +101,7 @@ Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwickler
 - 🛠️ Behoben: `start.bat` bricht nicht mehr mit dem falschen Fehler „installer_files is not writable by the current user“ ab (ein Fehler aus v4.1.0).
 - 🌐 Zuverlässigere Installation in eingeschränkten Netzwerken/Firmennetzen: weniger parallele Downloads, längere Timeouts und mehr Wiederholungen; die Installation wird bei einem Fehler automatisch bis zu 3-mal wiederholt. Bereits heruntergeladene Pakete bleiben erhalten, sodass ein erneuter Start von `start.bat` fortsetzt statt neu zu beginnen.
 - 📦 `bitsandbytes` wird nicht mehr installiert. Es wird nur zum Trainieren von F5-TTS benötigt, nicht für Voice-Pro, und der über 55 MB große Download schlug in Firmennetzen oft fehl.
+- 🌍 Die kostenlose (Google-)Übersetzung bricht jetzt nach wenigen Sekunden ab, wenn Google Ihr Netzwerk blockiert, statt jede Zeile bis zu ~30 Minuten lang erneut zu versuchen, und erklärt das weitere Vorgehen: später oder über ein anderes Netzwerk erneut versuchen oder Azure Translator in `.env` einrichten (kostenlose Stufe: 2 Millionen Zeichen pro Monat).
 - ⬆️ Aktualisierung: `git pull`, dann **start.bat** oder **update.bat** ausführen (`.sh` unter Mac/Linux). Falls v4.1.0 mit dem „not writable“-Fehler abbrach, muss `installer_files` nicht gelöscht werden.
 
 </details>

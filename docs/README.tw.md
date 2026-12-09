@@ -101,6 +101,7 @@ Voice-Pro是一款革新多媒體內容製作的先進網頁應用程式。它�
 - 🛠️ 修正：`start.bat` 不再因「installer_files is not writable by the current user」這個錯誤的訊息而停止（v4.1.0 產生的錯誤）。
 - 🌐 在公司網路等受限環境中安裝更穩定：減少同時下載數、延長逾時並增加重試次數，安裝失敗時會自動重試最多 3 次。已下載的套件會保留，因此重新執行 `start.bat` 會接續安裝，而不是從頭開始。
 - 📦 不再安裝 `bitsandbytes`。它只在訓練 F5-TTS 時需要，使用 Voice-Pro 並不需要，而且超過 55MB 的下載在公司網路中經常失敗。
+- 🌍 當 Google 封鎖您的網路時，免費（Google）翻譯不再逐行重試、最長等待近 30 分鐘，而會在數十秒內停止並說明處理方式：稍後或換一個網路再試，或在 `.env` 中設定 Azure Translator（免費層：每月 200 萬字元）。
 - ⬆️ 更新：`git pull` 後執行 **start.bat** 或 **update.bat**（Mac/Linux 為 `.sh`）。若 v4.1.0 因「not writable」錯誤而停止，也不需要刪除 `installer_files`。
 
 </details>
