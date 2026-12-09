@@ -16,8 +16,12 @@ conflicts = [[
 
 [manifest]
 overrides = [
+    { name = "argbind", marker = "sys_platform == 'never'" },
     { name = "bitsandbytes", marker = "sys_platform == 'never'" },
+    { name = "datasets" },
+    { name = "funasr", marker = "sys_platform == 'never'" },
     { name = "pyopenjtalk", marker = "sys_platform == 'never'" },
+    { name = "spaces", marker = "sys_platform == 'never'" },
 ]
 
 [[package]]
@@ -109,6 +113,30 @@ wheels = [
 ]
 
 [[package]]
+name = "aliyun-python-sdk-core"
+version = "2.16.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cryptography", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "jmespath", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ea/38/eb3be49159d6442e68189f21a2205a199b51ca46cf42a3f874e695ff0ba9/aliyun_python_sdk_core-2.16.1-py3-none-any.whl", hash = "sha256:0f25a6e8ec1ea29c76610278cff81cbff85149a6e692bf2398a6f9b77e5e7424", size = 521331, upload-time = "2026-08-18T07:57:56.379Z" },
+]
+
+[[package]]
+name = "aliyun-python-sdk-kms"
+version = "2.16.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aliyun-python-sdk-core", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a8/2c/9877d0e6b18ecf246df671ac65a5d1d9fecbf85bdcb5d43efbde0d4662eb/aliyun-python-sdk-kms-2.16.5.tar.gz", hash = "sha256:f328a8a19d83ecbb965ffce0ec1e9930755216d104638cd95ecd362753b813b3", size = 12018, upload-time = "2024-08-30T09:01:20.104Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/11/5c/0132193d7da2c735669a1ed103b142fd63c9455984d48c5a88a1a516efaa/aliyun_python_sdk_kms-2.16.5-py2.py3-none-any.whl", hash = "sha256:24b6cdc4fd161d2942619479c8d050c63ea9cd22b044fe33b60bbb60153786f0", size = 99495, upload-time = "2024-08-30T09:01:18.462Z" },
+]
+
+[[package]]
 name = "annotated-doc"
 version = "0.0.4"
 source = { registry = "https://pypi.org/simple" }
@@ -153,6 +181,16 @@ sdist = { url = "https://files.pythonhosted.org/packages/3b/72/5562aabb8dd7181e8
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b0/7b/90df4a0a816d98d6ea26f559d87836d494a2cf1fcf063be67df50a7bcc30/anyio-4.14.1-py3-none-any.whl", hash = "sha256:4e5533c5b8ff0a24f5d7a176cbe6877129cd183893f66b537f8f227d10527d72", size = 124875, upload-time = "2026-06-24T20:56:04.413Z" },
 ]
+
+[[package]]
+name = "argbind"
+version = "0.3.9"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "docstring-parser", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "pyyaml", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8e/25/4422cf7777c0cedd2fbcbdf8face786be76186e6d2e7b66f5f37e266b604/argbind-0.3.9.tar.gz", hash = "sha256:1b159c04af56858a91d59c7a47bc9ea39d96adfce1d7fcfa38050d7ac9815745", size = 17567, upload-time = "2024-05-24T21:33:21.281Z" }
 
 [[package]]
 name = "attrs"
@@ -205,18 +243,18 @@ wheels = [
 
 [[package]]
 name = "azure-cognitiveservices-speech"
-version = "1.50.0"
+version = "1.53.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "azure-core" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5a/15/74435b6b1d25f1c1bd419dd54623c75b5ab4fe4e503b3cd39c09fe77249f/azure_cognitiveservices_speech-1.50.0-py3-none-macosx_10_14_x86_64.whl", hash = "sha256:a199cac027f4f3c4972b9c76efb425dd7479eabd4beb9c613140fe5549c649c6", size = 3447238, upload-time = "2026-05-12T23:06:10.517Z" },
-    { url = "https://files.pythonhosted.org/packages/3c/ef/c8677f5776c92dcaedad37df0eea2bd92063160c84266e39a847a6e1f175/azure_cognitiveservices_speech-1.50.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:2621d1c95741c0864d418f88c59d1355bde0d893beb57c609b6ae4819c99e591", size = 3246184, upload-time = "2026-05-12T23:06:12.322Z" },
-    { url = "https://files.pythonhosted.org/packages/dd/bb/ff715a28d81fbd8627558033865c68ee44db08ce4151cc655769d1acfc5d/azure_cognitiveservices_speech-1.50.0-py3-none-manylinux1_x86_64.whl", hash = "sha256:e58faf51d82963b395c06a7e65dd6bead71c242e013695c62949ff8b9607d77e", size = 2773363, upload-time = "2026-05-12T23:06:14.327Z" },
-    { url = "https://files.pythonhosted.org/packages/06/af/159d198d8d8771586dba7ec762c7737b273284b34533c3eeb0fa5a8afde5/azure_cognitiveservices_speech-1.50.0-py3-none-manylinux2014_aarch64.whl", hash = "sha256:828891baac849137d9773d980910939c0541cbfc4653265597fea592684efafd", size = 2707839, upload-time = "2026-05-12T23:06:16.471Z" },
-    { url = "https://files.pythonhosted.org/packages/36/a6/ecea3fa6faa41e75c765072e714af546e0c1b117e6fd5b1c1b132849785f/azure_cognitiveservices_speech-1.50.0-py3-none-win_amd64.whl", hash = "sha256:c600bdab8bcc12b3e7e1297c0026dbe09edf90d9b399a719303132c216bc8002", size = 2588072, upload-time = "2026-05-12T23:06:18.91Z" },
-    { url = "https://files.pythonhosted.org/packages/58/c2/c96085f2b74c0eab8e2e9cd34c57b4768768777d575199905747fcabbe2c/azure_cognitiveservices_speech-1.50.0-py3-none-win_arm64.whl", hash = "sha256:44279ad5430db7484ef412d89599f926e623b184a365a2258056f4ffdee34e55", size = 2340337, upload-time = "2026-05-12T23:06:20.495Z" },
+    { url = "https://files.pythonhosted.org/packages/bf/41/4cd855384dbaf823c509ab4bea3d1fd5497837f1fd989b52837290c80163/azure_cognitiveservices_speech-1.53.1-py3-none-macosx_10_14_x86_64.whl", hash = "sha256:afe9e6859ebff6d6a9b303be02fbd1da1e64362baa60148b410b936ed1271a93", size = 3287379, upload-time = "2026-11-15T00:18:02.062Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/00/28ae087598b48270a883e2572102016e1641f784aff796ed43c099db4f35/azure_cognitiveservices_speech-1.53.1-py3-none-macosx_11_0_arm64.whl", hash = "sha256:6ca1a8a0a52937776203a7b1de6acb9eee213efe7375bb91844976e4467c5481", size = 3086283, upload-time = "2026-11-15T00:18:04.339Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/f7/1dd7fbbf5cf0365c3aaa7bb5ad45f67a4e52c467a844f5cbc5ce70c304cc/azure_cognitiveservices_speech-1.53.1-py3-none-manylinux1_x86_64.whl", hash = "sha256:64b6b4ea96646066dfb53b56e50ce8229ac6d22e8e188a73827ccb50136d2a78", size = 2692185, upload-time = "2026-11-15T00:18:06.439Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/ac/3f67ec66a86dab31b7c95fbfa45449d1300a9ef33d67279510d0c0fdeb34/azure_cognitiveservices_speech-1.53.1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:51d437cf90f7f838e494111e391c2e6fd35b5be3d3020b13f0edf5932b617236", size = 2653103, upload-time = "2026-11-15T00:18:08.191Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/a7/8a8d6639680a71f916211d12ff7e6c6396dfa8ae10e2abf329e892a3cfaa/azure_cognitiveservices_speech-1.53.1-py3-none-win_amd64.whl", hash = "sha256:9322a366001f9a353ee46bf498daf4768129f2b1dcf77866ffaae28c3a64b140", size = 2490540, upload-time = "2026-11-15T00:18:10.075Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/8d/b4669f46c370ec2efa0a92bc3e1b0efe6acfff0c630e70b44edeb9a4dcf9/azure_cognitiveservices_speech-1.53.1-py3-none-win_arm64.whl", hash = "sha256:7aea6e52fa828c2e0991a682c6f601a543b72bf4f35adfff00971bcf8d651418", size = 2318233, upload-time = "2026-11-15T00:18:12.251Z" },
 ]
 
 [[package]]
@@ -569,6 +607,12 @@ wheels = [
 ]
 
 [[package]]
+name = "crcmod"
+version = "1.7"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6b/b0/e595ce2a2527e169c3bcd6c33d2473c1918e0b7f6826a043ca1245dd4e5b/crcmod-1.7.tar.gz", hash = "sha256:dc7051a0db5f2bd48665a990d3ec1cc305a466a77358ca4492826f41f283601e", size = 89670, upload-time = "2010-06-27T14:35:29.538Z" }
+
+[[package]]
 name = "cryptography"
 version = "49.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -847,6 +891,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/a2/55/8f8cab2afd404cf578136ef2cc5dfb50baa1761b68c9da1fb1e4eed343c9/docopt-0.6.2.tar.gz", hash = "sha256:49b3a825280bd66b3aa83585ef59c4a8c82f2c8a522dbe754a8bc8d08c85c491", size = 25901, upload-time = "2014-06-16T11:18:57.406Z" }
 
 [[package]]
+name = "docstring-parser"
+version = "0.18.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/e0/4d/f332313098c1de1b2d2ff91cf2674415cc7cddab2ca1b01ae29774bd5fdf/docstring_parser-0.18.0.tar.gz", hash = "sha256:292510982205c12b1248696f44959db3cdd1740237a968ea1e2e7a900eeb2015", size = 29341, upload-time = "2026-04-14T04:09:19.867Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a7/5f/ed01f9a3cdffbd5a008556fc7b2a08ddb1cc6ace7effa7340604b1d16699/docstring_parser-0.18.0-py3-none-any.whl", hash = "sha256:b3fcbed555c47d8479be0796ef7e19c2670d428d72e96da63f3a40122860374b", size = 22484, upload-time = "2026-04-14T04:09:18.638Z" },
+]
+
+[[package]]
 name = "dora-search"
 version = "0.1.12"
 source = { registry = "https://pypi.org/simple" }
@@ -995,7 +1048,7 @@ wheels = [
 
 [[package]]
 name = "f5-tts"
-version = "1.1.21"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "accelerate" },
@@ -1032,9 +1085,9 @@ dependencies = [
     { name = "wandb" },
     { name = "x-transformers" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f3/0a/38cd4fa504f942c5c6adbcaef754891f55b1d4aad6c82f9f9d1814ebd763/f5_tts-1.1.21.tar.gz", hash = "sha256:89c680b5b3cf555ffa3e0a5198f9307a9aae6a5dfa4b486774f56a0657da85d5", size = 1376543, upload-time = "2026-07-05T11:04:57.625Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2e/57/5f7769f92ece9a24738e1934d38e7a04b7f79e361fcb3222b326cadef450/f5_tts-1.2.0.tar.gz", hash = "sha256:19c324b8d2f2bf58912b37295083dd064a3e0a2d8925f33b72f57b16bd81522d", size = 1380659, upload-time = "2026-11-26T18:07:32.283Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/15/fb/60a1838ca82e59327506ab540de6a1edaa815c80010c78da221560707205/f5_tts-1.1.21-py3-none-any.whl", hash = "sha256:3d607a2ec7a9afe8581ff3bc7817fd7244c905d3a484ff2a4d38cbe30741364a", size = 1320870, upload-time = "2026-07-05T11:04:55.966Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/5c/ecb1c977373c1e5ceab38c219fa4b359bfef07d436910e970dbafcb75cfe/f5_tts-1.2.0-py3-none-any.whl", hash = "sha256:214f7f8c3c71ea440eefda0f68d9a2dcaca87026e00e8f9da1e4c6c327ed26f6", size = 1322327, upload-time = "2026-11-26T18:07:30.707Z" },
 ]
 
 [[package]]
@@ -1175,6 +1228,44 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/6b/5f/549fdaa359e1983927cf1febd8d6b4b31e2312475048a73138b53af8cb6c/fugashi-1.5.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:ffe760c93e21896cc74066bc5e7dbee6e41a26199807c850b486e2e29b8a3131", size = 677940, upload-time = "2025-10-24T07:48:53.995Z" },
     { url = "https://files.pythonhosted.org/packages/cd/30/436dd468ac8e08940f0414384a5808596c2ed8cbfd721dde09d5b78e8ec5/fugashi-1.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:83bc7bf08f81a3c3992bf10b8c681720898a826c6c3dffa80e1296e005f4bfb8", size = 694924, upload-time = "2025-10-24T07:25:39.112Z" },
     { url = "https://files.pythonhosted.org/packages/d7/ce/b18879c94c6267981a65792045321a1d71b849893b40d7e8356e0b55542c/fugashi-1.5.2-cp312-cp312-win_amd64.whl", hash = "sha256:936d710166c5b05064ec2ce0eb347fff7a0cf102c33989012fad205346943402", size = 508407, upload-time = "2025-10-24T07:24:25.409Z" },
+]
+
+[[package]]
+name = "funasr"
+version = "1.4.29"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "huggingface-hub", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "hydra-core", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "jaconv", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "jamo", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "jieba", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "kaldiio", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "librosa", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "modelscope", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "numpy", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "omegaconf", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "oss2", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "pyyaml", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "rapidfuzz", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "regex", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "requests", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "safetensors", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "scipy", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "sentencepiece", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "soundfile", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "tensorboardx", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "threadpoolctl", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "tiktoken", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "torch-complex", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "tqdm", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "transformers", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "umap-learn", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "websockets", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/69/01/aab164449d02ec2911b711963d97088c0eea4274a4636f30b8d38550fae0/funasr-1.4.29.tar.gz", hash = "sha256:c609d32e99cde2389c249fc11492057bfccf63a8c745b1c84f4af85259ea4edc", size = 1096580, upload-time = "2026-11-23T12:01:55.064Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/97/fc/80048d657335f8d049504186d9834fd08b5310c7ce2f6a03161d0a9d1889/funasr-1.4.29-py3-none-any.whl", hash = "sha256:3a9c233218c12fce95fb15717cc881c30a223877f5c6809e33256b1aa57c56e7", size = 1016596, upload-time = "2026-11-23T12:01:52.478Z" },
 ]
 
 [[package]]
@@ -1550,6 +1641,15 @@ wheels = [
 ]
 
 [[package]]
+name = "jamo"
+version = "0.4.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/b1/a2/bda770579809726e929ca6356743f9f50f64a2cbaee578fa9d4824afb00e/jamo-0.4.1.tar.gz", hash = "sha256:ea65cf9d35338d0e0af48d75ff426d8a369b0ebde6f07051c3ac37256f56d025", size = 7386, upload-time = "2017-11-06T19:28:51.729Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ac/cc/49812faae67f9a24be6ddaf58a2cf7e8c3cbfcf5b762d9414f7103d2ea2c/jamo-0.4.1-py3-none-any.whl", hash = "sha256:d4b94fd23324c606ed2fbc4037c603e2c3a7ae9390c05d3473aea1ccb6b1c3fb", size = 9543, upload-time = "2017-11-06T19:28:49.624Z" },
+]
+
+[[package]]
 name = "jeepney"
 version = "0.9.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1684,6 +1784,18 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/b1/bd/dcf9d079cdf158360bdce69762b22d4fc3eccde89d6b08e180af7f42274c/kaldifst-1.8.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:70e28ca1b1ed68ad61988d684754ff43ba6386d177ec24f8445bab316e10c3d0", size = 1466422, upload-time = "2026-04-09T13:14:56.638Z" },
     { url = "https://files.pythonhosted.org/packages/2b/1a/56b249c7cfdc80bd4e84b2076e06a68a76418cb27e277eb36a0be8bb3075/kaldifst-1.8.0-cp312-cp312-win32.whl", hash = "sha256:8512e2a9a175f7d8521b2956aa4e4dbed01026123bd6947f7f37c3c750832e04", size = 1013100, upload-time = "2026-04-09T13:15:09.981Z" },
     { url = "https://files.pythonhosted.org/packages/cb/b2/6445e81706075c6ccaf0eba59df45fdf966f7e48e4e0c5f4585aa7458f02/kaldifst-1.8.0-cp312-cp312-win_amd64.whl", hash = "sha256:b1d28cd0e25f9250b720b3fca9aa8f06b35fd09a7944bb0a1306c137702f9dd0", size = 1094573, upload-time = "2026-04-09T13:13:59.448Z" },
+]
+
+[[package]]
+name = "kaldiio"
+version = "2.18.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8d/85/92435e8e62eb3d43eded9f24643fc2a6dbce031cebceed11528147c7873f/kaldiio-2.18.1.tar.gz", hash = "sha256:0283d197fac6ac683f7a9e6af8d18aad9dbd2c4a997f22e45294f2ac1ee3c432", size = 35570, upload-time = "2025-03-06T15:57:52.375Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ae/e3/6c3b42233225f398f7a72988b524f654ae818cca0d441db847a2761203e9/kaldiio-2.18.1-py3-none-any.whl", hash = "sha256:397a4cd18977acaae7acabfba6807ee0a6978c620064381a266eac15b3c1a0a0", size = 29330, upload-time = "2025-03-06T15:57:50.82Z" },
 ]
 
 [[package]]
@@ -2518,6 +2630,20 @@ wheels = [
 ]
 
 [[package]]
+name = "oss2"
+version = "2.19.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aliyun-python-sdk-core", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "aliyun-python-sdk-kms", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "crcmod", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "pycryptodome", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "requests", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "six", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/df/b5/f2cb1950dda46ac2284d6c950489fdacd0e743c2d79a347924d3cc44b86f/oss2-2.19.1.tar.gz", hash = "sha256:a8ab9ee7eb99e88a7e1382edc6ea641d219d585a7e074e3776e9dec9473e59c1", size = 298845, upload-time = "2024-10-25T11:37:46.638Z" }
+
+[[package]]
 name = "packaging"
 version = "26.2"
 source = { registry = "https://pypi.org/simple" }
@@ -2791,6 +2917,27 @@ wheels = [
 ]
 
 [[package]]
+name = "pycryptodome"
+version = "4.7.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/b4/824650b6e99ea44e9f5c10f72e39f50f7d5c146cc0cc6378865d132e9666/pycryptodome-4.7.0.tar.gz", hash = "sha256:64bca4827d2cd3aa068645da98195797283b0ff5a1a4171576539bb537ccda55", size = 2038525, upload-time = "2026-11-30T18:17:21.416Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8e/a8/bfb334e070f112364a364e8505fa01982d993d7bfb3873e339e925c575b6/pycryptodome-4.7.0-cp39-abi3-macosx_10_9_universal2.whl", hash = "sha256:370919b3a7494d3a2d22950f94d6f67c87366b6e83a19782bf2d5a8f28de65f9", size = 2074766, upload-time = "2026-11-30T18:16:36.992Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/f8/819e1d95c6e7cd4f7554e4291bbb6fd1bcbdae8c2709eaea92d7c17ed653/pycryptodome-4.7.0-cp39-abi3-macosx_10_9_x86_64.whl", hash = "sha256:a78ee75bde1b5e7e81cd1eb7125d85c739574ea3893b5e4a0be45e002186f855", size = 1776258, upload-time = "2026-11-30T18:16:40.845Z" },
+    { url = "https://files.pythonhosted.org/packages/79/4f/670c46b382ee208e4a60cc46a8b0f90815d7650038be771e30ef6dbae99c/pycryptodome-4.7.0-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:a5c06a3f5bc15b996a5f05745f2f396d8bccef14eb25172cfc91df776e6f16b9", size = 2924081, upload-time = "2026-11-30T18:16:43.617Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/7d/a74530a42baf534d774141062292abc6781c1ab93dc5bcabb0c8c977ab9a/pycryptodome-4.7.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:54148a0ff83d0996fcff857f7889c8b33f7d702d96eab10ec2bc503875297f4b", size = 3524208, upload-time = "2026-11-30T18:16:45.762Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/9f/5577e00c179af77a87352b4a832e808b53fc61c37ed24a966a5eef26cc1d/pycryptodome-4.7.0-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:80d809c66930792eab934dd302b30a2866803f159ae11323351e44205c958b95", size = 2958624, upload-time = "2026-11-30T18:16:47.819Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/27/d0287db2c226541f221d2b5f3e917ac6e86a83b13a61b4dc694f2ae1fe7e/pycryptodome-4.7.0-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:0220f8cbcc895fd8770e9978eda591ed141c58badade4959467869695540e62a", size = 4263606, upload-time = "2026-11-30T18:16:50.171Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/c3/9ae702b4fb15ce829fb0ae1ccac2582587b9c48ea4eb26f233063420506b/pycryptodome-4.7.0-cp39-abi3-win32.whl", hash = "sha256:b0b9e98ade6fb658e6081c45990522501af2b261a8682ac7204d51f7a4cbcaaf", size = 1554756, upload-time = "2026-11-30T18:16:52.413Z" },
+    { url = "https://files.pythonhosted.org/packages/bf/d1/7557a0f83a44a1af526add4912658d288be23482ce47eb10da0b8afb7604/pycryptodome-4.7.0-cp39-abi3-win_amd64.whl", hash = "sha256:6e724e75e16c2cfbeec19bd065d0d9bdc8d7f25b14ed016b9e1abc988ed96d58", size = 1956639, upload-time = "2026-11-30T18:16:54.381Z" },
+    { url = "https://files.pythonhosted.org/packages/cc/1f/d8947e6583c18bd3101abb051222b83c6cbb9aea2658c0de09872ea9947b/pycryptodome-4.7.0-cp39-abi3-win_arm64.whl", hash = "sha256:3a93e74b5d8e6abce67bfced9b6bd750966f37180941e2bfbaf0fb211064ab10", size = 1644052, upload-time = "2026-11-30T18:16:56.533Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/25/9c637fe6127f4c48e26da8b96c2faf2b6e5cf24be95311fad63508d10636/pycryptodome-4.7.0-pp312-pypy312_pp80-macosx_10_15_x86_64.whl", hash = "sha256:8581c88b8c65cf4f3426b8f75bdbb2f33b9fc59eec55e10efb3ae97b58d00966", size = 1726516, upload-time = "2026-11-30T18:17:13.881Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/6f/82e1728afcffcfbdcd2ceb605175b26d4630328f4b1b28cc264c82e31230/pycryptodome-4.7.0-pp312-pypy312_pp80-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:413e485289fa0b8d0675fc1a57c7d9ea6d8ef181ee53a664698fb675f4f9bcec", size = 1529475, upload-time = "2026-11-30T18:17:16.08Z" },
+    { url = "https://files.pythonhosted.org/packages/94/9b/93239a16d1e557ffc4186110161c5354dcecdf3d3905e282438a0c5e62bf/pycryptodome-4.7.0-pp312-pypy312_pp80-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a56bf89bda2ec080d948cc4ea4f1f060b31f0276c4d21d7c6fe55f57129444e6", size = 1697731, upload-time = "2026-11-30T18:17:17.715Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/25/6b4dab9682c95088a37d50f73f1fe6e656fc2ddd0aa0480cc5dceaff559b/pycryptodome-4.7.0-pp312-pypy312_pp80-win_amd64.whl", hash = "sha256:261e16c685191ad4d1876a2c8218cac71df95d0619bb1945c697430d6e30f4c6", size = 1960839, upload-time = "2026-11-30T18:17:19.667Z" },
+]
+
+[[package]]
 name = "pycryptodomex"
 version = "3.23.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2864,6 +3011,23 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/c3/b2/bc9c9196916376152d655522fdcebac55e66de6603a76a02bca1b6414f6c/pygments-2.20.0.tar.gz", hash = "sha256:6757cd03768053ff99f3039c1a36d6c0aa0b263438fcab17520b30a303a82b5f", size = 4955991, upload-time = "2026-03-29T13:29:33.898Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f4/7e/a72dd26f3b0f4f2bf1dd8923c85f7ceb43172af56d63c7383eb62b332364/pygments-2.20.0-py3-none-any.whl", hash = "sha256:81a9e26dd42fd28a23a2d169d86d7ac03b46e2f8b59ed4698fb4785f946d0176", size = 1231151, upload-time = "2026-03-29T13:29:30.038Z" },
+]
+
+[[package]]
+name = "pynndescent"
+version = "0.8.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "joblib", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "llvmlite", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "numba", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "numpy", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "scikit-learn", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "scipy", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9c/a8/33322cd7e8515db5b170139fbffe40fb648f9bc1bcbbf8d89e991e50d60c/pynndescent-0.8.0.tar.gz", hash = "sha256:1b14a80c4c02b4d737cf72bcd08a518d474d870507230af6cfa875589ac1970f", size = 3175035, upload-time = "2026-12-01T00:06:39.144Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d6/ad/d4b7a9f97a790581b1f0b299279442d8ff83792beb36cfc22043005130df/pynndescent-0.8.0-py3-none-any.whl", hash = "sha256:a6333b8c4bea053c8ee5aee20f7b54f3f0e99b1e81b86c6f65c31c6638f39a74", size = 157136, upload-time = "2026-12-01T00:06:37.636Z" },
 ]
 
 [[package]]
@@ -3372,6 +3536,19 @@ wheels = [
 ]
 
 [[package]]
+name = "sentencepiece"
+version = "0.2.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/54/83/0664683546ffca8e36653d39d6217c361d931953f40ce28210b56927a9b6/sentencepiece-0.2.3.tar.gz", hash = "sha256:21618ad31f0453a1ebf5ec58defed99758d54af0b670546ecac639ddd8b86fbd", size = 3751846, upload-time = "2026-11-05T05:38:22.108Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f8/a9/8dbb891f51a80f1f47afa3d5336b165e269c4fa87f47b7fba6fc34a4a6a0/sentencepiece-0.2.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:9b39b16b889c9d3be4f00f1a0a4283ee81ad8af745d48023e5ab18c724019c08", size = 1426879, upload-time = "2026-11-05T05:36:08.906Z" },
+    { url = "https://files.pythonhosted.org/packages/31/26/fb6572cc96090953051089f8e4260a455b6b0c7378bb06fb87725224ce61/sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a6b735a8027b998c163e540fdde66ac0bb95fc471f6f4165c8df35fb45385116", size = 1627109, upload-time = "2026-11-05T05:36:13.057Z" },
+    { url = "https://files.pythonhosted.org/packages/51/72/42952e5b9f254aa2952c04360b38ed614ca4f5600ee2b0cf8e1c0f6661c5/sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cc3189b79c1ffda767f71b04238c27ac746f3b7abc263eab9a41c4cf46aee49e", size = 1716727, upload-time = "2026-11-05T05:36:17.199Z" },
+    { url = "https://files.pythonhosted.org/packages/b5/78/47be22c27976afed9f88cb9bcdb225abb37991c1ff442a9234e64e7a3d23/sentencepiece-0.2.3-cp312-cp312-win_amd64.whl", hash = "sha256:972af959c63cde446210a8935524806820c253afa4b0a97d83c206b857085f44", size = 1655435, upload-time = "2026-11-05T05:36:21.633Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/5c/6f921049ef4136e360437d370396ac36b927ce1be0184ddbeca50581580d/sentencepiece-0.2.3-cp312-cp312-win_arm64.whl", hash = "sha256:ceaf9a73f7e1672990547e8efe5bb79ea61884a8fe24600662d12e3a8aaf1a5b", size = 1860800, upload-time = "2026-11-05T05:36:26.727Z" },
+]
+
+[[package]]
 name = "sentry-sdk"
 version = "2.64.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3415,6 +3592,29 @@ wheels = [
 ]
 
 [[package]]
+name = "simplejson"
+version = "4.3.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/8c/c1/33e537d655a55e983c247cd794378d8206228621f1420f889f4643315adc/simplejson-4.3.0.tar.gz", hash = "sha256:ffe34ab51a0d37e6d1c661a5672df00d2d5e18804e38eac07abffb83fa5ec3d7", size = 133254, upload-time = "2026-11-10T20:57:37.642Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/97/76/9e69db62288d375779ad079304c20b5435471bdc7732fdb7d2f3b26ad429/simplejson-4.3.0-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:5e296777639050bfb159608da7dc54b45465d80aa13588b5599cc062db327ec3", size = 126384, upload-time = "2026-11-10T20:55:14.918Z" },
+    { url = "https://files.pythonhosted.org/packages/85/f1/2ad71ae5d1c141846825e510919e1e3c93f61ff258fd31b28b691df69522/simplejson-4.3.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:3c25d28c8dbaaa78b7d2bbd16826e2a4379012d2d36336a3f3ad728ac8afbe60", size = 103951, upload-time = "2026-11-10T20:55:16.162Z" },
+    { url = "https://files.pythonhosted.org/packages/44/49/39414fa25222825ef896de8e22466a15894a59d9466d57f60a363fed217b/simplejson-4.3.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:68688bc6c6bceec938c4e0f2e713b734ee5d0c74a387166ea1f367954a5a31fb", size = 103781, upload-time = "2026-11-10T20:55:17.402Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/e4/da953f0f6202c0f080a6b3e3e906a8bb7eb885615eacff28b9877d5eddf5/simplejson-4.3.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:ce5726e85a8462580b3c3f5098e9bcaa2d10dfd28233451aad5638a9d16b6d1c", size = 213516, upload-time = "2026-11-10T20:55:18.771Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/a0/dbbb03b7b69b8b2e4f48772d5f5669cf38b380c6f41cad10359841825a65/simplejson-4.3.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:213ce37252f42ff591a8e802c634185a37d1fc79a8356afab5b8271343dd6678", size = 211464, upload-time = "2026-11-10T20:55:20.209Z" },
+    { url = "https://files.pythonhosted.org/packages/65/11/6dfffa2ef7065495e90f9b6e595ab20d6bfe351477b1db80da2421b53203/simplejson-4.3.0-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:2a11b3766568f68ac8812d69efebd3f86943033839df8f9b4118632121fa9dcc", size = 219167, upload-time = "2026-11-10T20:55:21.637Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/9f/56cce14e5529c9b2073892ebe0cf412c258403b594b595b8bb6b4eeab63e/simplejson-4.3.0-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:f87895427f71420a89a7e30c1841caf64bc4b3ac446dad6779f108e27871630c", size = 202177, upload-time = "2026-11-10T20:55:23.059Z" },
+    { url = "https://files.pythonhosted.org/packages/df/94/59c2768db0d777da4a30a2f0ff7c40f3db201bbed353d9c9755cfb25c842/simplejson-4.3.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:e8dec35d0f0b5392effa503792e513452c45da0e7b2123ab5c8dd302e5a9ecc2", size = 207996, upload-time = "2026-11-10T20:55:24.484Z" },
+    { url = "https://files.pythonhosted.org/packages/36/65/4a3d0f2270736b34aa1ef52a47364043a8aa3692443f8ca104d8866085ed/simplejson-4.3.0-cp312-cp312-musllinux_1_2_ppc64le.whl", hash = "sha256:63c9ccb71fe3c3e82a4fdf4286aa3e93d5715c4631064b34318ed7e65b16073a", size = 216273, upload-time = "2026-11-10T20:55:25.893Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/29/d176fb26b0f25a54a83cbdc168bdf012451b4e9ae8b99750d688c89134af/simplejson-4.3.0-cp312-cp312-musllinux_1_2_riscv64.whl", hash = "sha256:17ff86ff3a5536d32d61d321c16005efa62ba3803baa9a6b6e13da6fd4fa6db2", size = 200008, upload-time = "2026-11-10T20:55:27.292Z" },
+    { url = "https://files.pythonhosted.org/packages/35/1a/79fd898ddcba5042e06603996168d096c60ff52ebb814c0fcae1c0eb3f71/simplejson-4.3.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:8c33feae0878de0350a30c89212c58b2c2d027f1efef56d25fed4b036d58e62c", size = 210635, upload-time = "2026-11-10T20:55:28.777Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/ed/7d0108585c92d51e4e09a1f7299df1b4bdb61ee417d71079423c0a9c815a/simplejson-4.3.0-cp312-cp312-win32.whl", hash = "sha256:1acbbbfc6756bcf155cbeb44d6fa7d54ebdd0f155fd624f7acbb5eea067992a1", size = 100604, upload-time = "2026-11-10T20:55:30.171Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/7b/a47f2219d5c7044021094d3cc4488628ee7d66b4a23fe25897fc34467553/simplejson-4.3.0-cp312-cp312-win_amd64.whl", hash = "sha256:57c2a1d1264ad11de34579d52563a6500a22ec582dff9930bb1ac6777dd881c4", size = 102558, upload-time = "2026-11-10T20:55:31.526Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/f0/a3163ee6c27e47c3f8322903f790e23dec4bf96b8a18e0e9c887ef670dda/simplejson-4.3.0-cp312-cp312-win_arm64.whl", hash = "sha256:db1179662393bd11118a881d9879b08d08436e6171d6a48452e26663709e9ec6", size = 103587, upload-time = "2026-11-10T20:55:32.86Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/d0/4e7cb7326ac0fd56d226e61a7a4cdf98b071aded443cfcd730c19f357650/simplejson-4.3.0-py3-none-any.whl", hash = "sha256:48d5d79d723300b49f18bbd88d786c0410cc58b869c121024a132e2e49f9cf35", size = 80711, upload-time = "2026-11-10T20:57:36.379Z" },
+]
+
+[[package]]
 name = "six"
 version = "1.17.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3442,6 +3642,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/1f/ea/49c993d6dfdd7338c9b1000a0f36817ed7ec84577ae2e52f890d1a4ff909/smmap-5.0.3.tar.gz", hash = "sha256:4d9debb8b99007ae47165abc08670bd74cb74b5227dda7f643eccc4e9eb5642c", size = 22506, upload-time = "2026-03-09T03:43:26.1Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c1/d4/59e74daffcb57a07668852eeeb6035af9f32cbfd7a1d2511f17d2fe6a738/smmap-5.0.3-py3-none-any.whl", hash = "sha256:c106e05d5a61449cf6ba9a1e650227ecfb141590d2a98412103ff35d89fc7b2f", size = 24390, upload-time = "2026-03-09T03:43:24.361Z" },
+]
+
+[[package]]
+name = "sortedcontainers"
+version = "2.4.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/e8/c4/ba2f8066cceb6f23394729afe52f3bf7adec04bf9ed2c820b39e19299111/sortedcontainers-2.4.0.tar.gz", hash = "sha256:25caa5a06cc30b6b83d11423433f65d1f9d76c4c6a0c90e3379eaa43b9bfdb88", size = 30594, upload-time = "2021-05-16T22:03:42.897Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/32/46/9cb0e58b2deb7f82b84065f37f3bffeb12413f947f9388e4cac22c4621ce/sortedcontainers-2.4.0-py2.py3-none-any.whl", hash = "sha256:a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0", size = 29575, upload-time = "2021-05-16T22:03:41.177Z" },
 ]
 
 [[package]]
@@ -3501,6 +3710,21 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/88/2b/2e5eba817a762a2ec589ff165b8bc5955b25a0ad140045f7cd8e45410543/soxr-1.1.0-cp312-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:bf98c0d7b7d5ef5bf072fee8d3020e8b664f2d195933ea7bc5089267c2e22a06", size = 206529, upload-time = "2026-05-03T00:14:57.646Z" },
     { url = "https://files.pythonhosted.org/packages/5c/f1/0e55195893228609c9a08c3b13b7a83a46c3a992cd00d3304f0f320cfb07/soxr-1.1.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:3b033078e86f3c4a658e5697fac8995764fad9e799563616b630136b613167f1", size = 240413, upload-time = "2026-05-03T00:14:59.363Z" },
     { url = "https://files.pythonhosted.org/packages/b0/4d/621e4150e4815246ad552d215a8a294a90143fedd19ee442cf82d3b3abc8/soxr-1.1.0-cp312-abi3-win_amd64.whl", hash = "sha256:6ae2a174bffea94e8ead857dad85999d3f49f091774dbad5b046c0417d7092f4", size = 174357, upload-time = "2026-05-03T00:15:00.724Z" },
+]
+
+[[package]]
+name = "spaces"
+version = "0.53.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "packaging", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "pydantic", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "typing-extensions", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/55/30/4495a8bfcb57983cea6565bc8ffe56aea85ba124cd428e77ce9f75887adf/spaces-0.53.0.tar.gz", hash = "sha256:ab2b2ef2e680284d726a92f5f177bf1314e960dd06a75b91571129f889aa38b6", size = 94807, upload-time = "2026-11-20T12:17:02.194Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4b/6f/a89f80e78c033b01f10f887f8ea70a8659d2de977e3a82da2a8dd45deb4b/spaces-0.53.0-py3-none-any.whl", hash = "sha256:8c0b91002ba0e1d8cbd4031fcc6b258654d828200282ea451fc108e004ee8ac2", size = 120788, upload-time = "2026-11-20T12:17:03.359Z" },
 ]
 
 [[package]]
@@ -3673,6 +3897,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/46/58/8c37dea7bbf769b20d58e7ace7e5edfe65b849442b00ffcdd56be88697c6/tabulate-0.10.0.tar.gz", hash = "sha256:e2cfde8f79420f6deeffdeda9aaec3b6bc5abce947655d17ac662b126e48a60d", size = 91754, upload-time = "2026-03-04T18:55:34.402Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/99/55/db07de81b5c630da5cbf5c7df646580ca26dfaefa593667fc6f2fe016d2e/tabulate-0.10.0-py3-none-any.whl", hash = "sha256:f0b0622e567335c8fabaaa659f1b33bcb6ddfe2e496071b743aa113f8774f2d3", size = 39814, upload-time = "2026-03-04T18:55:31.284Z" },
+]
+
+[[package]]
+name = "tensorboardx"
+version = "2.6.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "packaging", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "protobuf", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/48/a9/fc520ea91ab1f3ba51cbf3fe24f2b6364ed3b49046969e0868d46d6da372/tensorboardx-2.6.5.tar.gz", hash = "sha256:ca176db3997ee8c07d2eb77381225956a3fd1c10c91beafab1f17069adc47017", size = 4770195, upload-time = "2026-04-03T15:40:23.803Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/87/0f/69fbab4c30b2f3a76e6de67585ea72a8eccf381751f5c0046b966fde9658/tensorboardx-2.6.5-py3-none-any.whl", hash = "sha256:c10b891d00af306537cb8b58a039b2ba41571f0da06f433a41c4ca8d6abe1373", size = 87510, upload-time = "2026-04-03T15:40:22.111Z" },
 ]
 
 [[package]]
@@ -3926,6 +4164,19 @@ dependencies = [
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c", upload-time = "2025-10-01T23:51:02Z" },
     { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-win_amd64.whl", hash = "sha256:0ad925202387f4e7314302a1b4f8860fa824357f9b1466d7992bf276370ebcff", upload-time = "2025-10-01T23:51:26Z" },
+]
+
+[[package]]
+name = "torch-complex"
+version = "0.4.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "packaging", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/bf/2b/17cb15a383cf2135330371e034d13b9043dc6d8bd07c871b5aa3064fbed1/torch_complex-0.4.4.tar.gz", hash = "sha256:4153fd6b24a0bad689e6f193bfbd00f38283b1890d808bef684ddc6d1f63fd3f", size = 10025, upload-time = "2024-06-28T07:10:28.136Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f4/c5/9b4d756a7ada951e9b17dcc636f98ed1073c737ae809b150ef408afb6298/torch_complex-0.4.4-py3-none-any.whl", hash = "sha256:6ab4ecd4f3a16e3adb70a7f7cd2e769a9dfd07d7a8e27d04ff9c621ebbe34b13", size = 9125, upload-time = "2024-06-28T07:10:26.651Z" },
 ]
 
 [[package]]
@@ -4244,6 +4495,23 @@ wheels = [
 ]
 
 [[package]]
+name = "umap-learn"
+version = "0.6.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numba", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "numpy", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "pynndescent", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "scikit-learn", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "scipy", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+    { name = "tqdm", marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra != 'extra-9-voice-pro-gpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/93/61/01c1de38a5e3b19e59afd845ca33a83bf8fe0282f250ef976b06ad153f4c/umap_learn-0.6.0.tar.gz", hash = "sha256:2f56945fdf8470efc12dc79c91d8a091a33d1e03ea3251d76e019da8e3617c38", size = 141068, upload-time = "2026-11-10T13:28:28.981Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c8/8b/1f0f17e6515c70940974e5ca962fffdc2ea9da0093344611f9841145e6cb/umap_learn-0.6.0-py3-none-any.whl", hash = "sha256:31f0f6ab31e95463a33404b5228921d24f4314f1607c9db405446ab0fad23663", size = 136975, upload-time = "2026-11-10T13:28:27.411Z" },
+]
+
+[[package]]
 name = "unidecode"
 version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
@@ -4380,6 +4648,7 @@ dependencies = [
     { name = "torchcodec" },
     { name = "tqdm" },
     { name = "transformers" },
+    { name = "voxcpm" },
     { name = "websocket-client" },
     { name = "websockets" },
     { name = "wetext" },
@@ -4411,7 +4680,7 @@ gpu = [
 [package.metadata]
 requires-dist = [
     { name = "azure-ai-translation-text", specifier = "==1.0.0b1" },
-    { name = "azure-cognitiveservices-speech" },
+    { name = "azure-cognitiveservices-speech", specifier = ">=1.53.1" },
     { name = "browser-cookie3" },
     { name = "cached-path" },
     { name = "conformer", specifier = "==0.3.2" },
@@ -4422,7 +4691,7 @@ requires-dist = [
     { name = "edge-tts", specifier = ">=7.4.2" },
     { name = "en-core-web-sm", url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" },
     { name = "evaluate" },
-    { name = "f5-tts", specifier = "==1.1.21" },
+    { name = "f5-tts", specifier = "==1.2.0" },
     { name = "faster-whisper", specifier = "==1.2.1" },
     { name = "ffmpeg-python", specifier = "==0.2.0" },
     { name = "gdown" },
@@ -4475,6 +4744,7 @@ requires-dist = [
     { name = "torchvision", marker = "extra == 'cpu'", specifier = "==0.23.0", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "voice-pro", extra = "cpu" } },
     { name = "tqdm" },
     { name = "transformers", specifier = "==5.13.0" },
+    { name = "voxcpm", specifier = ">=2.0.3" },
     { name = "websocket-client" },
     { name = "websockets" },
     { name = "wetext", specifier = ">=0.1.4" },
@@ -4484,6 +4754,46 @@ requires-dist = [
     { name = "yt-dlp", extras = ["default"], specifier = ">=2026.12.6" },
 ]
 provides-extras = ["gpu", "cpu"]
+
+[[package]]
+name = "voxcpm"
+version = "2.0.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "addict" },
+    { name = "argbind", marker = "sys_platform == 'never' or (extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "datasets" },
+    { name = "einops" },
+    { name = "funasr", marker = "sys_platform == 'never' or (extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "gradio" },
+    { name = "huggingface-hub" },
+    { name = "inflect" },
+    { name = "librosa" },
+    { name = "matplotlib" },
+    { name = "modelscope" },
+    { name = "pydantic" },
+    { name = "safetensors" },
+    { name = "simplejson" },
+    { name = "sortedcontainers" },
+    { name = "soundfile" },
+    { name = "spaces", marker = "sys_platform == 'never' or (extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "torch", version = "2.8.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'extra-9-voice-pro-cpu') or (extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "torch", version = "2.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu') or (extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "torch", version = "2.8.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-9-voice-pro-cpu') or (extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "torch", version = "2.8.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "(sys_platform == 'linux' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-gpu') or (extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "torchaudio", version = "2.8.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'aarch64' and platform_python_implementation == 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_machine != 'aarch64' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (platform_python_implementation != 'CPython' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-cpu') or (sys_platform != 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "torchaudio", version = "2.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32' and extra != 'extra-9-voice-pro-cpu') or (sys_platform == 'linux' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu') or (sys_platform == 'win32' and extra != 'extra-9-voice-pro-cpu' and extra != 'extra-9-voice-pro-gpu') or (extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "torchaudio", version = "2.8.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (platform_python_implementation != 'CPython' and sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-9-voice-pro-cpu') or (sys_platform == 'darwin' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'linux' and extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "torchaudio", version = "2.8.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "(sys_platform == 'linux' and extra == 'extra-9-voice-pro-gpu') or (sys_platform == 'win32' and extra == 'extra-9-voice-pro-gpu') or (extra == 'extra-9-voice-pro-cpu' and extra == 'extra-9-voice-pro-gpu')" },
+    { name = "torchcodec" },
+    { name = "tqdm" },
+    { name = "transformers" },
+    { name = "wetext" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/0b/8f/af41f058baa72ff8788d797f30966fc905abe4a62bb72940f38bf32279ec/voxcpm-2.0.3.tar.gz", hash = "sha256:db11caa8b24eb91ba94190f3707b06dbca82bb6b6911c04eccd12bde5b59086f", size = 3034991, upload-time = "2026-05-11T12:00:06.196Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f5/50/76e912427684f7e71d443d9542802ad33df8764ef3bba954b96feeab41ba/voxcpm-2.0.3-py3-none-any.whl", hash = "sha256:24da58a30d094a9e9a7ead450ae9cffda0d31eaeba620b61ad99179dd87e486b", size = 88270, upload-time = "2026-05-11T12:00:04.154Z" },
+]
 
 [[package]]
 name = "wandb"

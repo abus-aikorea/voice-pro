@@ -54,7 +54,7 @@ dependencies = [
     "pysubs2",
     "lingua-language-detector",
     "azure-ai-translation-text==1.0.0b1",
-    "azure-cognitiveservices-speech",
+    "azure-cognitiveservices-speech>=1.53.1",
     # live translation
     "websockets",
     "websocket-client",
@@ -62,7 +62,7 @@ dependencies = [
     "jiwer",
     "evaluate",
     # F5-TTS
-    "f5-tts==1.1.21",
+    "f5-tts==1.2.0",
     # 0.7.0 is the first torchcodec with Windows wheels; 0.8+ targets newer torch than 2.8
     "torchcodec>=0.7,<0.8",
     # CosyVoice (vendored cosyvoice/ + third_party/Matcha-TTS)
@@ -80,6 +80,8 @@ dependencies = [
     "wetext>=0.1.4",  # pure-Python replacement for WeTextProcessing (pynini has no Windows wheels)
     "x-transformers",
     "onnxruntime==1.26.0",  # last CUDA 12 line; also pulled by faster-whisper
+    # VoxCPM2 (OpenBMB, Apache-2.0, 30 languages incl. Korean); weights downloaded on first use
+    "voxcpm>=2.0.3",
     # kokoro (<3.13 is why requires-python is capped)
     "kokoro==0.9.4",
     "misaki[en,ja,zh]==0.9.4",
@@ -120,6 +122,14 @@ override-dependencies = [
     # optimizer (f5_tts/model/trainer.py, lazy import); the app only runs inference.
     # Dropping it saves a 55MB+ wheel that kept failing on restricted/corporate networks.
     "bitsandbytes; sys_platform == 'never'",
+    # voxcpm declares training/demo-only deps: funasr (demo ASR), argbind + datasets<4
+    # (voxcpm.training), spaces (HF Spaces demo). Inference (voxcpm.core) imports none of
+    # them, so drop the first three and lift the datasets cap instead of downgrading
+    # datasets 5 -> 3 for the rest of the app.
+    "funasr; sys_platform == 'never'",
+    "argbind; sys_platform == 'never'",
+    "spaces; sys_platform == 'never'",
+    "datasets",
 ]
 
 [tool.uv.sources]
