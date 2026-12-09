@@ -7,7 +7,7 @@
     last-updated: 2026-12-09
     product-type: AIマルチメディア処理ソフトウェア
     platforms: Windows
-    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
+    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
     license: LGPL
 -->
 
@@ -76,7 +76,7 @@ Voice-Pro
 Voice-Proは、マルチメディアコンテンツ制作に革新をもたらす最先端のウェブアプリです。YouTube動画のダウンロード、音声分離、音声認識、翻訳、テキストから音声への変換（TTS）を1つの強力なツールに統合し、クリエイター、研究者、多言語専門家にとって理想的なソリューションを提供します。
 
 - 🔊 トップレベルの音声認識: **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
-- 🎤 ゼロショット音声クローニング: **F5-TTS**, **E2-TTS**, **CosyVoice** (**Fun-CosyVoice3** を含む — 韓国語ほか8言語に対応)
+- 🎤 ゼロショット音声クローニング: **F5-TTS**, **E2-TTS**, **CosyVoice** (**Fun-CosyVoice3** を含む — 韓国語ほか8言語に対応), **VoxCPM2** (韓国語を含む30言語、テキストの説明だけで声を作るVoice Designに対応)
 - 📢 多言語テキスト読み上げ: **Edge-TTS**, **kokoro** (独自のキーで **Azure TTS** も利用可能 — 下記の「Azureサービス」セクションを参照)
 - 🎥 YouTube処理およびオーディオ抽出: **yt-dlp**
 - 🌍 100以上の言語に対応した即時翻訳: **Deep-Translator** (独自のキーで **Azure Translator** も利用可能)
@@ -282,7 +282,7 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 - **音声からテキストへ:** **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
 - **テキストから音声へ:** 
   - **Edge-TTS**: 100以上の言語、400以上の声
-  - **E2-TTS**, **F5-TTS**, **CosyVoice**: ゼロショットクローニング
+  - **E2-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**: ゼロショットクローニング
   - **kokoro**: HuggingFace TTSアリーナで2位
 
 ### 3. リアルタイム翻訳
@@ -312,7 +312,7 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 <p align="center"><img style="width: 90%; height: 90%" src="images/live_translation_bbc.jpg?raw=true" alt="リアルタイム音声認識および翻訳ウェブUI"/></p>
 
 ### `音声生成`タブ
-- オプション: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **kokoro**
+- オプション: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**, **kokoro**
 - 有名人声でのポッドキャストと多言語サポート
 <p align="center"><img style="width: 90%; height: 90%" src="images/tts_f5_multi.jpg?raw=true" alt="音声クローニング技術を活用したポッドキャスト制作ウェブUI"/></p>
 

@@ -7,7 +7,7 @@
     last-updated: 2026-12-09
     product-type: AI多媒体处理软件
     platforms: Windows
-    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
+    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
     license: LGPL
 -->
 
@@ -75,7 +75,7 @@ Voice-Pro
 Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTube视频下载、音频分离、语音识别、翻译和文本转语音(TTS)集成到一个强大的工具中，为创作者、研究人员和多语言专家提供理想的解决方案。
 
 - 🔊 顶级语音识别: **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
-- 🎤 零样本语音克隆: **F5-TTS**, **E2-TTS**, **CosyVoice**（包括 **Fun-CosyVoice3** — 支持韩语及另外8种语言）
+- 🎤 零样本语音克隆: **F5-TTS**, **E2-TTS**, **CosyVoice**（包括 **Fun-CosyVoice3** — 支持韩语及另外8种语言）、**VoxCPM2**（支持包括韩语在内的 30 种语言，并可仅凭文字描述生成声音的 Voice Design）
 - 📢 多语言文本转语音: **Edge-TTS**, **kokoro**（可选 **Azure TTS**，使用您自己的密钥 — 参见下方"Azure服务"章节）
 - 🎥 YouTube处理与音频提取: **yt-dlp**
 - 🌍 超过100种语言的即时翻译: **Deep-Translator**（可选 **Azure Translator**，使用您自己的密钥）
@@ -280,7 +280,7 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 - **语音转文本:** **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
 - **文本转语音:** 
   - **Edge-TTS**: 100多种语言，400多种声音
-  - **E2-TTS**, **F5-TTS**, **CosyVoice**: 零样本克隆
+  - **E2-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**: 零样本克隆
   - **kokoro**: 在HuggingFace TTS竞技场中排名第2
 
 ### 3. 实时翻译
@@ -312,7 +312,7 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 <p align="center"><img style="width: 90%; height: 90%" src="images/live_translation_bbc.jpg?raw=true" alt="实时语音识别和翻译网页界面"/></p>
 
 ### `语音生成`标签页
-- 选项：**Edge-TTS**、**F5-TTS**、**CosyVoice**、**kokoro**
+- 选项：**Edge-TTS**、**F5-TTS**、**CosyVoice**、**VoxCPM2**、**kokoro**
 - 使用名人声音制作播客和多语言支持
 <p align="center"><img style="width: 90%; height: 90%" src="images/tts_f5_multi.jpg?raw=true" alt="使用语音克隆技术制作播客的网页界面"/></p>
 

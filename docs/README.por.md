@@ -7,7 +7,7 @@
     last-updated: 2026-12-09
     product-type: Software de processamento multimídia AI
     platforms: Windows
-    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
+    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
     license: LGPL
 -->
 
@@ -76,7 +76,7 @@ Voice-Pro
 Voice-Pro é um aplicativo web de ponta que transforma a criação de conteúdo multimídia. Ele integra download de vídeos do YouTube, separação de voz, reconhecimento de fala, tradução e conversão de texto em fala (TTS) em uma única ferramenta poderosa, oferecendo uma solução ideal para criadores, pesquisadores e profissionais multilíngues.
 
 - 🔊 Reconhecimento de fala de alto nível: **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
-- 🎤 Clonagem de voz sem treinamento (zero-shot): **F5-TTS**, **E2-TTS**, **CosyVoice** (incl. **Fun-CosyVoice3** — coreano e mais 8 idiomas)
+- 🎤 Clonagem de voz sem treinamento (zero-shot): **F5-TTS**, **E2-TTS**, **CosyVoice** (incl. **Fun-CosyVoice3** — coreano e mais 8 idiomas), **VoxCPM2** (30 idiomas, incl. coreano, e Voice Design a partir de uma descrição em texto)
 - 📢 Texto para fala multilíngue: **Edge-TTS**, **kokoro** (opcionalmente **Azure TTS** com suas próprias chaves — consulte a seção "Serviços Azure" abaixo)
 - 🎥 Processamento de YouTube e extração de áudio: **yt-dlp**
 - 🌍 Tradução instantânea para mais de 100 idiomas: **Deep-Translator** (opcionalmente **Azure Translator** com suas próprias chaves)
@@ -282,7 +282,7 @@ Como uma alternativa robusta ao **ElevenLabs**, o Voice-Pro capacita podcasters,
 - **Fala para texto:** **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
 - **Texto para fala:** 
   - **Edge-TTS**: Mais de 100 idiomas, 400+ vozes
-  - **E2-TTS**, **F5-TTS**, **CosyVoice**: Clonagem sem treinamento prévio
+  - **E2-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**: Clonagem sem treinamento prévio
   - **kokoro**: Classificado como #2 na Arena TTS do HuggingFace
 
 ### 3. Tradução em tempo real
@@ -313,7 +313,7 @@ Como uma alternativa robusta ao **ElevenLabs**, o Voice-Pro capacita podcasters,
 <p align="center"><img style="width: 90%; height: 90%" src="images/live_translation_bbc.jpg?raw=true" alt="Interface Web para Reconhecimento de Fala e Tradução em Tempo Real"/></p>
 
 ### Aba `Geração de Voz`
-- Opções: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **kokoro**
+- Opções: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**, **kokoro**
 - Podcasts com vozes de celebridades e suporte multilíngue
 <p align="center"><img style="width: 90%; height: 90%" src="images/tts_f5_multi.jpg?raw=true" alt="Interface Web para Produção de Podcasts usando Tecnologia de Clonagem de Voz"/></p>
 

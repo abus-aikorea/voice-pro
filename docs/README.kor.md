@@ -7,7 +7,7 @@
     last-updated: 2026-12-09
     product-type: AI 멀티미디어 처리 소프트웨어
     platforms: Windows
-    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
+    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
     license: LGPL
 -->
 
@@ -77,7 +77,7 @@ Voice-Pro
 Voice-Pro는 멀티미디어 콘텐츠 제작을 혁신하는 최첨단 웹 앱입니다. YouTube 비디오 다운로드, 음성 분리, 음성 인식, 번역, 텍스트-음성 변환(TTS)을 하나의 강력한 도구로 통합하여 창작자, 연구자, 다국어 전문가에게 이상적인 솔루션을 제공합니다.
 
 - 🔊 최고 수준의 음성 인식: **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
-- 🎤 제로샷 음성 복제: **F5-TTS**, **E2-TTS**, **CosyVoice** (**Fun-CosyVoice3** 포함 — 한국어 및 8개 언어 추가 지원)
+- 🎤 제로샷 음성 복제: **F5-TTS**, **E2-TTS**, **CosyVoice** (**Fun-CosyVoice3** 포함 — 한국어 및 8개 언어 추가 지원), **VoxCPM2** (한국어 포함 30개 언어, 텍스트 설명만으로 목소리를 만드는 Voice Design 지원)
 - 📢 다국어 텍스트-음성 변환: **Edge-TTS**, **kokoro** (본인의 키로 **Azure TTS** 사용 가능 — 아래 "Azure 서비스" 섹션 참조)
 - 🎥 YouTube 처리 및 오디오 추출: **yt-dlp**
 - 🌍 100개 이상의 언어에 대한 즉시 번역: **Deep-Translator** (본인의 키로 **Azure Translator** 사용 가능)
@@ -285,7 +285,7 @@ Voice-Pro는 멀티미디어 콘텐츠 제작을 혁신하는 최첨단 웹 앱�
 - **음성을 텍스트로:** **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
 - **텍스트를 음성으로:** 
   - **Edge-TTS**: 100개 이상의 언어, 400개 이상의 음성
-  - **E2-TTS**, **F5-TTS**, **CosyVoice**: 제로샷 클로닝
+  - **E2-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**: 제로샷 클로닝
   - **kokoro**: HuggingFace TTS 아레나에서 2위
 
 ### 3. 실시간 번역
@@ -317,7 +317,7 @@ Voice-Pro는 멀티미디어 콘텐츠 제작을 혁신하는 최첨단 웹 앱�
 <p align="center"><img style="width: 90%; height: 90%" src="images/live_translation_bbc.jpg?raw=true" alt="실시간 음성 인식 및 번역 웹UI"/></p>
 
 ### `음성 생성` 탭
-- 옵션: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **kokoro**
+- 옵션: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**, **kokoro**
 - 유명인 목소리로 팟캐스트 및 다국어 지원
 <p align="center"><img style="width: 90%; height: 90%" src="images/tts_f5_multi.jpg?raw=true" alt="음성 복제 기술을 활용한 팟캐스트 제작 웹UI"/></p>
 

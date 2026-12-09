@@ -7,7 +7,7 @@
     last-updated: 2026-12-09
     product-type: KI-Multimedia-Verarbeitungssoftware
     platforms: Windows
-    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
+    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
     license: LGPL
 -->
 
@@ -76,7 +76,7 @@ Voice-Pro
 Voice-Pro ist eine hochmoderne Web-App, die die Erstellung von Multimedia-Inhalten revolutioniert. Sie kombiniert YouTube-Video-Downloads, Stimmseparation, Spracherkennung, Übersetzung und Text-to-Speech (TTS) in einem einzigen, leistungsstarken Tool und bietet so eine ideale Lösung für Kreative, Forscher und mehrsprachige Profis.
 
 - 🔊 Erstklassige Spracherkennung: **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
-- 🎤 Zero-Shot-Stimmenklonierung: **F5-TTS**, **E2-TTS**, **CosyVoice** (inkl. **Fun-CosyVoice3** — Koreanisch und 8 weitere Sprachen)
+- 🎤 Zero-Shot-Stimmenklonierung: **F5-TTS**, **E2-TTS**, **CosyVoice** (inkl. **Fun-CosyVoice3** — Koreanisch und 8 weitere Sprachen), **VoxCPM2** (30 Sprachen inkl. Koreanisch, dazu Voice Design aus einer Textbeschreibung)
 - 📢 Mehrsprachige Text-to-Speech: **Edge-TTS**, **kokoro** (optional **Azure TTS** mit eigenen Schlüsseln — siehe den Abschnitt „Azure-Dienste“ weiter unten)
 - 🎥 YouTube-Verarbeitung & Audioextraktion: **yt-dlp**
 - 🌍 Sofortübersetzung für über 100 Sprachen: **Deep-Translator** (optional **Azure Translator** mit eigenen Schlüsseln)
@@ -284,7 +284,7 @@ Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwickler
 - **Sprache-zu-Text:** **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
 - **Text-zu-Sprache:** 
   - **Edge-TTS**: Über 100 Sprachen, 400+ Stimmen
-  - **E2-TTS**, **F5-TTS**, **CosyVoice**: Zero-Shot-Klonen
+  - **E2-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**: Zero-Shot-Klonen
   - **kokoro**: Platz 2 in der HuggingFace TTS-Arena
 
 ### 3. Echtzeit-Übersetzung
@@ -315,7 +315,7 @@ Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwickler
 <p align="center"><img style="width: 90%; height: 90%" src="images/live_translation_bbc.jpg?raw=true" alt="WebUI für Echtzeit-Spracherkennung und Übersetzung"/></p>
 
 ### `Sprachgenerierung`-Tab
-- Optionen: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **kokoro**
+- Optionen: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**, **kokoro**
 - Podcasts mit Promi-Stimmen & mehrsprachige Unterstützung
 <p align="center"><img style="width: 90%; height: 90%" src="images/tts_f5_multi.jpg?raw=true" alt="WebUI für Podcast-Erstellung mit Stimmklonierungstechnologie"/></p>
 

@@ -7,7 +7,7 @@
     last-updated: 2026-12-09
     product-type: AI Multimedia Processing Software
     platforms: Windows
-    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
+    technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
     license: LGPL
 -->
 
@@ -78,7 +78,7 @@ Voice-Pro
 
 Voice-Pro is a state-of-the-art web app that transforms multimedia content creation. It integrates YouTube video downloading, voice separation, speech recognition, translation, and text-to-speech into a single, powerful tool for creators, researchers, and multilingual professionals.
 - 🔊 Top-tier speech recognition: **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
-- 🎤 Zero-shot voice cloning: **F5-TTS**, **E2-TTS**, **CosyVoice** (incl. **Fun-CosyVoice3** — Korean and 8 more languages)
+- 🎤 Zero-shot voice cloning: **F5-TTS**, **E2-TTS**, **CosyVoice** (incl. **Fun-CosyVoice3** — Korean and 8 more languages), **VoxCPM2** (30 languages incl. Korean, plus Voice Design from a text description)
 - 📢 Multilingual text-to-speech: **Edge-TTS**, **kokoro** (optional **Azure TTS** with your own keys — see [Azure services](#-azure-services-optional-env))
 - 🎥 YouTube processing & audio extraction: **yt-dlp**
 - 🌍 Instant translation for 100+ languages: **Deep-Translator** (optional **Azure Translator** with your own keys)
@@ -284,7 +284,7 @@ A robust alternative to **ElevenLabs**, Voice-Pro empowers podcasters, developer
 - **Speech-to-Text:** **Whisper**, **Faster-Whisper**, **Whisper-Timestamped**
 - **Text-to-Speech:** 
   - **Edge-TTS**: 100+ languages, 400+ voices
-  - **E2-TTS**, **F5-TTS**, **CosyVoice**: Zero-shot cloning
+  - **E2-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**: Zero-shot cloning
   - **kokoro**: Ranked #2 in HuggingFace TTS Arena
 
 ### 3. Real-Time Translation
@@ -322,7 +322,7 @@ A robust alternative to **ElevenLabs**, Voice-Pro empowers podcasters, developer
 </p>  
 
 ### `Speech Generation` Tab
-- Options: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **kokoro**
+- Options: **Edge-TTS**, **F5-TTS**, **CosyVoice**, **VoxCPM2**, **kokoro**
 - Celeb voice podcasts & multilingual support
 
 <p align="center">
