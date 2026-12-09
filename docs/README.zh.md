@@ -3,7 +3,7 @@
     description: 强大的AI驱动Web应用程序，用于YouTube视频处理、语音识别、翻译和多语言支持的文本到语音转换
     keywords: AI语音转换, YouTube翻译, 字幕生成, 语音转文本, 文本转语音, 语音克隆, 多语言翻译, ElevenLabs替代品
     author: ABUS
-    version: 4.1.1
+    version: 4.2.0
     last-updated: 2026-12-09
     product-type: AI多媒体处理软件
     platforms: Windows
@@ -95,6 +95,20 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 ## 📰 新闻与历史
 
 <details open>
+<summary>version 4.2.0</summary>
+
+- 🎤 新增 TTS 引擎 **VoxCPM2**（OpenBMB，Apache-2.0）：支持包括韩语在内的 30 种语言的零样本声音克隆，输出 48kHz。可在配音工作室和语音生成中使用，提供三种模式：**Clone**、**Clone + Transcript**（最接近参考声音）和 **Voice Design**（用文字描述声音，无需参考音频）。模型（约 5GB）在首次使用时下载。
+- ⚡ 所有 TTS 引擎的配音速度都大幅提升：每行字幕现在在内存中处理，ffmpeg 只在生成最终文件时运行一次，而不是每行运行多次。在安全软件拖慢程序启动的电脑上效果最明显，此前这类电脑上的 Edge-TTS 配音变得非常慢。
+- 🔁 Edge-TTS：服务中断的行会自动重试。仍然失败的行会带警告跳过，而不会中止整个配音；只有在服务本身不可用时，才会显示明确的提示并停止。
+- 🛠️ 修复：在韩文 Windows 上，Demucs 人声分离不再在结束时因 `cp949`“codec can't decode”错误而失败。
+- 📦 spaCy 语言模型（如 `en_core_web_lg`、`ko_core_news_lg`，每个数百 MB）现在只下载一次到 `model/spacy`，不再每次启动都重新下载。
+- 🎙️ CosyVoice 将长行分段合成时会保留整句（此前只保留最后一段），kokoro 在各行之间复用其管线。
+- ⬆️ F5-TTS 更新至 **1.2.0**，Azure Speech SDK 更新至 **1.53.1**。
+- ⬆️ 升级：`git pull` 后运行 **start.bat** 或 **update.bat**（Mac/Linux 为 `.sh`）。新的软件包会自动安装。
+
+</details>
+
+<details>
 <summary>version 4.1.1</summary>
 
 - 🛠️ 修复：`start.bat` 不再因“installer_files is not writable by the current user”这个错误的提示而停止（v4.1.0 引入的问题）。

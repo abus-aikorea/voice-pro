@@ -3,7 +3,7 @@
     description: 유튜브 비디오 처리, 음성 인식, 번역, 다국어 지원 텍스트 음성 변환을 위한 강력한 AI 기반 웹 애플리케이션
     keywords: AI 음성 변환, 유튜브 번역, 자막 생성, 음성 텍스트 변환, 텍스트 음성 변환, 음성 복제, 다국어 번역, ElevenLabs 대체
     author: ABUS
-    version: 4.1.1
+    version: 4.2.0
     last-updated: 2026-12-09
     product-type: AI 멀티미디어 처리 소프트웨어
     platforms: Windows
@@ -98,6 +98,20 @@ Voice-Pro는 멀티미디어 콘텐츠 제작을 혁신하는 최첨단 웹 앱�
 ## 📰 뉴스 및 히스토리
 
 <details open>
+<summary>version 4.2.0</summary>
+
+- 🎤 새 TTS 엔진 **VoxCPM2** (OpenBMB, Apache-2.0): 한국어를 포함한 30개 언어의 제로샷 음성 복제, 48kHz 출력. 더빙 스튜디오와 음성 생성 탭에서 쓸 수 있으며 **Clone**, **Clone + Transcript** (참조 음성과 가장 비슷함), **Voice Design** (참조 음성 없이 말로 목소리를 설명) 세 가지 모드를 지원합니다. 모델(약 5GB)은 처음 사용할 때 내려받습니다.
+- ⚡ 모든 TTS 엔진에서 더빙이 훨씬 빨라졌습니다. 자막 한 줄마다 ffmpeg을 여러 번 실행하던 것을 메모리에서 처리하도록 바꿔, 최종 파일을 만들 때 한 번만 실행합니다. 보안 프로그램 때문에 프로그램 실행이 느린 PC에서 효과가 가장 크며, 이런 PC에서 Edge-TTS 더빙이 매우 느려지던 문제가 해결됩니다.
+- 🔁 Edge-TTS: 서비스가 응답 없이 끊은 줄은 자동으로 다시 시도합니다. 그래도 실패한 줄은 더빙 전체를 멈추지 않고 경고와 함께 건너뛰며, 서비스 자체가 멈춘 경우에만 안내 메시지와 함께 중단합니다.
+- 🛠️ 수정: 한국어 Windows에서 Demucs 음성 분리가 마지막에 `cp949` "codec can't decode" 오류로 실패하던 문제를 고쳤습니다.
+- 📦 spaCy 언어 모델(예: `en_core_web_lg`, `ko_core_news_lg`, 각각 수백 MB)을 실행할 때마다 다시 받지 않고, `model/spacy`에 한 번만 내려받습니다.
+- 🎙️ CosyVoice가 긴 줄을 여러 조각으로 합성할 때 마지막 조각만 남던 문제를 고쳐 문장 전체를 유지하고, kokoro는 줄마다 파이프라인을 다시 만들지 않습니다.
+- ⬆️ F5-TTS를 **1.2.0**, Azure Speech SDK를 **1.53.1**로 업데이트했습니다.
+- ⬆️ 업데이트: `git pull` 후 **start.bat** 또는 **update.bat**을 실행하세요 (Mac/Linux는 `.sh`). 새 패키지는 자동으로 설치됩니다.
+
+</details>
+
+<details>
 <summary>version 4.1.1</summary>
 
 - 🛠️ 수정: `start.bat`이 "installer_files is not writable by the current user"라는 잘못된 오류로 멈추던 문제를 고쳤습니다 (v4.1.0에서 생긴 버그).

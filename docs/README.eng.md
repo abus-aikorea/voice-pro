@@ -3,7 +3,7 @@
     description: Powerful AI-powered web application for YouTube video processing, speech recognition, translation, and text-to-speech with multilingual support
     keywords: AI voice conversion, YouTube translation, subtitle generation, speech-to-text, text-to-speech, voice cloning, multilingual translation, ElevenLabs Alternative 
     author: ABUS
-    version: 4.1.1
+    version: 4.2.0
     last-updated: 2026-12-09
     product-type: AI Multimedia Processing Software
     platforms: Windows
@@ -97,6 +97,20 @@ A robust alternative to **ElevenLabs**, Voice-Pro empowers podcasters, developer
 ## 📰 News & History
 
 <details open>
+<summary>version 4.2.0</summary>
+
+- 🎤 New TTS engine **VoxCPM2** (OpenBMB, Apache-2.0): zero-shot voice cloning in 30 languages including Korean, with 48kHz output. Available in the Dubbing Studio and in Speech Generation, in three modes: **Clone**, **Clone + Transcript** (closest to the reference voice) and **Voice Design** (describe a voice in words, no reference audio needed). The model (~5GB) is downloaded on first use.
+- ⚡ Dubbing is much faster with every TTS engine: each subtitle line is now processed in memory, and ffmpeg runs once for the final file instead of several times per line. The difference is largest on PCs where security software slows down starting programs, where Edge-TTS dubbing had become very slow.
+- 🔁 Edge-TTS: lines the service drops are retried automatically. A line that still fails is skipped with a warning instead of stopping the whole dub, and dubbing stops with a clear message only if the service is down.
+- 🛠️ Fixed: Demucs vocal separation no longer fails at the end with a `cp949` "codec can't decode" error on Korean Windows.
+- 📦 spaCy language models (e.g. `en_core_web_lg`, `ko_core_news_lg`, several hundred MB each) are now downloaded once into `model/spacy` instead of on every launch.
+- 🎙️ CosyVoice keeps the whole sentence when it synthesizes a long line in several pieces (previously only the last piece was kept), and kokoro reuses its pipeline across lines.
+- ⬆️ Updated F5-TTS to **1.2.0** and the Azure Speech SDK to **1.53.1**.
+- ⬆️ Upgrade: `git pull`, then run **start.bat** or **update.bat** (`.sh` on Mac/Linux). New packages are installed automatically.
+
+</details>
+
+<details>
 <summary>version 4.1.1</summary>
 
 - 🛠️ Fixed: `start.bat` no longer stops with a false "installer_files is not writable by the current user" error (a bug introduced in v4.1.0).

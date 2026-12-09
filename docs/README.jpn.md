@@ -3,7 +3,7 @@
     description: YouTubeビデオ処理、音声認識、翻訳、多言語サポートテキスト音声変換のための強力なAIベースWebアプリケーション
     keywords: AI音声変換, YouTube翻訳, 字幕生成, 音声テキスト変換, テキスト音声変換, 音声クローン, 多言語翻訳, ElevenLabs代替
     author: ABUS
-    version: 4.1.1
+    version: 4.2.0
     last-updated: 2026-12-09
     product-type: AIマルチメディア処理ソフトウェア
     platforms: Windows
@@ -96,6 +96,20 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 ## 📰 ニュースと履歴
 
 <details open>
+<summary>version 4.2.0</summary>
+
+- 🎤 新しいTTSエンジン **VoxCPM2**（OpenBMB、Apache-2.0）：韓国語を含む30言語のゼロショット音声クローン、48kHz出力。ダビングスタジオと音声生成タブで使用でき、**Clone**、**Clone + Transcript**（参照音声に最も近い）、**Voice Design**（参照音声なしで声を言葉で説明）の3つのモードに対応しています。モデル（約5GB）は初回使用時にダウンロードされます。
+- ⚡ すべてのTTSエンジンでダビングが大幅に高速化しました。字幕1行ごとにffmpegを何度も実行していた処理をメモリ上で行うようにし、ffmpegは最終ファイルの作成時に1回だけ実行します。セキュリティソフトによってプログラムの起動が遅いPCで最も効果が大きく、こうしたPCでEdge-TTSのダビングが非常に遅くなっていた問題が解消されます。
+- 🔁 Edge-TTS：サービスが応答なしに切断した行は自動で再試行します。それでも失敗した行はダビング全体を止めずに警告付きでスキップし、サービス自体が停止している場合のみ、メッセージを表示して中断します。
+- 🛠️ 修正：韓国語版Windowsで、Demucsのボーカル分離が最後に `cp949` の「codec can't decode」エラーで失敗する問題を修正しました。
+- 📦 spaCyの言語モデル（例：`en_core_web_lg`、`ko_core_news_lg`、それぞれ数百MB）を起動のたびに再ダウンロードせず、`model/spacy` に一度だけダウンロードするようになりました。
+- 🎙️ CosyVoiceが長い行を複数に分けて合成した際に最後の部分しか残らなかった問題を修正し、文全体を保持するようになりました。kokoroは行ごとにパイプラインを作り直さなくなりました。
+- ⬆️ F5-TTSを **1.2.0**、Azure Speech SDKを **1.53.1** に更新しました。
+- ⬆️ アップデート：`git pull` の後、**start.bat** または **update.bat** を実行してください（Mac/Linuxは `.sh`）。新しいパッケージは自動でインストールされます。
+
+</details>
+
+<details>
 <summary>version 4.1.1</summary>
 
 - 🛠️ 修正：`start.bat` が「installer_files is not writable by the current user」という誤ったエラーで停止する問題を修正しました（v4.1.0で発生したバグ）。

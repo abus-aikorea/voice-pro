@@ -3,7 +3,7 @@
     description: Leistungsstarke KI-gestützte Webanwendung für YouTube-Videoverarbeitung, Spracherkennung, Übersetzung und mehrsprachige Text-to-Speech-Funktion
     keywords: KI-Sprachkonvertierung, YouTube-Übersetzung, Untertitelgenerierung, Sprache-zu-Text, Text-zu-Speech, Sprachklonierung, mehrsprachige Übersetzung, ElevenLabs-Alternative
     author: ABUS
-    version: 4.1.1
+    version: 4.2.0
     last-updated: 2026-12-09
     product-type: KI-Multimedia-Verarbeitungssoftware
     platforms: Windows
@@ -96,6 +96,20 @@ Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwickler
 ## 📰 Neuigkeiten & Verlauf
 
 <details open>
+<summary>version 4.2.0</summary>
+
+- 🎤 Neue TTS-Engine **VoxCPM2** (OpenBMB, Apache-2.0): Zero-Shot-Stimmklonen in 30 Sprachen einschließlich Koreanisch, mit 48-kHz-Ausgabe. Verfügbar im Dubbing Studio und in der Sprachgenerierung, in drei Modi: **Clone**, **Clone + Transcript** (am nächsten an der Referenzstimme) und **Voice Design** (eine Stimme in Worten beschreiben, keine Referenzaufnahme nötig). Das Modell (~5 GB) wird bei der ersten Verwendung heruntergeladen.
+- ⚡ Die Synchronisation ist mit jeder TTS-Engine deutlich schneller: Jede Untertitelzeile wird jetzt im Speicher verarbeitet, und ffmpeg läuft nur einmal für die fertige Datei statt mehrmals pro Zeile. Am größten ist der Unterschied auf PCs, auf denen Sicherheitssoftware den Programmstart verlangsamt und die Edge-TTS-Synchronisation sehr langsam geworden war.
+- 🔁 Edge-TTS: Zeilen, die der Dienst abbricht, werden automatisch erneut versucht. Eine Zeile, die weiterhin fehlschlägt, wird mit einer Warnung übersprungen, statt die ganze Synchronisation zu stoppen; nur wenn der Dienst ausgefallen ist, bricht die Synchronisation mit einer klaren Meldung ab.
+- 🛠️ Behoben: Die Demucs-Stimmtrennung scheitert unter koreanischem Windows nicht mehr am Ende mit einem `cp949`-Fehler „codec can't decode“.
+- 📦 spaCy-Sprachmodelle (z. B. `en_core_web_lg`, `ko_core_news_lg`, jeweils mehrere hundert MB) werden jetzt einmal nach `model/spacy` heruntergeladen statt bei jedem Start.
+- 🎙️ CosyVoice behält den ganzen Satz, wenn eine lange Zeile in mehreren Teilen synthetisiert wird (bisher blieb nur der letzte Teil erhalten), und kokoro verwendet seine Pipeline zeilenübergreifend wieder.
+- ⬆️ F5-TTS auf **1.2.0** und das Azure Speech SDK auf **1.53.1** aktualisiert.
+- ⬆️ Aktualisieren: `git pull`, dann **start.bat** oder **update.bat** ausführen (`.sh` unter Mac/Linux). Neue Pakete werden automatisch installiert.
+
+</details>
+
+<details>
 <summary>version 4.1.1</summary>
 
 - 🛠️ Behoben: `start.bat` bricht nicht mehr mit dem falschen Fehler „installer_files is not writable by the current user“ ab (ein Fehler aus v4.1.0).
