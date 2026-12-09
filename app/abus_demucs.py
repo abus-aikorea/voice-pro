@@ -37,9 +37,14 @@ def demucs_split_file(input_path: str, output_dir, demucs_model: str, audio_form
     # .th 모델 로드에 실패함. 모델은 신뢰된 소스(ABUS-AI HF)이므로 이전 동작을 복원.
     demucs_env = dict(os.environ)
     demucs_env["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"
+    # 자식 프로세스 출력(진행 막대 '█', 영상 제목의 ’ … 한글 등)을 UTF-8로 고정해서 읽는다.
+    # 지정하지 않으면 한국어 Windows에서 부모가 cp949로 디코딩하다 UnicodeDecodeError로 더빙 전체가 실패한다.
+    demucs_env["PYTHONIOENCODING"] = "utf-8"
+    demucs_env["PYTHONUTF8"] = "1"
 
     stderr_tail = []
-    with subprocess.Popen(command, text=True, shell=True, stderr=subprocess.PIPE, bufsize=1, universal_newlines=True, env=demucs_env) as sp:
+    with subprocess.Popen(command, shell=True, stderr=subprocess.PIPE, bufsize=1, text=True,
+                          encoding="utf-8", errors="replace", env=demucs_env) as sp:
         for line in sp.stderr:
             print(f'{line}', end='', flush=True)
             stderr_tail.append(line.strip())
@@ -47,7 +52,10 @@ def demucs_split_file(input_path: str, output_dir, demucs_model: str, audio_form
             tokens = [item for item in line.split("%|") if item]
             if len(tokens) < 2:
                 continue
-            progress(float(tokens[0]) / 100.0, desc="Demucs")
+            try:
+                progress(float(tokens[0]) / 100.0, desc="Demucs")
+            except ValueError:
+                pass
         return_code = sp.wait()
 
     if return_code != 0:
