@@ -1,4 +1,5 @@
 import asyncio
+import aiohttp
 import edge_tts
 import time
 import pysubs2
@@ -21,10 +22,64 @@ from app.abus_audio import *
 import structlog
 logger = structlog.get_logger()
 
+from edge_tts.exceptions import EdgeTTSException, NoAudioReceived, ConnectionClosedBeforeAudio
+
+# The free Edge TTS service sometimes closes the connection for a moment (overload or rate limiting),
+# usually after many lines in a row. Retry each line with backoff instead of aborting the whole job.
+RETRY_DELAYS = (2, 5, 10, 20)       # seconds between attempts (5 attempts, ~40s at most per line)
+ABORT_AFTER_FAILED_LINES = 3        # consecutive lines that fail every attempt -> stop the job
+FAILED_LINES_MESSAGE = ("Some lines could not be synthesized by Edge TTS and were left silent. "
+                        "The free Edge TTS service may be busy or limiting your network - please try again later.")
+SERVICE_DOWN_MESSAGE = ("Edge TTS keeps closing the connection, so speech generation was stopped. "
+                        "The service may be busy or blocking your network: try again later or from another network, "
+                        "or choose a different voice.")
+
+
+class EdgeTTSUnavailable(RuntimeError):
+    pass
+
 
 class EdgeTTS:
     def __init__(self):
-        pass
+        self.consecutive_failures = 0
+        self.failed_lines = 0
+
+    def _reset_failures(self):
+        self.consecutive_failures = 0
+        self.failed_lines = 0
+
+    def _warn_failures(self, total):
+        if self.failed_lines > 0:
+            gr.Warning(f"({self.failed_lines}/{total}) " + i18n(FAILED_LINES_MESSAGE), duration=None)
+
+    def _synthesize_with_retry(self, line, voice_name, output_voice_file, speed_factor, volume_factor, semitones):
+        """Returns True on success, False when this line should be skipped (left silent)."""
+        for attempt in range(len(RETRY_DELAYS) + 1):
+            try:
+                if os.path.exists(output_voice_file):
+                    os.remove(output_voice_file)
+                asyncio.run(self.generate_audio(line, voice_name, output_voice_file, rate=speed_factor, volume=volume_factor, pitch=semitones))
+                self.consecutive_failures = 0
+                return True
+            except NoAudioReceived as e:
+                if not isinstance(e, ConnectionClosedBeforeAudio):
+                    # the service answered but had nothing to say for this text (e.g. only symbols): retrying won't help
+                    logger.warning(f"[abus_tts_edge.py] _synthesize_with_retry - no audio for line, skipped: {line!r}")
+                    return False
+                error = e
+            except (EdgeTTSException, aiohttp.ClientError, OSError, asyncio.TimeoutError) as e:
+                error = e
+            if attempt < len(RETRY_DELAYS):
+                delay = RETRY_DELAYS[attempt]
+                logger.warning(f"[abus_tts_edge.py] _synthesize_with_retry - attempt {attempt + 1} failed ({type(error).__name__}), retrying in {delay}s")
+                time.sleep(delay)
+
+        logger.error(f"[abus_tts_edge.py] _synthesize_with_retry - giving up on line {line!r}: {error}")
+        self.failed_lines += 1
+        self.consecutive_failures += 1
+        if self.consecutive_failures >= ABORT_AFTER_FAILED_LINES:
+            raise EdgeTTSUnavailable(i18n(SERVICE_DOWN_MESSAGE) + f" ({error})") from error
+        return False
     
     async def generate_audio(self, text, voice, output_file, rate=0, volume=0, pitch=0):
         rate_options = f'+{rate}%' if rate>=0 else f'{rate}%'
@@ -45,7 +100,8 @@ class EdgeTTS:
         
         logger.debug(f'[abus_tts_edge.py] request_tts - line = {line}, voice_name = {voice_name}')
         
-        asyncio.run(self.generate_audio(line, voice_name, output_voice_file, rate=speed_factor, volume=volume_factor, pitch=semitones))
+        if not self._synthesize_with_retry(line, voice_name, output_voice_file, speed_factor, volume_factor, semitones):
+            return False
         
         logger.debug(f'[abus_tts_edge.py] request_tts - output_voice_file = {output_voice_file}')
         
@@ -76,6 +132,7 @@ class EdgeTTS:
         subs = full_subs
         
         combined_audio = AudioSegment.empty()
+        self._reset_failures()
         for i in progress.tqdm(range(len(subs)), desc='Generating...'):
             line = subs[i]
             next_line = subs[i+1] if i < len(subs)-1 else None
@@ -104,6 +161,7 @@ class EdgeTTS:
                 
         combined_audio.export(output_file, format=audio_format)       
         cmd_delete_file(tts_subtitle_file)    
+        self._warn_failures(len(subs))
       
     
     def text_to_voice(self, text: str, output_file: str, voice_name: str, semitones, speed_factor, volume_factor, audio_format, progress=gr.Progress()):
@@ -114,6 +172,7 @@ class EdgeTTS:
         lines = lines
         
         combined_audio = AudioSegment.empty() 
+        self._reset_failures()
         for i in progress.tqdm(range(len(lines)), desc='Generating...'):
             tts_segment_file = os.path.join(segments_folder, f'tts_{i+1:06}.{audio_format}')    
             tts_result = self.request_tts(lines[i], tts_segment_file, voice_name, semitones, speed_factor, volume_factor, audio_format)
@@ -122,6 +181,7 @@ class EdgeTTS:
             combined_audio += AudioSegment.from_file(tts_segment_file)
             
         combined_audio.export(output_file, format=audio_format)
+        self._warn_failures(len(lines))
 
     
     def infer(self, text: str, output_file: str, voice_name: str, semitones, speed_factor, volume_factor, audio_format, progress=gr.Progress()):
