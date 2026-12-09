@@ -615,6 +615,7 @@ Serviço de Atendimento ao Cliente ABUS
 ## 🙏 Créditos
 * Demucs: <https://github.com/facebookresearch/demucs>
 * yt-dlp: <https://github.com/yt-dlp/yt-dlp>
+* Deno: <https://github.com/denoland/deno>
 * gradio: <https://github.com/gradio-app/gradio>
 * edge-TTS: <https://github.com/rany2/edge-tts>
 * F5-TTS: <https://github.com/SWivid/F5-TTS.git>
@@ -622,9 +623,12 @@ Serviço de Atendimento ao Cliente ABUS
 * faster-whisper: <https://github.com/SYSTRAN/faster-whisper>
 * whisper-timestamped: <https://github.com/linto-ai/whisper-timestamped>
 * CosyVoice: <https://github.com/FunAudioLLM/CosyVoice>
+* Matcha-TTS: <https://github.com/shivammehta25/Matcha-TTS>
+* VoxCPM: <https://github.com/OpenBMB/VoxCPM>
 * kokoro: <https://github.com/hexgrad/kokoro>
 * Deep-Translator: <https://github.com/nidhaloff/deep-translator>
 * spaCy: <https://github.com/explosion/spaCy>
+* uv: <https://github.com/astral-sh/uv>
 
 ## ©️ Direitos Autorais
   <img src="images/ABUS-logo.jpg" width="100" height="100"> por [ABUS](https://www.wctokyoseoul.com)

@@ -29,6 +29,7 @@ def gulliver_tab(user_config: UserConfig):
     
     f5_reference_voice = GradioCelebVoice(user_config)
     cosy_reference_voice = GradioCelebVoice(user_config)
+    vox_reference_voice = GradioCelebVoice(user_config)
     kokoro_voice = GradioKokoroVoice(user_config)    
     
     system = platform.system()
@@ -139,6 +140,25 @@ def gulliver_tab(user_config: UserConfig):
                     cosy_dubbing_button = gr.Button(value=i18n("Synthesis"), variant="primary")  
                     
                     
+            with gr.Tab(i18n('VoxCPM2')):
+                with gr.Group():
+                    vox_language_radio = gr.Radio(choices=vox_reference_voice.gradio_languages(), label=i18n("Language"), value="English")
+                    vox_voice_dropdown = gr.Dropdown(label=i18n("Voice"), choices=vox_reference_voice.gradio_voices(), value=None)
+                    vox_reference_audio = gr.Audio(label="Reference Audio", sources=['upload', 'microphone'], type="filepath", interactive=True)
+                    vox_reference_transcript = gr.Textbox(label=i18n("Transcript"), interactive=True, max_lines=12, lines=6,
+                                                placeholder=i18n("Only needed for Clone + Transcript mode"))
+                    vox_reference_image = gr.Image(label="Photo", type="filepath", interactive=False)
+
+                    vox_mode_choice = gr.Radio(choices=VOXCPM_MODE_CHOICES, label="Inference Mode", value=VOXCPM_MODE_CLONE)
+                    vox_style = gr.Textbox(label=i18n("Style"), lines=2, max_lines=4,
+                                           placeholder=i18n("Optional, e.g. slightly faster, cheerful tone. Voice Design: describe the voice, e.g. a young woman, gentle and sweet voice"))
+                    vox_cfg = gr.Slider(1.0, 3.0, value=2.0, step=0.1, label="CFG", info=i18n("Higher follows the text and style more strictly"))
+                    vox_timesteps = gr.Slider(4, 30, value=10, step=1, label=i18n("Inference steps"), info=i18n("Higher is better quality but slower"))
+                with gr.Row():
+                    vox_default_button = gr.ClearButton(value=i18n("Load Defaults"))
+                    vox_dubbing_button = gr.Button(value=i18n("Synthesis"), variant="primary")
+
+
             with gr.Tab(i18n('kokoro')):          
                 with gr.Group():   
                     kokoro_language_dropdown = gr.Dropdown(label=i18n("Language"), choices=kokoro_voice.gradio_languages(), value=kokoro_voice.selected_language)
@@ -249,6 +269,29 @@ def gulliver_tab(user_config: UserConfig):
                 outputs=[dubbing_video, dubbing_audio, dubbing_files])     
     
     
+    # VoxCPM2
+    vox_language_radio.change(vox_reference_voice.gradio_change_language,
+                                inputs=[vox_language_radio],
+                                outputs=[vox_voice_dropdown])
+
+    vox_voice_dropdown.change(vox_reference_voice.gradio_change_voice,
+                        inputs=[vox_voice_dropdown],
+                        outputs=[vox_reference_audio, vox_reference_transcript, vox_reference_image])
+    vox_reference_audio.clear(vox_reference_voice.gradio_clear_voice,
+                      inputs=None,
+                      outputs=[vox_reference_transcript, vox_reference_image])
+
+    vox_default_button.click(gulliver.gradio_voxcpm_default,
+                    outputs=[vox_mode_choice, vox_style, vox_cfg, vox_timesteps])
+
+    vox_dubbing_button.click(gulliver.gradio_voxcpm_dubbing,
+                inputs=[
+                        translation_textbox,
+                        vox_voice_dropdown, vox_reference_audio, vox_reference_transcript,
+                        vox_mode_choice, vox_style, vox_cfg, vox_timesteps, audio_format_radio],
+                outputs=[dubbing_video, dubbing_audio, dubbing_files])
+
+
     # kokoro
     kokoro_language_dropdown.change(kokoro_voice.gradio_change_language,
                             inputs=[kokoro_language_dropdown],

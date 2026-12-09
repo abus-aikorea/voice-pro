@@ -27,6 +27,7 @@ from app.abus_tts_azure import *
 from app.abus_tts_edge import *
 from app.abus_tts_f5 import *
 from app.abus_tts_cosyvoice import *
+from app.abus_tts_voxcpm import *
 from app.abus_tts_kokoro import *
 
 
@@ -50,6 +51,7 @@ class GradioGulliver:
         
         self.f5_tts = F5TTS()
         self.cosy_tts = CosyVoiceInference(self.user_config.get("cosy_model", "CosyVoice2-0.5B"))
+        self.voxcpm_tts = VoxCPMInference()
         
         self.kokoro_tts = KokoroTTS()
         self.kokoro_vm = KokoroVoiceManager()
@@ -595,6 +597,69 @@ class GradioGulliver:
        
        
        
+    # VoxCPM2
+
+    def gradio_voxcpm_default(self):
+        return [VOXCPM_MODE_CLONE, "", 2.0, 10]
+
+    def gradio_voxcpm_dubbing(self,
+                        translation_text,
+                        celeb_name, ref_audio, ref_transcript,
+                        inference_mode, style, cfg_value, inference_timesteps, audio_format: str):
+        if not (translation_text and translation_text.strip()):
+            logger.warning(f"[gradio_gulliver.py] gradio_voxcpm_dubbing - no actions")
+            return None, None, self.fm.get_all_files()
+        if inference_mode != VOXCPM_MODE_DESIGN and not ref_audio:
+            gr.Warning(i18n("Please select a voice or upload reference audio, or use Voice Design mode."))
+            return None, None, self.fm.get_all_files()
+        if inference_mode == VOXCPM_MODE_ULTIMATE and not (ref_transcript and ref_transcript.strip()):
+            gr.Warning(i18n("This mode needs the exact transcript of the reference audio."))
+            return None, None, self.fm.get_all_files()
+        if inference_mode == VOXCPM_MODE_DESIGN and not (style and style.strip()):
+            gr.Warning(i18n("Voice Design needs a voice description in the Style field."))
+            return None, None, self.fm.get_all_files()
+
+        translation_file = None
+        if self._is_subtitle_format(translation_text):
+            subs = pysubs2.SSAFile.from_string(translation_text)
+            translation_file = os.path.join(path_translate_folder(), path_new_filename(f".{subs.format}"))
+            subs.save(translation_file)
+
+        text = self._read_file(translation_file) if translation_file else translation_text
+        aidub_video_file, mixed_audio_file = self._voxcpm_tts_single(text, celeb_name, ref_audio, ref_transcript,
+                                                inference_mode, style, cfg_value, inference_timesteps, audio_format)
+
+        output_video_path = gr.Video(value=aidub_video_file, subtitles=translation_file) if aidub_video_file and translation_file else aidub_video_file
+        return output_video_path, mixed_audio_file, self.fm.get_all_files()
+
+    def _voxcpm_tts_single(self, text: str, celeb_name, ref_audio, ref_transcript, inference_mode, style, cfg_value, inference_timesteps, audio_format: str):
+        logger.debug(f"[gradio_gulliver.py] _voxcpm_tts_single - celeb_name = {celeb_name}, ref_audio = {ref_audio}, mode = {inference_mode}, style = {style}")
+        # 파일명 접미사: 선택한 음성 이름, 없으면(직접 업로드 / Voice Design) 엔진 이름
+        voice_tag = sanitize_filename(celeb_name) if celeb_name else "VoxCPM2"
+        try:
+            source_audio_file = self.fm.get_split("Source.audio")
+            aidub_audio_file = path_add_postfix(source_audio_file, f"_{voice_tag}")
+            self.voxcpm_tts.infer_single(text.strip(), aidub_audio_file, ref_audio, ref_transcript,
+                                         inference_mode, style, cfg_value, inference_timesteps, audio_format)
+
+            # Mix
+            mixed_audio_file = path_add_postfix(source_audio_file, f"_mixed_{voice_tag}")
+            denoise_inst_path, _ = self._denoise(source_audio_file, 1)
+            ffmpeg_mix_audio(aidub_audio_file, denoise_inst_path, mixed_audio_file, 0, 0, audio_format)
+            self.fm.set_dubbing(f'{voice_tag}.audio', aidub_audio_file)
+
+            if self.has_video:
+                source_video_file = self.fm.get_split("Source.video")
+                aidub_video_file = path_add_postfix(source_video_file, f"_{voice_tag}")
+                ffmpeg_replace_audio(source_video_file, mixed_audio_file, aidub_video_file, shortest=False)
+                self.fm.set_dubbing(f'{voice_tag}.video', aidub_video_file)
+                return aidub_video_file, mixed_audio_file
+            return None, mixed_audio_file
+        except Exception as e:
+            logger.error(f"[gradio_gulliver.py] _voxcpm_tts_single - Error : {e}")
+            raise gr.Error(f'{e}', duration=None)
+
+
     # kokoro    
         
     def gradio_kokoro_default(self):

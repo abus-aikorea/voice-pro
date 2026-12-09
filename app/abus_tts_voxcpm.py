@@ -35,8 +35,11 @@ VOXCPM_MODE_CHOICES = [VOXCPM_MODE_CLONE, VOXCPM_MODE_ULTIMATE, VOXCPM_MODE_DESI
 
 
 class VoxCPMInference:
+    # 음성합성 탭과 더빙 스튜디오가 같은 2B 모델을 공유한다 (인스턴스마다 로드하면 VRAM이 두 배로 든다).
+    _shared_model = None
+
     def __init__(self):
-        self._model = None
+        pass
 
 
     def _model_dir(self):
@@ -60,9 +63,9 @@ class VoxCPMInference:
 
     @property
     def model(self):
-        if self._model is None:
-            self._model = self._create_model()
-        return self._model
+        if VoxCPMInference._shared_model is None:
+            VoxCPMInference._shared_model = self._create_model()
+        return VoxCPMInference._shared_model
 
 
     @staticmethod
