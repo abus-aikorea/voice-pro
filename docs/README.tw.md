@@ -3,8 +3,8 @@
     description: 強大的AI驅動Web應用程式，用於YouTube影片處理、語音識別、翻譯和多語言支援的文字到語音轉換
     keywords: AI語音轉換, YouTube翻譯, 字幕生成, 語音轉文字, 文字轉語音, 語音克隆, 多語言翻譯, ElevenLabs替代品
     author: ABUS
-    version: 4.1.0
-    last-updated: 2026-12-08
+    version: 4.1.1
+    last-updated: 2026-12-09
     product-type: AI多媒體處理軟體
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -96,6 +96,16 @@ Voice-Pro是一款革新多媒體內容製作的先進網頁應用程式。它�
 ## 📰 新聞與歷史
 
 <details open>
+<summary>version 4.1.1</summary>
+
+- 🛠️ 修正：`start.bat` 不再因「installer_files is not writable by the current user」這個錯誤的訊息而停止（v4.1.0 產生的錯誤）。
+- 🌐 在公司網路等受限環境中安裝更穩定：減少同時下載數、延長逾時並增加重試次數，安裝失敗時會自動重試最多 3 次。已下載的套件會保留，因此重新執行 `start.bat` 會接續安裝，而不是從頭開始。
+- 📦 不再安裝 `bitsandbytes`。它只在訓練 F5-TTS 時需要，使用 Voice-Pro 並不需要，而且超過 55MB 的下載在公司網路中經常失敗。
+- ⬆️ 更新：`git pull` 後執行 **start.bat** 或 **update.bat**（Mac/Linux 為 `.sh`）。若 v4.1.0 因「not writable」錯誤而停止，也不需要刪除 `installer_files`。
+
+</details>
+
+<details>
 <summary>version 4.1</summary>
 
 - 📥 **修復 YouTube 下載**：yt-dlp 更新至 **2026.12.6**，YouTube 現在需要的 JavaScript 執行環境（**Deno** + yt-dlp-ejs）會與其他套件一起自動安裝，無需額外設定。需要登入或年齡驗證的影片，將 `cookies.txt`（Netscape 格式）放到 Voice-Pro 資料夾即可下載（現已支援所有作業系統）。
@@ -521,7 +531,6 @@ Voice-Pro預設使用**免費**服務：翻譯使用Deep-Translator（Google的�
 
 
 ## 🚨 通知
-- 由於[WeConnect](https://www.wctokyoseoul.com)開發工作，暫時不會有Voice-Pro更新。
 - 所有Voice-Pro代碼已公開。現在完全免費使用。
 - [WeConnect](https://www.wctokyoseoul.com)是一個面向全球文化交流的通信平台。
 

@@ -3,8 +3,8 @@
     description: Poderoso aplicativo da web com tecnologia AI para processamento de vídeo do YouTube, reconhecimento de fala, tradução e texto para fala com suporte multilíngue
     keywords: Conversão de voz AI, tradução do YouTube, geração de legendas, fala para texto, texto para fala, clonagem de voz, tradução multilíngue, Alternativa ElevenLabs
     author: ABUS
-    version: 4.1.0
-    last-updated: 2026-12-08
+    version: 4.1.1
+    last-updated: 2026-12-09
     product-type: Software de processamento multimídia AI
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -96,6 +96,16 @@ Como uma alternativa robusta ao **ElevenLabs**, o Voice-Pro capacita podcasters,
 ## 📰 Notícias e Histórico
 
 <details open>
+<summary>version 4.1.1</summary>
+
+- 🛠️ Corrigido: o `start.bat` não para mais com o erro falso "installer_files is not writable by the current user" (um bug introduzido na v4.1.0).
+- 🌐 Instalação mais confiável em redes restritas/corporativas: menos downloads paralelos, timeouts maiores e mais tentativas, e a instalação é repetida automaticamente até 3 vezes em caso de falha. Os pacotes já baixados são mantidos, então executar o `start.bat` de novo continua de onde parou em vez de recomeçar.
+- 📦 O `bitsandbytes` não é mais instalado. Ele só é necessário para treinar o F5-TTS, não para usar o Voice-Pro, e seu download de mais de 55 MB falhava com frequência em redes corporativas.
+- ⬆️ Atualização: `git pull` e depois execute **start.bat** ou **update.bat** (`.sh` no Mac/Linux). Se a v4.1.0 parou com o erro "not writable", não é preciso apagar a pasta `installer_files`.
+
+</details>
+
+<details>
 <summary>version 4.1</summary>
 
 - 📥 **Downloads do YouTube corrigidos**: yt-dlp atualizado para **2026.12.6**, e o runtime JavaScript que o YouTube agora exige (**Deno** + yt-dlp-ejs) é instalado automaticamente junto com os demais pacotes — nada extra para configurar. Para baixar vídeos com restrição de login ou idade, coloque um `cookies.txt` (formato Netscape) na pasta do Voice-Pro (agora funciona em todos os sistemas).
@@ -518,7 +528,6 @@ Por padrão, o Voice-Pro usa serviços **gratuitos**: Deep-Translator (endpoint 
 
 
 ## 🚨 Aviso
-- Devido ao trabalho de desenvolvimento do [WeConnect](https://www.wctokyoseoul.com), não haverá atualizações do Voice-Pro por enquanto.
 - Todo o código do Voice-Pro foi publicado como código aberto. Agora é completamente gratuito de usar.
 - [WeConnect](https://www.wctokyoseoul.com) é uma plataforma de comunicação para intercâmbio cultural global.
 

@@ -3,8 +3,8 @@
     description: Powerful AI-powered web application for YouTube video processing, speech recognition, translation, and text-to-speech with multilingual support
     keywords: AI voice conversion, YouTube translation, subtitle generation, speech-to-text, text-to-speech, voice cloning, multilingual translation, ElevenLabs Alternative 
     author: ABUS
-    version: 4.1.0
-    last-updated: 2026-12-08
+    version: 4.1.1
+    last-updated: 2026-12-09
     product-type: AI Multimedia Processing Software
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -97,6 +97,16 @@ A robust alternative to **ElevenLabs**, Voice-Pro empowers podcasters, developer
 ## 📰 News & History
 
 <details open>
+<summary>version 4.1.1</summary>
+
+- 🛠️ Fixed: `start.bat` no longer stops with a false "installer_files is not writable by the current user" error (a bug introduced in v4.1.0).
+- 🌐 More reliable installation on restricted/corporate networks: fewer parallel downloads, longer timeouts and more retries, and the install automatically retries up to 3 times. Packages already downloaded are kept, so running `start.bat` again resumes instead of starting over.
+- 📦 `bitsandbytes` is no longer installed. It is only needed to train F5-TTS, not to use Voice-Pro, and its 55MB+ download often failed on corporate networks.
+- ⬆️ Upgrade: `git pull`, then run **start.bat** or **update.bat** (`.sh` on Mac/Linux). If v4.1.0 stopped with the "not writable" error, there is no need to delete `installer_files`.
+
+</details>
+
+<details>
 <summary>version 4.1</summary>
 
 - 📥 **YouTube downloads fixed**: yt-dlp updated to **2026.12.6**, and the JavaScript runtime that YouTube now requires (**Deno** + yt-dlp-ejs) is installed automatically with the other packages — nothing extra to set up. To download login- or age-restricted videos, put a `cookies.txt` (Netscape format) in the Voice-Pro folder (now works on every OS).
@@ -537,7 +547,6 @@ By default Voice-Pro uses **free** services: Deep-Translator (Google's free web 
 
 
 ## 🚨 Notice
-- Due to [WeConnect](https://www.wctokyoseoul.com) development work, there will be no Voice-Pro updates for the time being.
 - All Voice-Pro code has been made open source. It is now completely free to use.
 - [WeConnect](https://www.wctokyoseoul.com) is a communication platform for global cultural exchange.
 

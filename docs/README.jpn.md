@@ -3,8 +3,8 @@
     description: YouTubeビデオ処理、音声認識、翻訳、多言語サポートテキスト音声変換のための強力なAIベースWebアプリケーション
     keywords: AI音声変換, YouTube翻訳, 字幕生成, 音声テキスト変換, テキスト音声変換, 音声クローン, 多言語翻訳, ElevenLabs代替
     author: ABUS
-    version: 4.1.0
-    last-updated: 2026-12-08
+    version: 4.1.1
+    last-updated: 2026-12-09
     product-type: AIマルチメディア処理ソフトウェア
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, kokoro, uv
@@ -96,6 +96,16 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 ## 📰 ニュースと履歴
 
 <details open>
+<summary>version 4.1.1</summary>
+
+- 🛠️ 修正：`start.bat` が「installer_files is not writable by the current user」という誤ったエラーで停止する問題を修正しました（v4.1.0で発生したバグ）。
+- 🌐 社内ネットワークなど制限のある環境でのインストールがより安定しました。同時ダウンロード数を減らし、タイムアウトと再試行回数を増やしたほか、インストールが失敗すると最大3回まで自動で再試行します。ダウンロード済みのパッケージは保持されるため、`start.bat` を再実行すると最初からではなく続きからインストールします。
+- 📦 `bitsandbytes` をインストールしなくなりました。F5-TTSの学習にのみ必要でVoice-Proの利用には不要なパッケージで、55MBを超えるダウンロードが社内ネットワークでよく失敗していました。
+- ⬆️ アップデート：`git pull` の後、**start.bat** または **update.bat** を実行してください（Mac/Linuxは `.sh`）。v4.1.0で「not writable」エラーで停止した場合も、`installer_files` を削除する必要はありません。
+
+</details>
+
+<details>
 <summary>version 4.1</summary>
 
 - 📥 **YouTubeダウンロードを修正**：yt-dlpを **2026.12.6** に更新し、YouTubeが新たに必要とするJavaScriptランタイム（**Deno** + yt-dlp-ejs）を他のパッケージと一緒に自動インストールするようにしました。追加の設定は不要です。ログインや年齢確認が必要な動画は、Voice-Proフォルダに `cookies.txt`（Netscape形式）を置くとダウンロードできます（すべてのOSで動作）。
@@ -522,7 +532,6 @@ git clone https://github.com/abus-aikorea/voice-pro.git
 
 
 ## 🚨 お知らせ
-- [WeConnect](https://www.wctokyoseoul.com)の開発作業により、当分の間Voice-Proのアップデートはありません。
 - すべてのVoice-Proコードを公開しました。完全無料で使用できます。
 - [WeConnect](https://www.wctokyoseoul.com)は、グローバルな文化交流のためのコミュニケーションプラットフォームです。
 

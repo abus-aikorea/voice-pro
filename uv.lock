@@ -4322,7 +4322,7 @@ wheels = [
 
 [[package]]
 name = "voice-pro"
-version = "4.1.0"
+version = "4.1.1"
 source = { virtual = "." }
 dependencies = [
     { name = "azure-ai-translation-text" },
