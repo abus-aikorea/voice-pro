@@ -41,6 +41,16 @@ class EdgeTTSUnavailable(RuntimeError):
     pass
 
 
+def _ignore_connection_reset(loop, context):
+    # Windows(Proactor 이벤트 루프)에서 서버가 이미 닫은 WebSocket을 정리할 때
+    # "_call_connection_lost ... ConnectionResetError [WinError 10054]"가 ERROR로 찍히지만
+    # 합성은 이미 끝난 뒤라 결과에 영향이 없다. 이 경우만 조용히 넘긴다.
+    if isinstance(context.get("exception"), ConnectionResetError):
+        logger.debug(f"[abus_tts_edge.py] ignored connection reset while closing: {context.get('message')}")
+        return
+    loop.default_exception_handler(context)
+
+
 class EdgeTTS:
     def __init__(self):
         self._reset_stats()
@@ -64,6 +74,7 @@ class EdgeTTS:
                 f'+{pitch}Hz' if pitch >= 0 else f'{pitch}Hz')
 
     async def _synthesize_bytes(self, text, voice, rate=0, volume=0, pitch=0) -> bytes:
+        asyncio.get_running_loop().set_exception_handler(_ignore_connection_reset)
         rate_options, volume_options, pitch_options = self._prosody(rate, volume, pitch)
         logger.debug(f'[abus_tts_edge.py] _synthesize_bytes - text = {text}, voice = {voice}, rate = {rate_options}, volume = {volume_options}, pitch = {pitch_options}')
         communicate = edge_tts.Communicate(text, voice, rate=rate_options, volume=volume_options, pitch=pitch_options, max_retries=0)
