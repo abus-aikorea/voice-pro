@@ -102,6 +102,7 @@ A robust alternative to **ElevenLabs**, Voice-Pro empowers podcasters, developer
 - 🛠️ Fixed: `start.bat` no longer stops with a false "installer_files is not writable by the current user" error (a bug introduced in v4.1.0).
 - 🌐 More reliable installation on restricted/corporate networks: fewer parallel downloads, longer timeouts and more retries, and the install automatically retries up to 3 times. Packages already downloaded are kept, so running `start.bat` again resumes instead of starting over.
 - 📦 `bitsandbytes` is no longer installed. It is only needed to train F5-TTS, not to use Voice-Pro, and its 55MB+ download often failed on corporate networks.
+- 🌍 Free translation works again on networks where Google blocks it (429 / CAPTCHA, e.g. corporate networks): Voice-Pro now uses the endpoint the translate.google.com web page itself calls, sending up to 50 subtitle lines per request, so a 120-line subtitle takes a few seconds. No API key or extra setup is needed; if that endpoint ever fails, Voice-Pro falls back to the previous method automatically.
 - 🌍 Free (Google) translation now stops within seconds when Google blocks your network, instead of retrying every line for up to ~30 minutes, and tells you how to proceed: try again later or from another network, or set up Azure Translator in `.env` (free tier: 2 million characters per month).
 - ⬆️ Upgrade: `git pull`, then run **start.bat** or **update.bat** (`.sh` on Mac/Linux). If v4.1.0 stopped with the "not writable" error, there is no need to delete `installer_files`.
 

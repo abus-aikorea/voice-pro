@@ -100,6 +100,7 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 - 🛠️ 修复：`start.bat` 不再因“installer_files is not writable by the current user”这个错误的提示而停止（v4.1.0 引入的问题）。
 - 🌐 在公司网络等受限环境中安装更稳定：减少同时下载数、延长超时并增加重试次数，安装失败时会自动重试最多 3 次。已下载的软件包会保留，因此重新运行 `start.bat` 会接着安装，而不是从头开始。
 - 📦 不再安装 `bitsandbytes`。它只在训练 F5-TTS 时需要，使用 Voice-Pro 并不需要，而且超过 55MB 的下载在公司网络中经常失败。
+- 🌍 在被 Google 封锁的网络（429 / CAPTCHA，例如公司网络）上，免费翻译又能正常使用了：Voice-Pro 现在改用 translate.google.com 网页本身调用的端点，每次请求最多发送 50 行字幕，120 行字幕只需数秒。无需 API 密钥或额外设置；若该端点失败，会自动切换回原来的方式。
 - 🌍 当 Google 封锁您的网络时，免费（Google）翻译不再逐行重试、最长等待近 30 分钟，而会在数十秒内停止并说明处理方式：稍后或换一个网络再试，或在 `.env` 中设置 Azure Translator（免费层：每月 200 万字符）。
 - ⬆️ 更新：`git pull` 后运行 **start.bat** 或 **update.bat**（Mac/Linux 为 `.sh`）。若 v4.1.0 因“not writable”错误而停止，也无需删除 `installer_files`。
 
