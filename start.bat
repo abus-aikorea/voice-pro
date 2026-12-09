@@ -199,8 +199,10 @@ exit /b
 :CheckWritable
 set "CHECK_DIR=%~1"
 set "WRITE_TEST=%CHECK_DIR%\.write-test-%RANDOM%.tmp"
-> "%WRITE_TEST%" echo writable 2>nul
-if errorlevel 1 (
+:: decide by whether the file exists, NOT by errorlevel: a successful echo/type does not
+:: reset ERRORLEVEL, so a stale 1 (e.g. from the findstr path check above) would falsely fail
+type nul > "%WRITE_TEST%" 2>nul
+if not exist "%WRITE_TEST%" (
 	echo.
 	echo "%CHECK_DIR%" is not writable by the current user.
 	echo If a previous install was run as Administrator, restore folder ownership or delete installer_files and run start.bat again.
