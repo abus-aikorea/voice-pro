@@ -95,6 +95,10 @@ class VoxCPMInference:
     def generate_wave(self, dubbing_text: str, ref_audio, ref_text, inference_mode, style, cfg_value, inference_timesteps):
         logger.debug(f"[abus_tts_voxcpm.py] generate_wave - mode = {inference_mode}, ref_audio = {ref_audio}, style = {style}, dubbing_text = {dubbing_text}")
 
+        # Clone + Transcript continues the reference clip, so a "(style)" prefix would become part of
+        # the continued speech; the official demo drops it in this mode as well.
+        if inference_mode == VOXCPM_MODE_ULTIMATE:
+            style = ""
         kwargs = dict(text=self._styled_text(dubbing_text, style), cfg_value=float(cfg_value), inference_timesteps=int(inference_timesteps))
         if inference_mode != VOXCPM_MODE_DESIGN:
             kwargs["reference_wav_path"] = ref_audio
