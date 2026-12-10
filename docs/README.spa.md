@@ -3,8 +3,8 @@
     description: Potente aplicación web impulsada por IA para procesamiento de videos de YouTube, reconocimiento de voz, traducción y texto a voz con soporte multilingüe
     keywords: Conversión de voz con IA, traducción de YouTube, generación de subtítulos, voz a texto, texto a voz, clonación de voz, traducción multilingüe, Alternativa de ElevenLabs
     author: ABUS
-    version: 4.2.0
-    last-updated: 2026-12-09
+    version: 4.2.1
+    last-updated: 2026-12-10
     product-type: Software de procesamiento multimedia con IA
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
@@ -96,6 +96,18 @@ Como una alternativa sólida a **ElevenLabs**, Voice-Pro empodera a podcasters, 
 ## 📰 Noticias e Historia
 
 <details open>
+<summary>version 4.2.1</summary>
+
+- 🎤 VoxCPM2 muestra solo los campos que usa el modo seleccionado (Generación de voz y Dubbing Studio):
+  - **Voice Design** oculta los campos de la voz de referencia; el campo de estilo pasa a ser la descripción de la voz, obligatoria.
+  - **Clone + Transcript** oculta el campo de estilo, que este modo no usa. Antes, el texto de estilo se añadía igualmente y podía afectar a la voz.
+  - Elegir una voz de ejemplo con transcripción cambia a **Clone + Transcript** (el más parecido a la voz de referencia); borrar el audio de referencia vuelve a **Clone**.
+  - CFG y los pasos de inferencia están ahora en la sección plegada **Configuración avanzada**.
+- ⬆️ Actualización: `git pull` y luego ejecute **start.bat** o **update.bat** (`.sh` en Mac/Linux).
+
+</details>
+
+<details>
 <summary>version 4.2.0</summary>
 
 - 🎤 Nuevo motor de TTS **VoxCPM2** (OpenBMB, Apache-2.0): clonación de voz zero-shot en 30 idiomas, incluido el coreano, con salida a 48 kHz. Disponible en Dubbing Studio y en Generación de voz, con tres modos: **Clone**, **Clone + Transcript** (el más parecido a la voz de referencia) y **Voice Design** (describe una voz con palabras, sin audio de referencia). El modelo (~5 GB) se descarga en el primer uso.

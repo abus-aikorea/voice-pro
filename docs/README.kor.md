@@ -3,8 +3,8 @@
     description: 유튜브 비디오 처리, 음성 인식, 번역, 다국어 지원 텍스트 음성 변환을 위한 강력한 AI 기반 웹 애플리케이션
     keywords: AI 음성 변환, 유튜브 번역, 자막 생성, 음성 텍스트 변환, 텍스트 음성 변환, 음성 복제, 다국어 번역, ElevenLabs 대체
     author: ABUS
-    version: 4.2.0
-    last-updated: 2026-12-09
+    version: 4.2.1
+    last-updated: 2026-12-10
     product-type: AI 멀티미디어 처리 소프트웨어
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
@@ -98,6 +98,18 @@ Voice-Pro는 멀티미디어 콘텐츠 제작을 혁신하는 최첨단 웹 앱�
 ## 📰 뉴스 및 히스토리
 
 <details open>
+<summary>version 4.2.1</summary>
+
+- 🎤 VoxCPM2가 선택한 모드에서 쓰는 입력칸만 보여줍니다 (음성 생성 탭과 더빙 스튜디오):
+  - **Voice Design**에서는 참조 음성 입력칸을 숨기고, 스타일 칸이 필수인 목소리 설명 칸으로 바뀝니다.
+  - **Clone + Transcript**에서는 이 모드가 쓰지 않는 스타일 칸을 숨깁니다. 전에는 스타일 문장이 그대로 붙어 음성에 영향을 줄 수 있었습니다.
+  - 대본이 있는 샘플 음성을 고르면 **Clone + Transcript**(참조 음성과 가장 비슷함)로 바뀌고, 참조 오디오를 지우면 **Clone**으로 돌아갑니다.
+  - CFG와 추론 단계는 접힌 **고급 설정** 안으로 옮겼습니다.
+- ⬆️ 업데이트: `git pull` 후 **start.bat** 또는 **update.bat**을 실행하세요 (Mac/Linux는 `.sh`).
+
+</details>
+
+<details>
 <summary>version 4.2.0</summary>
 
 - 🎤 새 TTS 엔진 **VoxCPM2** (OpenBMB, Apache-2.0): 한국어를 포함한 30개 언어의 제로샷 음성 복제, 48kHz 출력. 더빙 스튜디오와 음성 생성 탭에서 쓸 수 있으며 **Clone**, **Clone + Transcript** (참조 음성과 가장 비슷함), **Voice Design** (참조 음성 없이 말로 목소리를 설명) 세 가지 모드를 지원합니다. 모델(약 5GB)은 처음 사용할 때 내려받습니다.

@@ -3,8 +3,8 @@
     description: Leistungsstarke KI-gestützte Webanwendung für YouTube-Videoverarbeitung, Spracherkennung, Übersetzung und mehrsprachige Text-to-Speech-Funktion
     keywords: KI-Sprachkonvertierung, YouTube-Übersetzung, Untertitelgenerierung, Sprache-zu-Text, Text-zu-Speech, Sprachklonierung, mehrsprachige Übersetzung, ElevenLabs-Alternative
     author: ABUS
-    version: 4.2.0
-    last-updated: 2026-12-09
+    version: 4.2.1
+    last-updated: 2026-12-10
     product-type: KI-Multimedia-Verarbeitungssoftware
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
@@ -96,6 +96,18 @@ Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwickler
 ## 📰 Neuigkeiten & Verlauf
 
 <details open>
+<summary>version 4.2.1</summary>
+
+- 🎤 VoxCPM2 zeigt nur die Eingaben, die der gewählte Modus nutzt (Sprachgenerierung und Dubbing Studio):
+  - **Voice Design** blendet die Eingaben für die Referenzstimme aus; das Stilfeld wird zur erforderlichen Stimmbeschreibung.
+  - **Clone + Transcript** blendet das Stilfeld aus, das dieser Modus nicht nutzt. Bisher wurde der Stiltext trotzdem angefügt und konnte die Sprache beeinflussen.
+  - Die Auswahl einer Beispielstimme mit Transkript wechselt zu **Clone + Transcript** (am nächsten an der Referenzstimme); das Löschen der Referenzaufnahme wechselt zurück zu **Clone**.
+  - CFG und Inferenzschritte befinden sich jetzt im eingeklappten Bereich **Erweiterte Einstellungen**.
+- ⬆️ Aktualisieren: `git pull`, dann **start.bat** oder **update.bat** ausführen (`.sh` unter Mac/Linux).
+
+</details>
+
+<details>
 <summary>version 4.2.0</summary>
 
 - 🎤 Neue TTS-Engine **VoxCPM2** (OpenBMB, Apache-2.0): Zero-Shot-Stimmklonen in 30 Sprachen einschließlich Koreanisch, mit 48-kHz-Ausgabe. Verfügbar im Dubbing Studio und in der Sprachgenerierung, in drei Modi: **Clone**, **Clone + Transcript** (am nächsten an der Referenzstimme) und **Voice Design** (eine Stimme in Worten beschreiben, keine Referenzaufnahme nötig). Das Modell (~5 GB) wird bei der ersten Verwendung heruntergeladen.

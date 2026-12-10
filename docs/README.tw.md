@@ -3,8 +3,8 @@
     description: 強大的AI驅動Web應用程式，用於YouTube影片處理、語音識別、翻譯和多語言支援的文字到語音轉換
     keywords: AI語音轉換, YouTube翻譯, 字幕生成, 語音轉文字, 文字轉語音, 語音克隆, 多語言翻譯, ElevenLabs替代品
     author: ABUS
-    version: 4.2.0
-    last-updated: 2026-12-09
+    version: 4.2.1
+    last-updated: 2026-12-10
     product-type: AI多媒體處理軟體
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
@@ -96,6 +96,18 @@ Voice-Pro是一款革新多媒體內容製作的先進網頁應用程式。它�
 ## 📰 新聞與歷史
 
 <details open>
+<summary>version 4.2.1</summary>
+
+- 🎤 VoxCPM2 只顯示所選模式會用到的輸入項（語音生成和配音工作室）：
+  - **Voice Design** 會隱藏參考聲音的輸入項，風格欄變為必填的聲音描述。
+  - **Clone + Transcript** 會隱藏此模式不使用的風格欄。先前風格文字仍會被加上，可能影響語音。
+  - 選擇帶有文字稿的範例聲音時會切換到 **Clone + Transcript**（最接近參考聲音）；清除參考音訊後會切回 **Clone**。
+  - CFG 和推理步數移到了摺疊的 **進階設定** 中。
+- ⬆️ 升級：`git pull` 後執行 **start.bat** 或 **update.bat**（Mac/Linux 為 `.sh`）。
+
+</details>
+
+<details>
 <summary>version 4.2.0</summary>
 
 - 🎤 新增 TTS 引擎 **VoxCPM2**（OpenBMB，Apache-2.0）：支援包括韓語在內的 30 種語言的零樣本聲音複製，輸出 48kHz。可在配音工作室和語音生成中使用，提供三種模式：**Clone**、**Clone + Transcript**（最接近參考聲音）和 **Voice Design**（用文字描述聲音，無需參考音訊）。模型（約 5GB）在首次使用時下載。

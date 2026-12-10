@@ -3,8 +3,8 @@
     description: Powerful AI-powered web application for YouTube video processing, speech recognition, translation, and text-to-speech with multilingual support
     keywords: AI voice conversion, YouTube translation, subtitle generation, speech-to-text, text-to-speech, voice cloning, multilingual translation, ElevenLabs Alternative 
     author: ABUS
-    version: 4.2.0
-    last-updated: 2026-12-09
+    version: 4.2.1
+    last-updated: 2026-12-10
     product-type: AI Multimedia Processing Software
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
@@ -97,6 +97,18 @@ A robust alternative to **ElevenLabs**, Voice-Pro empowers podcasters, developer
 ## 📰 News & History
 
 <details open>
+<summary>version 4.2.1</summary>
+
+- 🎤 VoxCPM2 shows only the inputs the selected mode uses (Speech Generation and Dubbing Studio):
+  - **Voice Design** hides the reference voice inputs; the style field becomes the required voice description.
+  - **Clone + Transcript** hides the style field, which this mode does not use. Previously the style text was still added and could affect the speech.
+  - Picking a sample voice that has a transcript switches to **Clone + Transcript** (closest to the reference voice); clearing the reference audio switches back to **Clone**.
+  - CFG and inference steps are now in a collapsed **Advanced Settings** section.
+- ⬆️ Upgrade: `git pull`, then run **start.bat** or **update.bat** (`.sh` on Mac/Linux).
+
+</details>
+
+<details>
 <summary>version 4.2.0</summary>
 
 - 🎤 New TTS engine **VoxCPM2** (OpenBMB, Apache-2.0): zero-shot voice cloning in 30 languages including Korean, with 48kHz output. Available in the Dubbing Studio and in Speech Generation, in three modes: **Clone**, **Clone + Transcript** (closest to the reference voice) and **Voice Design** (describe a voice in words, no reference audio needed). The model (~5GB) is downloaded on first use.

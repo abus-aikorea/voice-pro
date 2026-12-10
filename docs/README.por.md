@@ -3,8 +3,8 @@
     description: Poderoso aplicativo da web com tecnologia AI para processamento de vídeo do YouTube, reconhecimento de fala, tradução e texto para fala com suporte multilíngue
     keywords: Conversão de voz AI, tradução do YouTube, geração de legendas, fala para texto, texto para fala, clonagem de voz, tradução multilíngue, Alternativa ElevenLabs
     author: ABUS
-    version: 4.2.0
-    last-updated: 2026-12-09
+    version: 4.2.1
+    last-updated: 2026-12-10
     product-type: Software de processamento multimídia AI
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
@@ -96,6 +96,18 @@ Como uma alternativa robusta ao **ElevenLabs**, o Voice-Pro capacita podcasters,
 ## 📰 Notícias e Histórico
 
 <details open>
+<summary>version 4.2.1</summary>
+
+- 🎤 O VoxCPM2 mostra apenas os campos que o modo selecionado usa (Geração de Fala e Dubbing Studio):
+  - **Voice Design** oculta os campos da voz de referência; o campo de estilo passa a ser a descrição da voz, obrigatória.
+  - **Clone + Transcript** oculta o campo de estilo, que este modo não usa. Antes, o texto de estilo ainda era adicionado e podia afetar a fala.
+  - Escolher uma voz de exemplo com transcrição muda para **Clone + Transcript** (mais próximo da voz de referência); limpar o áudio de referência volta para **Clone**.
+  - CFG e passos de inferência agora ficam na seção recolhida **Configurações avançadas**.
+- ⬆️ Atualização: `git pull` e depois execute **start.bat** ou **update.bat** (`.sh` no Mac/Linux).
+
+</details>
+
+<details>
 <summary>version 4.2.0</summary>
 
 - 🎤 Novo mecanismo de TTS **VoxCPM2** (OpenBMB, Apache-2.0): clonagem de voz zero-shot em 30 idiomas, incluindo coreano, com saída em 48 kHz. Disponível no Dubbing Studio e em Geração de Fala, em três modos: **Clone**, **Clone + Transcript** (mais próximo da voz de referência) e **Voice Design** (descreva uma voz em palavras, sem áudio de referência). O modelo (~5 GB) é baixado no primeiro uso.
