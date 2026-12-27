@@ -29,8 +29,11 @@ def demucs_split_file(input_path: str, output_dir, demucs_model: str, audio_form
     demucs_inst_file = os.path.join(temp_directory, demucs_model, file_name, "no_vocals.wav")
     demucs_vocal_file = os.path.join(temp_directory, demucs_model, file_name, "vocals.wav")
 
-    command = f'"{sys.executable}" -m demucs.separate -n {demucs_model} --two-stems=vocals "{input_path}" -o "{temp_directory}" {output_option}'
-    command += f' --repo model/demucs'
+    command = [
+        sys.executable, "-m", "demucs.separate", "-n", demucs_model,
+        "--two-stems=vocals", input_path, "-o", temp_directory,
+        output_option, "--repo", "model/demucs",
+    ]
     logger.debug(f'[abus:demucs_split_file] {command}')
 
     # demucs 4.0.1은 torch 2.6+의 torch.load(weights_only=True) 기본값 변경으로
@@ -43,7 +46,7 @@ def demucs_split_file(input_path: str, output_dir, demucs_model: str, audio_form
     demucs_env["PYTHONUTF8"] = "1"
 
     stderr_tail = []
-    with subprocess.Popen(command, shell=True, stderr=subprocess.PIPE, bufsize=1, text=True,
+    with subprocess.Popen(command, stderr=subprocess.PIPE, bufsize=1, text=True,
                           encoding="utf-8", errors="replace", env=demucs_env) as sp:
         for line in sp.stderr:
             print(f'{line}', end='', flush=True)
