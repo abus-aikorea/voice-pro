@@ -3,8 +3,8 @@
     description: Powerful AI-powered web application for YouTube video processing, speech recognition, translation, and text-to-speech with multilingual support
     keywords: AI voice conversion, YouTube translation, subtitle generation, speech-to-text, text-to-speech, voice cloning, multilingual translation, ElevenLabs Alternative 
     author: ABUS
-    version: 4.2.1
-    last-updated: 2026-12-10
+    version: 4.2.2
+    last-updated: 2026-12-29
     product-type: AI Multimedia Processing Software
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
@@ -96,6 +96,14 @@ A robust alternative to **ElevenLabs**, Voice-Pro empowers podcasters, developer
 ## 📰 News & History
 
 <details open>
+<summary>version 4.2.2</summary>
+
+- 🔒 Security: file names and video titles are no longer passed through the system shell when Voice-Pro runs FFmpeg and Demucs. Previously, on Mac/Linux, a specially crafted title (for example of a YouTube video) could run a command on your computer. Updating is recommended for everyone.
+- ⬆️ Upgrade: `git pull`, then run **start.bat** or **update.bat** (`.sh` on Mac/Linux).
+
+</details>
+
+<details>
 <summary>version 4.2.1</summary>
 
 - 🎤 VoxCPM2 shows only the inputs the selected mode uses (Speech Generation and Dubbing Studio):

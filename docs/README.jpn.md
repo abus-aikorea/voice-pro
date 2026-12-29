@@ -3,8 +3,8 @@
     description: YouTubeビデオ処理、音声認識、翻訳、多言語サポートテキスト音声変換のための強力なAIベースWebアプリケーション
     keywords: AI音声変換, YouTube翻訳, 字幕生成, 音声テキスト変換, テキスト音声変換, 音声クローン, 多言語翻訳, ElevenLabs代替
     author: ABUS
-    version: 4.2.1
-    last-updated: 2026-12-10
+    version: 4.2.2
+    last-updated: 2026-12-29
     product-type: AIマルチメディア処理ソフトウェア
     platforms: Windows
     technology-stack: Whisper, Edge-TTS, Gradio, CUDA, Faster-Whisper, Whisper-Timestamped, E2-TTS, F5-TTS, YouTube Downloader, Demucs, MDX-Net, CosyVoice, VoxCPM2, kokoro, uv
@@ -95,6 +95,14 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 ## 📰 ニュースと履歴
 
 <details open>
+<summary>version 4.2.2</summary>
+
+- 🔒 セキュリティ：FFmpegとDemucsを実行する際、ファイル名や動画タイトルがシステムのシェルを経由しなくなりました。以前はMac/Linuxで、悪意を持って作られたタイトル（YouTube動画のタイトルなど）によってコンピューター上でコマンドが実行される可能性がありました。すべての方に更新をおすすめします。
+- ⬆️ アップデート：`git pull` の後、**start.bat** または **update.bat** を実行してください（Mac/Linuxは `.sh`）。
+
+</details>
+
+<details>
 <summary>version 4.2.1</summary>
 
 - 🎤 VoxCPM2は選択したモードで使う入力欄だけを表示します（音声生成タブとダビングスタジオ）：
