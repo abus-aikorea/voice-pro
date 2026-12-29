@@ -37,14 +37,20 @@ def get_srt_wordlevel(segments):
     output = ""
     i = 0
     for segment in segments:
+        text = segment['text']
+        cursor = 0
         for word in segment['words']:
             i += 1
             output += f"{i}\n"
             output += f"{timeformat_srt(word.start)} --> {timeformat_srt(word.end)}\n"
             
-            striped = word.word.strip()
-            highlighted = f'<font color=\"#0e556a\"><b><u>{striped}</u></b></font>'
-            line = segment['text'].replace(striped, highlighted)
+            token = word.word.strip()
+            start = text.find(token, cursor) if token else -1
+            line = text
+            if start != -1:
+                cursor = start + len(token)
+                highlighted = f'<font color="#0e556a"><b><u>{token}</u></b></font>'
+                line = text[:start] + highlighted + text[cursor:]
 
             output += f"{line}\n\n"    
     return output
