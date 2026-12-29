@@ -85,7 +85,6 @@ Voice-Pro ist eine hochmoderne Web-App, die die Erstellung von Multimedia-Inhalt
 Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwicklern und Kreativen fortschrittliche Sprachlösungen.
 
 ## ⚠️ Bitte beachten
-- Aufgrund der [WeConnect](https://www.wctokyoseoul.com)-Entwicklungsarbeit sind Voice-Pro-Entwicklung und Updates vorerst nicht möglich.
 - Wir haben den gesamten Voice-Pro-Code als Open Source veröffentlicht und vollständig kostenlos gemacht. Voice-Pro kann jetzt von jedem frei verteilt und modifiziert werden.
 - Es funktioniert gut unter Windows mit NVIDIA GPU. Der Betrieb unter Mac und Linux wurde nicht überprüft.
 - Bitte hinterlassen Sie Ihre Anfragen auf den [![GitHub Issues](https://img.shields.io/github/issues/abus-aikorea/voice-pro)](https://github.com/abus-aikorea/voice-pro/issues)- oder [![GitHub Discussions](https://img.shields.io/github/discussions/abus-aikorea/voice-pro)](https://github.com/abus-aikorea/voice-pro/discussions)-Seiten.
@@ -167,19 +166,8 @@ Als starke Alternative zu **ElevenLabs** bietet Voice-Pro Podcastern, Entwickler
 <details>
 <summary>version 3.2</summary>
 
-- Wir haben uns in den letzten Monaten auf die Entwicklung von [WeConnect](https://www.wctokyoseoul.com) konzentriert und konnten Voice-Pro überhaupt nicht verwalten. 
 - Wir haben beschlossen, den gesamten Voice-Pro-Code zu öffnen.
 - Voice-Pro ist vollständig kostenlos und unterstützt Windows, Mac, Linux.
-- [WeConnect](https://www.wctokyoseoul.com) ist eine Anwendung für den globalen Kulturaustausch.
-- Verbinden Sie sich mit Menschen aus aller Welt für bedeutungsvolle Kulturaustausche, Sprachenlernen und internationale Freundschaften.
-
-<p align="center">
-    <img src="images/Hotpot 0.png?raw=true" alt="ScreenShot 0" width="18%"/>
-    <img src="images/Hotpot 1.png?raw=true" alt="ScreenShot 1" width="18%"/>
-    <img src="images/Hotpot 2.png?raw=true" alt="ScreenShot 2" width="18%"/>
-    <img src="images/Hotpot 3.png?raw=true" alt="ScreenShot 3" width="18%"/>
-    <img src="images/Hotpot 4.png?raw=true" alt="ScreenShot 4" width="18%"/>
-</p>
 
 </details>
 
@@ -560,7 +548,6 @@ Standardmäßig verwendet Voice-Pro **kostenlose** Dienste: Deep-Translator (der
 
 ## 🚨 Hinweis
 - Der gesamte Voice-Pro-Code wurde als Open Source veröffentlicht. Er kann jetzt vollständig kostenlos verwendet werden.
-- [WeConnect](https://www.wctokyoseoul.com) ist eine Kommunikationsplattform für den globalen Kulturaustausch.
 
 
 <br />
@@ -631,7 +618,6 @@ ABUS Kundenservice
 
 ## 📬 Kontakt
 - Email: <abus.aikorea@gmail.com>
-- Homepage (Korean): <https://www.wctokyoseoul.com>
 
 
 
@@ -654,4 +640,4 @@ ABUS Kundenservice
 * uv: <https://github.com/astral-sh/uv>
 
 ## ©️ Urheberrecht
-  <img src="images/ABUS-logo.jpg" width="100" height="100"> by [ABUS](https://www.wctokyoseoul.com)
+  <img src="images/ABUS-logo.jpg" width="100" height="100"> by ABUS

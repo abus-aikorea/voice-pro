@@ -84,7 +84,6 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 作为**ElevenLabs**的强大替代方案，Voice-Pro为播客主持人、开发者和创作者提供高级语音解决方案。
 
 ## ⚠️ 请注意
-- 由于[WeConnect](https://www.wctokyoseoul.com)开发工作，Voice-Pro的开发和更新暂时无法进行。
 - 我们已经公开了所有Voice-Pro代码并完全免费。Voice-Pro现在可以自由分发和修改。
 - 在配备NVIDIA GPU的Windows环境下运行良好。Mac和Linux上的运行尚未验证。
 - 请将您的请求留在 [![GitHub Issues](https://img.shields.io/github/issues/abus-aikorea/voice-pro)](https://github.com/abus-aikorea/voice-pro/issues)  或 [![GitHub Discussions](https://img.shields.io/github/discussions/abus-aikorea/voice-pro)](https://github.com/abus-aikorea/voice-pro/discussions)  页面。
@@ -166,19 +165,8 @@ Voice-Pro是一款革新多媒体内容制作的先进网页应用。它将YouTu
 <details>
 <summary>version 3.2</summary>
 
-- 我们过去几个月一直专注于[WeConnect](https://www.wctokyoseoul.com)开发，完全无法管理Voice-Pro。 
 - 我们决定开源所有Voice-Pro代码。
 - Voice-Pro完全免费，支持Windows、Mac、Linux。
-- [WeConnect](https://www.wctokyoseoul.com)是一个用于全球文化交流的应用程序。
-- 与世界各地的 人们 连接，进行有意义的文化交流、语言学习和国际友谊。
-
-<p align="center">
-    <img src="images/Hotpot 0.png?raw=true" alt="ScreenShot 0" width="18%"/>
-    <img src="images/Hotpot 1.png?raw=true" alt="ScreenShot 1" width="18%"/>
-    <img src="images/Hotpot 2.png?raw=true" alt="ScreenShot 2" width="18%"/>
-    <img src="images/Hotpot 3.png?raw=true" alt="ScreenShot 3" width="18%"/>
-    <img src="images/Hotpot 4.png?raw=true" alt="ScreenShot 4" width="18%"/>
-</p>
 
 </details>
 
@@ -560,7 +548,6 @@ git clone https://github.com/abus-aikorea/voice-pro.git
 
 ## 🚨 通知
 - 所有Voice-Pro代码已公开。现在完全免费使用。
-- [WeConnect](https://www.wctokyoseoul.com)是一个面向全球文化交流的通信平台。
 
 
 
@@ -635,7 +622,6 @@ ABUS客户服务
 
 ## 📬 联系方式
 - Email: <abus.aikorea@gmail.com>
-- Homepage (Korean): <https://www.wctokyoseoul.com>
 
 
 
@@ -658,4 +644,4 @@ ABUS客户服务
 * uv: <https://github.com/astral-sh/uv>
 
 ## ©️ 版权信息
-  <img src="images/ABUS-logo.jpg" width="100" height="100"> by [ABUS](https://www.wctokyoseoul.com)   
+  <img src="images/ABUS-logo.jpg" width="100" height="100"> by ABUS   

@@ -85,7 +85,6 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 **ElevenLabs**の強力な代替として、Voice-Proはポッドキャスター、開発者、クリエイターに先進的な音声ソリューションを提供します。
 
 ## ⚠️ 注意事項
-- [WeConnect](https://www.wctokyoseoul.com)の開発作業により、Voice-Proの開発およびアップデートは当分の間不可能です。
 - すべてのVoice-Proコードを公開し、完全無料に変更しました。Voice-Proは現在、誰でも自由に配布および変更できます。
 - NVIDIA GPUを搭載したWindows環境で正常に動作します。Mac、Linuxでの動作は確認していません。
 - ご要望は、[![GitHub Issues](https://img.shields.io/github/issues/abus-aikorea/voice-pro)](https://github.com/abus-aikorea/voice-pro/issues)  または [![GitHub Discussions](https://img.shields.io/github/discussions/abus-aikorea/voice-pro)](https://github.com/abus-aikorea/voice-pro/discussions)  ページに残してください。
@@ -167,19 +166,8 @@ Voice-Proは、マルチメディアコンテンツ制作に革新をもたら�
 <details>
 <summary>version 3.2</summary>
 
-- 私たちは過去数ヶ月間、[WeConnect](https://www.wctokyoseoul.com)の開発に集中していたため、Voice-Proを全く管理できませんでした。 
 - すべてのVoice-Proコードをオープンソース化することを決定しました。
 - Voice-Proは完全無料で、Windows、Mac、Linuxをサポートしています。
-- [WeConnect](https://www.wctokyoseoul.com)はグローバルな文化交流のためのアプリケーションです。
-- 世界中の人々とつながり、意味のある文化交流、言語学習、国際的な友情を築くことができます。
-
-<p align="center">
-    <img src="images/Hotpot 0.png?raw=true" alt="ScreenShot 0" width="18%"/>
-    <img src="images/Hotpot 1.png?raw=true" alt="ScreenShot 1" width="18%"/>
-    <img src="images/Hotpot 2.png?raw=true" alt="ScreenShot 2" width="18%"/>
-    <img src="images/Hotpot 3.png?raw=true" alt="ScreenShot 3" width="18%"/>
-    <img src="images/Hotpot 4.png?raw=true" alt="ScreenShot 4" width="18%"/>
-</p>
 
 </details>
 
@@ -561,7 +549,6 @@ git clone https://github.com/abus-aikorea/voice-pro.git
 
 ## 🚨 お知らせ
 - すべてのVoice-Proコードを公開しました。完全無料で使用できます。
-- [WeConnect](https://www.wctokyoseoul.com)は、グローバルな文化交流のためのコミュニケーションプラットフォームです。
 
 
 
@@ -635,7 +622,6 @@ ABUSカスタマーサービス
 
 ## 📬 連絡先
 - Email: <abus.aikorea@gmail.com>
-- Homepage (Korean): <https://www.wctokyoseoul.com>
 
 
 
@@ -658,4 +644,4 @@ ABUSカスタマーサービス
 * uv: <https://github.com/astral-sh/uv>
 
 ## ©️ 著作権情報
-  <img src="images/ABUS-logo.jpg" width="100" height="100"> by [ABUS](https://www.wctokyoseoul.com)
+  <img src="images/ABUS-logo.jpg" width="100" height="100"> by ABUS
