@@ -221,21 +221,27 @@ class GradioGulliver:
                 
         
             
+    @staticmethod
+    def _demucs_stem_format(source_audio):
+        # ffmpeg_convert_audio encodes PCM for unrecognized formats (e.g. M4A).
+        extension = os.path.splitext(source_audio)[1][1:].lower()
+        return extension if extension in ("mp3", "flac", "ogg") else "wav"
+
     def _demucs_htdemucs(self, source_audio):
-        _, extension = os.path.splitext(os.path.basename(source_audio))
+        audio_format = self._demucs_stem_format(source_audio)
         output_dir = os.path.dirname(source_audio)
         
-        inst_audio_file, vocal_audio_file = demucs_split_file(source_audio, output_dir, 'htdemucs', extension[1:])
+        inst_audio_file, vocal_audio_file = demucs_split_file(source_audio, output_dir, 'htdemucs', audio_format)
         self.fm.set_split("Instrumental.audio", inst_audio_file)
         self.fm.set_split("Vocals.audio", vocal_audio_file)
 
         return inst_audio_file, vocal_audio_file
     
     def _demucs_htdemucs_ft(self, source_audio):
-        _, extension = os.path.splitext(os.path.basename(source_audio))
+        audio_format = self._demucs_stem_format(source_audio)
         output_dir = os.path.dirname(source_audio)
         
-        inst_audio_file, vocal_audio_file = demucs_split_file(source_audio, output_dir, 'htdemucs_ft', extension[1:])
+        inst_audio_file, vocal_audio_file = demucs_split_file(source_audio, output_dir, 'htdemucs_ft', audio_format)
         self.fm.set_split("Instrumental.audio", inst_audio_file)
         self.fm.set_split("Vocals.audio", vocal_audio_file)
 
@@ -320,6 +326,21 @@ class GradioGulliver:
 
     # TTS
     
+    def _dubbing_audio_paths(self, source_audio, voice_tag, audio_format):
+        # Audio uploads retain their original extension. FFmpeg picks the muxer
+        # from the output extension, which must match the selected encoder.
+        extension = f".{audio_format}"
+        source_video = self.fm.get_split("Source.video")
+        # A video entry with the same extension (e.g. audio with artwork)
+        # would otherwise overwrite the voice track during remuxing.
+        suffix = f"_{voice_tag}"
+        if source_video and os.path.splitext(source_video)[1].lower() == extension:
+            suffix += "_voice"
+        return (
+            path_add_postfix(source_audio, suffix, extension),
+            path_add_postfix(source_audio, f"_mixed_{voice_tag}", extension),
+        )
+
     def _is_subtitle_format(self, text):
         try:
             pysubs2.SSAFile.from_string(text)
@@ -382,14 +403,13 @@ class GradioGulliver:
                         
             # TTS
             source_audio_file = self.fm.get_split("Source.audio")                        
-            aidub_audio_file = path_add_postfix(source_audio_file, f"_{target_language}")        
+            aidub_audio_file, mixed_audio_file = self._dubbing_audio_paths(source_audio_file, target_language, audio_format)
             
             self.edge_tts.text_to_voice(text, aidub_audio_file, ms_voice.name, semitones, speed_factor, volume_factor, audio_format)
 
             self.fm.set_dubbing(f'{voice_name}.audio', aidub_audio_file)           
 
             # Mix
-            mixed_audio_file = path_add_postfix(source_audio_file, f"_mixed_{target_language}")            
             denoise_inst_path, _ = self._denoise(source_audio_file, 1)
             ffmpeg_mix_audio(aidub_audio_file, denoise_inst_path, mixed_audio_file, 0, 0, audio_format)
                                 
@@ -422,14 +442,13 @@ class GradioGulliver:
                         
             # TTS
             source_audio_file = self.fm.get_split("Source.audio")                        
-            aidub_audio_file = path_add_postfix(source_audio_file, f"_{target_language}")        
+            aidub_audio_file, mixed_audio_file = self._dubbing_audio_paths(source_audio_file, target_language, audio_format)
             
             self.edge_tts.srt_to_voice(subtitle_file, aidub_audio_file, ms_voice.name, semitones, speed_factor, volume_factor, audio_format)
 
             self.fm.set_dubbing(f'{voice_name}.audio', aidub_audio_file)           
         
             # Mix
-            mixed_audio_file = path_add_postfix(source_audio_file, f"_mixed_{target_language}")            
             denoise_inst_path, _ = self._denoise(source_audio_file, 1)
             ffmpeg_mix_audio(aidub_audio_file, denoise_inst_path, mixed_audio_file, 0, 0, audio_format)
                                 
@@ -503,11 +522,10 @@ class GradioGulliver:
         try:
             # F5-TTS
             source_audio_file = self.fm.get_split("Source.audio")           
-            aidub_audio_file = path_add_postfix(source_audio_file, f"_{celeb_name}")                               
+            aidub_audio_file, mixed_audio_file = self._dubbing_audio_paths(source_audio_file, celeb_name, audio_format)
             self.f5_tts.infer_single(text.strip(), aidub_audio_file, celeb_audio, celeb_transcript, model_choice, speed_factor, audio_format)
             
             # Mix
-            mixed_audio_file = path_add_postfix(source_audio_file, f"_mixed_{celeb_name}")            
             denoise_inst_path, _ = self._denoise(source_audio_file, 1)
             ffmpeg_mix_audio(aidub_audio_file, denoise_inst_path, mixed_audio_file, 0, 0, audio_format)
             self.fm.set_dubbing(f'{celeb_name}.audio', aidub_audio_file)
@@ -572,11 +590,10 @@ class GradioGulliver:
         try:
             # F5-TTS
             source_audio_file = self.fm.get_split("Source.audio")           
-            aidub_audio_file = path_add_postfix(source_audio_file, f"_{celeb_name}")                               
+            aidub_audio_file, mixed_audio_file = self._dubbing_audio_paths(source_audio_file, celeb_name, audio_format)
             self.cosy_tts.infer_single(text.strip(), aidub_audio_file, celeb_audio, celeb_transcript, mode_choice, speed_factor, audio_format)
             
             # Mix
-            mixed_audio_file = path_add_postfix(source_audio_file, f"_mixed_{celeb_name}")            
             denoise_inst_path, _ = self._denoise(source_audio_file, 1)
             ffmpeg_mix_audio(aidub_audio_file, denoise_inst_path, mixed_audio_file, 0, 0, audio_format)
             self.fm.set_dubbing(f'{celeb_name}.audio', aidub_audio_file)
@@ -638,12 +655,11 @@ class GradioGulliver:
         voice_tag = sanitize_filename(celeb_name) if celeb_name else "VoxCPM2"
         try:
             source_audio_file = self.fm.get_split("Source.audio")
-            aidub_audio_file = path_add_postfix(source_audio_file, f"_{voice_tag}")
+            aidub_audio_file, mixed_audio_file = self._dubbing_audio_paths(source_audio_file, voice_tag, audio_format)
             self.voxcpm_tts.infer_single(text.strip(), aidub_audio_file, ref_audio, ref_transcript,
                                          inference_mode, style, cfg_value, inference_timesteps, audio_format)
 
             # Mix
-            mixed_audio_file = path_add_postfix(source_audio_file, f"_mixed_{voice_tag}")
             denoise_inst_path, _ = self._denoise(source_audio_file, 1)
             ffmpeg_mix_audio(aidub_audio_file, denoise_inst_path, mixed_audio_file, 0, 0, audio_format)
             self.fm.set_dubbing(f'{voice_tag}.audio', aidub_audio_file)
@@ -711,14 +727,13 @@ class GradioGulliver:
                         
             # TTS
             source_audio_file = self.fm.get_split("Source.audio")                        
-            aidub_audio_file = path_add_postfix(source_audio_file, f"_{voice_name}")        
+            aidub_audio_file, mixed_audio_file = self._dubbing_audio_paths(source_audio_file, voice_name, audio_format)
             
             self.kokoro_tts.text_to_voice(text, aidub_audio_file, kokoro_voice, speed_factor, audio_format)
 
             self.fm.set_dubbing(f'{voice_name}.audio', aidub_audio_file)           
 
             # Mix
-            mixed_audio_file = path_add_postfix(source_audio_file, f"_mixed_{voice_name}")            
             denoise_inst_path, _ = self._denoise(source_audio_file, 1)
             ffmpeg_mix_audio(aidub_audio_file, denoise_inst_path, mixed_audio_file, 0, 0, audio_format)
                                 
@@ -751,14 +766,13 @@ class GradioGulliver:
                         
             # TTS
             source_audio_file = self.fm.get_split("Source.audio")                        
-            aidub_audio_file = path_add_postfix(source_audio_file, f"_{voice_name}")        
+            aidub_audio_file, mixed_audio_file = self._dubbing_audio_paths(source_audio_file, voice_name, audio_format)
             
             self.kokoro_tts.srt_to_voice(subtitle_file, aidub_audio_file, kokoro_voice, speed_factor, audio_format)
 
             self.fm.set_dubbing(f'{voice_name}.audio', aidub_audio_file)           
         
             # Mix
-            mixed_audio_file = path_add_postfix(source_audio_file, f"_mixed_{voice_name}")            
             denoise_inst_path, _ = self._denoise(source_audio_file, 1)
             ffmpeg_mix_audio(aidub_audio_file, denoise_inst_path, mixed_audio_file, 0, 0, audio_format)
                                 
