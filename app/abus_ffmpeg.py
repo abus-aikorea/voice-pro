@@ -65,7 +65,7 @@ def ffmpeg_codec_type(input_path: str):
     command = [
         'ffprobe',
         '-loglevel', 'error',
-        '-show_entries', 'stream=codec_type',
+        '-show_entries', 'stream=codec_type:stream_disposition=attached_pic',
         '-of', 'json',
         input_path_encoded
     ]
@@ -85,7 +85,8 @@ def ffmpeg_codec_type(input_path: str):
         
         if "streams" in data:
             for stream in data["streams"]:
-                if stream["codec_type"] == "video":
+                # 앨범 표지도 비디오 스트림으로 표시되므로 실제 영상만 선택합니다.
+                if stream["codec_type"] == "video" and not stream.get("disposition", {}).get("attached_pic"):
                     has_video = True
                 elif stream["codec_type"] == "audio":
                     has_audio = True

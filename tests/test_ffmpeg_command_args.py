@@ -1,6 +1,7 @@
 """FFmpeg paths must stay single arguments even when they contain shell syntax."""
 
 import importlib.util
+import json
 import logging
 import sys
 import types
@@ -26,6 +27,27 @@ def load_ffmpeg_module():
 
 
 class FFmpegCommandTests(unittest.TestCase):
+    def test_cover_art_is_not_a_video_track(self):
+        ffmpeg = load_ffmpeg_module()
+        audio = {"codec_type": "audio"}
+        cover = {"codec_type": "video", "disposition": {"attached_pic": 1}}
+        video = {"codec_type": "video", "disposition": {"attached_pic": 0}}
+        for streams, expected in [
+            ([audio, cover], (True, False)),
+            ([cover, audio, video], (True, True)),
+            ([video, cover], (False, True)),
+            ([{"codec_type": "video"}], (False, True)),
+        ]:
+            with (
+                self.subTest(streams=streams),
+                mock.patch.object(ffmpeg.shutil, "which", return_value="ffprobe"),
+                mock.patch.object(ffmpeg.subprocess, "run") as run,
+            ):
+                run.return_value.stdout = json.dumps({"streams": streams})
+                self.assertEqual(ffmpeg.ffmpeg_codec_type(__file__), expected)
+                command = run.call_args.args[0]
+                self.assertIn("stream_disposition=attached_pic", command[command.index("-show_entries") + 1])
+
     def test_media_paths_are_single_subprocess_arguments(self):
         ffmpeg = load_ffmpeg_module()
         media_path = 'clip$(touch $MARKER).mp4'
